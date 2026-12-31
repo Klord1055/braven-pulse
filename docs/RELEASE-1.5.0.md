@@ -1,4 +1,4 @@
-# Braven Pulse 1.5.0
+# Braven Pulse 1.5.0 — historical release notes (latest release: v1.9.1; see [RELEASE-1.9.1.md](./RELEASE-1.9.1.md) and the 
 
 The workspace now opens on Overview. Select a case in Start here to review the next action, or select a count to see its underlying records. Use the campus filter to narrow the entire dashboard.
 
