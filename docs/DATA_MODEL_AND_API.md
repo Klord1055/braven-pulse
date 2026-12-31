@@ -1,4 +1,4 @@
-# Data Model, CSV Contracts & Core Engine Reference
+# Data Model, CSV Contracts & Core Engine Reference — current for Braven Pulse v1.9.1 (latest app: [`Braven_Pulse_v1.9.1.html`](../Braven_Pulse_v1.9.1.html); release notes: [RELEASE-1.9.1.md](./RELEASE-1.9.1.md))
 
 ## 1. Core Data Structures
 
@@ -21,7 +21,7 @@
 | `interventions` | `InterventionRecord[]` | `[]` | History of drafted, human-approved, copied, and outcome-logged interventions. |
 | `lastCheckIn` | `string \| null` | `null` | ISO date string of latest check-in. |
 
-### `RiskConfig` (Configurable in Screen 4)
+### `RiskConfig` (Configurable in Settings)
 | Field | Default | Description |
 | :--- | :--- | :--- |
 | `coldAppsWatchlist` | `10` | Cold applications with `0` interviews that trigger `Watchlist`. |
