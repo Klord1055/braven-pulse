@@ -1,0 +1,22 @@
+{
+  "name": "braven-pulse-prototype",
+  "version": "1.3.7",
+  "description": "Independent Post-Accelerator Fellow Needs & Intervention Workbench prototype concept designed for Braven (Chicago, IL). Synthetic demo data only.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/bravenPulse.test.mjs",
+    "serve": "python3 -m http.server 8080",
+    "check": "npm test && node tests/staticAudit.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "braven",
+    "claude-corps",
+    "student-support",
+    "case-management",
+    "privacy-by-design"
+  ],
+  "license": "MIT"
+}
