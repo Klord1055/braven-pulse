@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../braven-pulse.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.1.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
