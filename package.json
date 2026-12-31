@@ -1,7 +1,7 @@
 {
   "name": "braven-pulse-prototype",
-  "version": "1.9.1",
-  "description": "Independent Post-Accelerator Fellow Needs & Intervention Workbench prototype concept designed for Braven (Claude Corps). Latest app: Braven_Pulse_v1.9.1.html",
+  "version": "1.9.2",
+  "description": "Independent Post-Accelerator Fellow Needs & Intervention Workbench prototype concept designed for Braven (Claude Corps). Latest app: Braven_Pulse_v1.9.2.html",
   "type": "module",
   "scripts": {
     "test": "node tests/bravenPulse.test.mjs",

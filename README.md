@@ -1,6 +1,6 @@
 # Braven Pulse
 
-**Latest release: v1.9.1** — [Open the live app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.1.html) · [Download the latest app: `Braven_Pulse_v1.9.1.html`](./Braven_Pulse_v1.9.1.html) · [GitHub release v1.9.1](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1) · [Release notes](./docs/RELEASE-1.9.1.md)
+**Latest release: v1.9.2** — [Open the live app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.2.html) · [Download the latest app: `Braven_Pulse_v1.9.2.html`](./Braven_Pulse_v1.9.2.html) · [GitHub release v1.9.2](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2) · [Release notes](./docs/RELEASE-1.9.2.md)
 
 Braven Pulse is a standalone, offline dashboard demo for staff who review Fellow check-ins, plan outreach, and track outcomes. It supports intake and check-in review, outreach review, follow-up tracking, and aggregate insights. This independent prototype is unaffiliated with Braven. Use fictional / synthetic records only.
 
@@ -10,15 +10,15 @@ Braven Pulse is a standalone, offline dashboard demo for staff who review Fellow
 - Staff planning and reviewing outreach before anything is sent.
 - Anyone evaluating the prototype workflow with synthetic demo data.
 
-## Open and run the latest release (v1.9.1)
+## Open and run the latest release (v1.9.2)
 
-1. Download [`Braven_Pulse_v1.9.1.html`](./Braven_Pulse_v1.9.1.html) — the latest application file, in the repository root — or download it from the [v1.9.1 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1).
+1. Download [`Braven_Pulse_v1.9.2.html`](./Braven_Pulse_v1.9.2.html) — the latest application file, in the repository root — or download it from the [v1.9.2 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2).
 2. Open the saved file in a modern browser. Fonts, branding, demo records, and logic are embedded.
 3. No account, installation, server, or internet connection is required.
 
-The packaged release is [`Braven_Pulse_v1.9.1.zip`](./Braven_Pulse_v1.9.1.zip), also in the repository root and attached to the [v1.9.1 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1).
+The packaged release is [`Braven_Pulse_v1.9.2.zip`](./Braven_Pulse_v1.9.2.zip), also in the repository root and attached to the [v1.9.2 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2).
 
-> v1.9.1 is the latest release. The earlier `braven-pulse.html` file is retained in the repository for history and is not the latest app.
+> v1.9.2 is the latest release. The earlier `braven-pulse.html` file is retained in the repository for history and is not the latest app.
 
 ## Main dashboard sections
 
@@ -28,9 +28,9 @@ The packaged release is [`Braven_Pulse_v1.9.1.zip`](./Braven_Pulse_v1.9.1.zip), 
 - **Reports** — grouped, aggregate results; small groups are hidden.
 - **Settings** — rules, staff exports, the weekly checklist, and the demo activity log.
 
-## What's new in v1.9.1
+## What's new in v1.9.2
 
-See [`docs/RELEASE-1.9.1.md`](./docs/RELEASE-1.9.1.md). In brief: the pie chart is built from individual SVG slices, so hover or focus lifts only that slice; each slice has a tooltip and click-through to the Fellow Queue filter, with keyboard access, the legend intact, and reduced-motion support.
+See [`docs/RELEASE-1.9.2.md`](./docs/RELEASE-1.9.2.md). QA corrections: Settings export-header labels no longer overlap inputs, automated tests updated and passing, and reduced-motion disables the pie-slice lift. The previous v1.9.1 release remains downloadable from [GitHub releases](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1), and `Braven_Pulse_v1.9.1.html` / `Braven_Pulse_v1.9.1.zip` remain in this repository unchanged.
 
 ## How the numbers work
 
@@ -38,10 +38,11 @@ See [`docs/RELEASE-1.9.1.md`](./docs/RELEASE-1.9.1.md). In brief: the pie chart 
 
 ## Repository structure
 
-- `Braven_Pulse_v1.9.1.html` — latest (v1.9.1) standalone application.
-- `Braven_Pulse_v1.9.1.zip` — packaged v1.9.1 release.
-- `docs/RELEASE-1.9.1.md` — v1.9.1 release notes; earlier release notes are also in `docs/`.
-- `assets/braven-logo-white.svg` — logo asset. `data/demo_fellows.csv` and `data/demo_fellows.json` — synthetic demo data. `src/core/engine.mjs` — reference engine. `tests/bravenPulse.test.mjs`, `tests/flow.mjs`, `tests/staticAudit.mjs` — checks; the flow and static-audit checks read the latest `Braven_Pulse_v1.9.1.html`. `package.json` — version 1.9.1 and check scripts.
+- `Braven_Pulse_v1.9.2.html` — latest (v1.9.2) standalone application.
+- `Braven_Pulse_v1.9.2.zip` — packaged v1.9.2 release.
+- `Braven_Pulse_v1.9.1.html` and `Braven_Pulse_v1.9.1.zip` — previous v1.9.1 release, preserved unchanged.
+- `docs/RELEASE-1.9.2.md` — v1.9.2 release notes; `docs/RELEASE-1.9.1.md` and earlier release notes are also in `docs/`.
+- `assets/braven-logo-white.svg` — logo asset. `data/demo_fellows.csv` and `data/demo_fellows.json` — synthetic demo data. `src/core/engine.mjs` — reference engine. `tests/bravenPulse.test.mjs`, `tests/flow.mjs`, `tests/staticAudit.mjs` — checks; the flow and static-audit checks read the latest `Braven_Pulse_v1.9.2.html`. `package.json` — version 1.9.2 and check scripts.
 - `braven-pulse.html` — earlier build, retained for history; not the latest release.
 
 ## Development
