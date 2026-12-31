@@ -1122,6 +1122,138 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
 @media(min-width:1180px){#appRoot .max-h-\[680px\]{max-height:680px}}
 #appRoot .select-fellow-btn:focus-visible{outline-offset:-4px!important}
 #appRoot :is(h2,h3){scroll-margin-top:100px}
+</style><style>#appRoot [hidden]{display:none!important}
+#appRoot,.simple,#casePanel,#caseList{scroll-margin-top:94px}
+#appRoot:focus,#casePanel:focus,#caseList:focus{outline:none!important}
+#appRoot .simple{max-width:1100px;margin:auto;color:#17304f}
+.steps{list-style:none;display:flex;align-items:center;justify-content:space-between;margin:0 auto 1.5rem;padding:0;max-width:680px}
+.steps:before,.steps:after{content:"";flex:1;height:1px;background:#cdd9e6;margin:0 12px}
+.steps li{display:flex;align-items:center;gap:9px;color:#50637c;font-size:.875rem;font-weight:550}
+.steps li:first-child{order:-1}.steps li:last-child{order:1}
+.steps b{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;color:#314e6e;background:#e3eaf3;font-variant-numeric:tabular-nums}
+.steps li[aria-current]{font-weight:750;color:#142f50}.steps li[aria-current] b{color:white;background:#bb2637;box-shadow:0 0 0 4px #fbe3e6}
+#appRoot .intro{margin:0 0 22px}
+#appRoot .intro h1{font-size:clamp(1.7rem,3vw,2.25rem)!important;letter-spacing:-.04em!important;margin-bottom:6px}
+#appRoot .intro p,#appRoot .guide p,#appRoot .guide li{font-size:.95rem!important;color:#415771;line-height:1.6!important}
+.work{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:24px;align-items:start}
+#appRoot .panel,#appRoot .guide{padding:clamp(18px,2.3vw,32px)!important;border:1px solid #dce5ef!important;border-radius:18px;background:white;box-shadow:0 6px 18px #142f5008;min-width:0;overflow-wrap:anywhere}
+#appRoot .guide{background:#edf3fa;border-color:#d9e5f3!important;box-shadow:none}
+#appRoot .guide p{margin:16px 0;white-space:pre-wrap}.guide b{display:block;color:#17304f;margin-bottom:2px}
+#appRoot .guide h3,#appRoot .fields h3{font-size:1.1rem!important;letter-spacing:-.02em!important}
+#appRoot .line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#appRoot .panel label{font-size:.9rem!important;color:#243b57!important}
+#appRoot .panel>label{display:block;margin:1.3rem 0 .55rem}
+#appRoot #sampleChoice,#appRoot #rawNoteInput{width:100%;padding:.8rem 1rem;display:block;font-size:1rem!important;color:#192f48;line-height:1.6!important}
+#appRoot #rawNoteInput{resize:vertical;margin-bottom:18px;min-height:175px}
+#appRoot .quiet,#appRoot summary{color:#214f81!important;font-weight:650!important;cursor:pointer;padding:10px 0;font-size:.9rem!important}
+#appRoot .quiet:hover,#appRoot summary:hover{text-decoration:underline}
+#appRoot #extractBtn,#appRoot #saveProfileBtn{background:#b72437!important;color:white!important;border-radius:10px!important;padding:13px 21px!important;font-size:1rem!important;box-shadow:0 3px 7px #9d213526}
+#appRoot .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#appRoot .fields h3{grid-column:1/-1;margin:14px 0 0;padding-bottom:10px;border-bottom:1px solid #dae3ee}
+#appRoot .fields h3:first-child{margin-top:0}
+#appRoot .review>*+*{margin-top:18px}
+#appRoot .guide ul{padding-left:20px;margin:8px 0 16px}
+#appRoot .guide details{border-top:1px solid #cedcea}
+#appRoot .guide .flex{flex-wrap:wrap}
+#appRoot #caseList{max-height:65vh}
+#appRoot #casePanel>.line{padding:0 4px}
+#appRoot #casePanel h3.text-base{font-size:1.5rem!important}
+#appRoot #casePanel details{border-top:1px solid #dbe3ed;padding-top:4px}
+#appRoot #casePanel label[for=messageDraftInput]{font-size:1rem!important}
+#appRoot #casePanel .select-fellow-btn,#appRoot #casePanel .text-xs{line-height:1.55!important}
+#appRoot #casePanel .text-xs{font-size:.875rem!important}
+#appRoot .review [role=alert]{margin-bottom:15px}
+@media(max-width:1179px){.work{grid-template-columns:minmax(0,1fr)}#appRoot #caseList{max-height:300px}#appRoot .guide{padding:20px!important}}
+@media(max-width:950px){#appRoot,.simple,#casePanel,#caseList{scroll-margin-top:10px}}
+@media(max-width:620px){#appRoot .fields{grid-template-columns:minmax(0,1fr)}.steps li{flex-direction:column;gap:5px;font-size:.76rem;text-align:center}.steps:before,.steps:after{margin:-20px 5px 0}.steps{margin-bottom:16px}#appRoot #extractBtn,#appRoot #saveProfileBtn{width:100%}#appRoot .panel{padding:16px!important}#appRoot .panel label:has(input[type=file]){justify-content:center;width:100%}}
+#appRoot .snapshot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 22px}
+#appRoot .snapshot div{background:#fff;padding:12px;border:1px solid #d5e1ef;border-radius:12px;font-size:.8125rem;color:#415771}
+#appRoot .snapshot strong{display:block;font-size:1.55rem;color:#17304f}
+#appRoot .guide .snapshot+details{margin-bottom:18px}
+#appRoot #casePanel .nextAction{padding:14px 16px;background:#e4effb;border-left:4px solid #2a6099;border-radius:8px;line-height:1.55}
+#appRoot #casePanel .nextAction b{display:block}
+#appRoot .review .fields input[type=checkbox]{width:20px;height:20px;flex-shrink:0}
+#appRoot .guide .snapshot+details[open] p{padding:10px;background:#fff;border-radius:8px}
+</style><style>:root{--bp-sidebar-width:224px;--ink:#132d4c;--muted:#526781;--hair:#dce4ef;--link:#235fa3}
+body>header.bp-sidebar{background:#132d4c!important}
+body .bp-side-nav .bp-nav-icon{display:none!important}
+body .bp-sidebar nav .tab-btn{padding:13px 14px!important;min-height:49px!important;justify-content:flex-start!important}
+body .bp-sidebar nav .tab-btn[aria-current=page]{background:#29496e!important;color:white!important}
+body .bp-sidebar nav .tab-btn span:not(.bp-nav-count){color:inherit!important;font-size:15px!important}
+#appRoot .dashboard{max-width:1280px;margin:auto;color:var(--ink);overflow-wrap:anywhere}
+.dashboard *{min-width:0}
+#appRoot .dash-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:26px}
+#appRoot .dashboard h1{color:var(--ink);font-size:clamp(1.7rem,2.6vw,2.2rem)!important;letter-spacing:-.035em!important}
+#appRoot .dashboard p{color:var(--muted);font-size:.96rem!important;line-height:1.5;margin-top:6px}
+#appRoot .dashboard .addNote{background:#bc2941;color:white;padding:13px 20px;font-size:1rem!important;font-weight:700!important}
+#appRoot .dashboard .box{background:white;border:1px solid var(--hair);border-radius:15px;box-shadow:0 3px 9px #132d4c04;text-align:left}
+#appRoot .dashboard h2{font-size:1.36rem!important;letter-spacing:-.025em!important;margin:0}
+#appRoot .dashboard .metrics,#appRoot .dash-lower,.desk{display:grid;gap:20px;align-items:stretch}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px}
+.tone0{--accent:#b72842;--shade:#ffeaee}.tone1{--accent:#205c9e;--shade:#e7f0ff}.tone2{--accent:#137259;--shade:#def6ec}
+#appRoot .dashboard button.metric.box{border-radius:15px!important;padding:22px;color:var(--muted);font-size:1rem!important}
+.metric>div{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:10px 0}
+.metric strong{color:var(--accent);font-size:2.6rem;font-weight:720;line-height:1.2;font-variant-numeric:tabular-nums}
+.dashboard small{font-size:.84rem;color:var(--muted);font-weight:450;display:block;line-height:1.45}
+.meter{display:block;border-radius:8px;background:#edf2f8;overflow:hidden;height:10px}
+.metric .meter{width:55%}.meter i{display:block;background:var(--accent);height:100%;border-radius:8px}
+.dash-lower{grid-template-columns:1.85fr 1fr}
+#appRoot .dashboard .start,#appRoot .dashboard .progress{padding:23px!important}
+.start .line{margin:-7px 0 10px}
+#appRoot .dashboard .person,#appRoot .dashboard .caseRow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:17px 0;border-top:1px solid var(--hair);border-radius:0!important}
+.person strong,.caseRow .tag{margin-left:auto;flex-shrink:0;color:var(--link);font-weight:650}
+.person b,.caseRow b{display:block;font-size:1rem;margin-bottom:3px;font-weight:680}
+.avatar{display:grid;place-items:center;height:43px;width:43px;flex-shrink:0;border-radius:50%;color:var(--accent);background:var(--shade)}
+#appRoot .dashboard .bar{display:block;text-align:left;width:100%;padding:14px 0;margin:9px 0;font-weight:500!important;font-size:.96rem!important}
+.bar span:first-child{display:flex;justify-content:space-between;margin-bottom:11px}
+#appRoot .dashboard button:is(.bar,.person,.caseRow):hover{background:#f1f6fb;filter:none}
+#appRoot .dashboard .metric:hover{border-color:var(--accent);filter:none}
+.desk{grid-template-columns:minmax(300px, .83fr) minmax(0,1.3fr);align-items:start}
+#appRoot .dashboard .roster{padding:18px 0 4px!important;overflow:hidden}
+#appRoot .roster :is(input,select){padding:10px 12px;width:100%}
+#appRoot .roster #findFellow{width:calc(100% - 36px);margin:0 18px;font-size:1rem!important;background:#f5f8fc!important}
+.roster .filters,.roster details,.roster .count{margin:10px 18px}
+.roster .filters{display:flex;gap:12px}.roster details{margin-top:0}
+.roster details select{margin:4px 0}
+.roster .count{font-size:.86rem;color:var(--muted)}
+#appRoot .dashboard #caseList{max-height:60vh;overflow:auto}
+#appRoot .dashboard .caseRow{padding:17px 16px;gap:6px;border-left:4px solid transparent}
+#appRoot .dashboard .caseRow[aria-pressed=true]{background:#eaf3ff;border-left-color:#235fa3}
+#appRoot .dashboard .caseRow:focus-visible{outline-offset:-4px!important}
+#caseList p{padding:15px}
+.dashboard .tag{font-size:.8rem;font-weight:650;padding:5px 12px;border-radius:40px}
+.dashboard :is(.t0,.t1){background:#ffe6ed;color:#a8203a}.dashboard .t2{background:#fff0cf;color:#865312}.dashboard :is(.t3,.t4){background:#dff6ed;color:#14674c}
+#appRoot .dashboard .record{padding:24px}
+#appRoot .record h2{font-size:1.65rem!important}
+.record .reason{margin-top:18px;padding:18px 0;border-top:1px solid var(--hair)}
+.record ul{padding-left:20px;font-size:.9rem}
+#appRoot .record .draft{padding:16px;background:#f0f5fb;border-radius:12px}
+#appRoot .record #messageDraftInput{font-size:1rem!important;min-height:115px;resize:vertical}
+#appRoot .record .outcome{margin:15px 0}
+#appRoot .record .outcome select{padding:9px 12px;text-transform:capitalize}
+#appRoot .record .draft label{color:var(--link)!important}
+#appRoot .record .draft button{background:white;border:1px solid #c7d5e6;color:var(--ink)!important}
+#appRoot .record .draft #approveDraftBtn{background:var(--ink)!important;color:white!important}
+#appRoot .record .draft #rejectDraftBtn{color:#aa203b!important}
+#appRoot .record .draft #copyDraftBtn{background:white!important;color:var(--ink)!important}
+#appRoot .record .grid{grid-template-columns:1fr 1fr!important;margin:14px 0}
+#backList{display:none}
+@media(max-width:1100px){.metrics,.dash-lower,.desk{gap:14px!important}#appRoot .dashboard .metric.box{padding:15px!important}.desk{grid-template-columns:310px minmax(0,1fr)}.dashboard .record .flex{flex-wrap:wrap}}
+@media(max-width:950px){body>header.bp-sidebar nav.bp-side-nav{grid-template-columns:repeat(5,1fr)!important}body .bp-sidebar nav .tab-btn{justify-content:center!important;padding:5px!important}body .bp-sidebar nav .tab-btn span:not(.bp-nav-count){font-size:.8rem!important}}
+@media(max-width:760px){
+.desk,.dash-lower{grid-template-columns:1fr}#backList{display:block}#appRoot .dashboard #caseList{max-height:245px}
+#appRoot .dashboard .start,#appRoot .dashboard .progress,#appRoot .dashboard .record{padding:17px!important}
+#appRoot .dashboard .metrics{grid-template-columns:1fr;gap:8px!important}
+#appRoot .dashboard .metric.box{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:12px 16px!important}
+.metric>div{grid-column:2;grid-row:1/3;margin:0}.metric .meter{display:none}.metric strong{font-size:1.85rem}
+body>header.bp-sidebar nav.bp-side-nav{grid-template-columns:repeat(6,1fr)!important}
+body>header.bp-sidebar nav .tab-btn{grid-column:span 2}body>header.bp-sidebar nav .tab-btn:nth-child(-n+2){grid-column:span 3}
+#appRoot .dashboard .person{gap:9px}.person strong{font-size:.8rem}.avatar{width:34px;height:34px}
+}
+#appRoot .dashboard .roster .caseRow:focus-visible{outline-offset:-4px!important}
+#appRoot .dashboard .caseRow[aria-pressed=true] .tag{font-weight:750}
+@media(max-width:950px){body .bp-sidebar nav .tab-btn #navUrgentBadge{position:static!important;transform:none!important;margin:0!important}}
+@media(max-width:420px){#appRoot .dashboard .caseRow{flex-wrap:wrap}#appRoot .dashboard .person{flex-wrap:wrap}}
 </style></head>
 <body class="min-h-screen flex flex-col">
   <noscript>Enable JavaScript to use this offline demo. Use fictional data only.</noscript><a class="skip-link" href="#appRoot">Skip to main content</a>
@@ -1134,22 +1266,23 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
 
     <div class="bp-sidebar-label">WORKSPACE</div>
     <nav aria-label="Main workspace views" class="bp-side-nav">
-      <button type="button" data-tab="intake" class="tab-btn">
-        <span class="bp-nav-icon" aria-hidden="true">＋</span>
-        <span>Fellow intake</span>
-      </button>
+      <button type="button" data-tab="home" class="tab-btn"><span>Overview</span></button>
       <button type="button" data-tab="queue" class="tab-btn">
         <span class="bp-nav-icon" aria-hidden="true">≡</span>
-        <span>Intervention queue</span>
+        <span>Fellow queue</span>
         <span id="navUrgentBadge" class="bp-nav-count">0</span>
+      </button>
+      <button type="button" data-tab="intake" class="tab-btn">
+        <span class="bp-nav-icon" aria-hidden="true">＋</span>
+        <span>Add check-in</span>
       </button>
       <button type="button" data-tab="aggregate" class="tab-btn">
         <span class="bp-nav-icon" aria-hidden="true">▥</span>
-        <span>Outcomes &amp; insights</span>
+        <span>Reports</span>
       </button>
       <button type="button" data-tab="runbook" class="tab-btn">
         <span class="bp-nav-icon" aria-hidden="true">⚙</span>
-        <span>Rules &amp; exports</span>
+        <span>Settings</span>
       </button>
     </nav>
 
@@ -1166,7 +1299,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
   <div class="bp-topbar">
     <div class="bp-topbar-title">
       <span class="bp-mobile-brand">BP</span>
-      <div><strong id="bpTopbarHeading">Fellow intake</strong><small>Chicago demonstration workspace</small></div>
+      <div><strong id="bpTopbarHeading">Overview</strong><small>Chicago · Independent demo</small></div>
     </div>
     <div class="bp-topbar-actions">
       <label for="campusFilter" class="sr-only">Filter by Campus</label>
@@ -1178,7 +1311,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
   </div>
 
   <!-- Main Workspace Container -->
-  <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"></main>
+  <main id="appRoot" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"></main>
 
   <!-- Toast Notification -->
   <div id="toastContainer" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
@@ -2211,9 +2344,15 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
       // =========================================================================
       function createDefaultState() {
         return {
-          activeTab: 'intake',
+          activeTab: 'home',
           campusFilter: 'ALL',
-          fellows: JSON.parse(JSON.stringify(SEED_FELLOWS)),
+          fellows: JSON.parse(JSON.stringify(SEED_FELLOWS)).map(f=>{
+            // These fictional outcomes apply only when starting a fresh demo.
+            if(f.fellow_id==='DEMO-1002')f.follow_up_status='interview';
+            if(f.fellow_id==='DEMO-1003')f.follow_up_status='contacted';
+            if(f.fellow_id==='DEMO-1005'){f.follow_up_status='internship_secured';f.completedAt=new Date().toISOString()}
+            return f;
+          }),
           rules: { ...DEFAULT_RULES },
           csvMapping: JSON.parse(JSON.stringify(DEFAULT_CSV_MAPPING)),
           selectedFellowId: 'DEMO-1001',
@@ -2270,6 +2409,26 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
       }
 
       let state = loadState();
+      let reviewing=false, lastReviewed='', guided=false;
+      function nextId(){
+        let n=1013;
+        while(state.fellows.some(f=>f.fellow_id==='DEMO-'+n)) n++;
+        return 'DEMO-'+n;
+      }
+      function toQueue(){resetQueue();
+        state.campusFilter=state.queueTierFilter=state.queueStatusFilter='ALL';
+        state.activeTab='queue'; guided=true; reviewing=false;
+        state.intakeDraft={...createDefaultState().intakeDraft,rawNote:'',preferred_name:'',fellow_id:nextId(),cohort:''};
+        runExtractionOnDraft();lastReviewed='';render();focusPanel('casePanel')
+      }
+      function focusPanel(id){
+        const target=document.getElementById(id);
+        target?.focus?.({preventScroll:true});target?.scrollIntoView?.({block:'start',behavior:'instant'});
+      }
+      function steps(n){
+        return '<ol class="steps" aria-label="Check-in progress">'+['Add note','Review profile','Follow up'].map((v,i)=>'<li '+(i+1===n?'aria-current="step"':'')+'><b>'+(i+1<n?'✓':i+1)+'</b>'+v+'</li>').join('')+'</ol>';
+      }
+
 
       function saveState() {
         try {
@@ -2388,10 +2547,10 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
 
         const urgentCount = getFilteredFellows().filter((f) => {
           const t = evaluateNeeds(f, state.rules).tier;
-          return t === 'urgent' || t === 'human_review_required';
+          return stageOf(f)!=='done' && (t==='urgent'||t==='human_review_required');
         }).length;
         const badge = document.getElementById('navUrgentBadge');
-        if (badge) badge.textContent = String(urgentCount);
+        if(badge){badge.textContent=String(urgentCount);badge.setAttribute('aria-label',urgentCount+' urgent or staff review cases');}
 
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           const isActive = btn.dataset.tab === state.activeTab;
@@ -2409,25 +2568,15 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
           low: 'bg-slate-100 text-slate-700 border-slate-300',
         };
 
-        return `
-          <div class="space-y-5">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-semibold text-slate-900">Create a Fellow profile</h2>
-                <p class="text-sm text-slate-600">Choose a sample or paste a note and select Extract facts. Review the profile, then save it to open the queue. Use fictional data only.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-sm focus-ring">
-                  <span>Import CSV</span>
-                  <input id="csvFileInput" type="file" accept=".csv,text/csv" class="sr-only" />
-                </label>
-                <button id="clearIntakeBtn" type="button" class="px-3 py-1.5 rounded-md bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 focus-ring">
-                  Blank Note
-                </button>
-              </div>
-            </div>
 
-            ${d.csvReport ? `
+        const sample = QUICK_MESSY_NOTES.findIndex(q=>q.note===d.rawNote);
+        return `<div class="simple">
+          ${steps(reviewing?2:1)}
+          <div class="intro">
+            <h1>${reviewing?'Check the profile':'Add a check-in'}</h1>
+            <p>${reviewing?'Correct any mistakes. Leave unknown details blank. Fields marked * are required.':(sample>=0?'Review the sample below or start a blank note.':'Choose a sample or paste a check-in note.')+' Use fictional information only.'}</p>
+          </div>
+                      ${d.csvReport ? `
               <div class="p-3.5 rounded-lg border ${d.csvReport.errors.length ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'} text-xs space-y-1">
                 <div class="flex items-center justify-between">
                   <strong class="text-slate-900">CSV Import Result: ${d.csvReport.imported.length} added, ${d.csvReport.duplicates.length} duplicate(s) skipped, ${d.csvReport.errors.length} error(s)</strong>
@@ -2438,82 +2587,39 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
               </div>
             ` : ''}
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <!-- Left Column: Raw Input -->
-              <section class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
-                <div>
-                  <span class="text-xs font-semibold text-slate-700 block mb-2">1. Try a sample note</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${QUICK_MESSY_NOTES.map((q, idx) => `
-                      <button type="button" data-sample-idx="${idx}" class="load-sample-btn text-xs px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition focus-ring">
-                        ${escapeHtml(q.label)}
-                      </button>
-                    `).join('')}
-                  </div>
-                </div>
 
-                <div>
-                  <label for="rawNoteInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Or paste a fictional check-in note</label>
-                  <textarea id="rawNoteInput" rows="6" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="Paste raw check-in notes here...">${escapeHtml(d.rawNote)}</textarea>
-                </div>
-
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-slate-500">Only details in the note are used.</span>
-                  <button id="extractBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition focus-ring">
-                    Extract facts
-                  </button>
-                </div>
-
-                ${meta ? `
-                  <div class="pt-3 border-t border-slate-100 space-y-3">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-semibold text-slate-700">Extraction Evidence</span>
-                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${confColors[meta.confidence]}">
-                        Confidence: ${meta.confidence.toUpperCase()}
-                      </span>
-                    </div>
-                    ${Object.keys(meta.evidence).length > 0 ? `
-                      <div class="space-y-1.5">
-                        ${Object.entries(meta.evidence).map(([k, v]) => `
-                          <div class="text-xs flex items-start gap-2 bg-slate-50 rounded px-2.5 py-1.5 border border-slate-100">
-                            <span class="font-mono-code text-[11px] text-blue-700 shrink-0">${escapeHtml(k)}:</span>
-                            <span class="text-slate-700">"${escapeHtml(v)}"</span>
-                          </div>
-                        `).join('')}
-                      </div>
-                    ` : `<p class="text-xs text-slate-500 italic">No explicit structured fields detected in note.</p>`}
-
-                    ${meta.missingInfo.length > 0 ? `
-                      <div class="rounded-lg bg-amber-50 border border-amber-200 p-3">
-                        <div class="text-xs font-semibold text-amber-900 mb-1">Missing Information to Ask Next (Not Guessed)</div>
-                        <ul class="list-disc pl-4 space-y-0.5 text-xs text-amber-900">
-                          ${meta.missingInfo.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}
-                        </ul>
-                      </div>
-                    ` : ''}
-                  </div>
-                ` : ''}
-              </section>
-
-              <!-- Right Column: Editable Structured Needs Profile -->
-              <section class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div>
-                    <h3 class="text-sm font-semibold text-slate-900">2. Check the Fellow’s profile</h3>
-                    <p class="text-xs text-slate-500">Leave unknown numbers blank — blank stays "Not provided" and is never treated as 0.</p>
-                  </div>
-                  <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-100 text-slate-600">SYNTHETIC</span>
-                </div>
-
-                ${d.validationErrors.length > 0 ? `
-                  <div class="rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800 space-y-1">
+          <div class="work">
+          <section class="panel" ${reviewing?'hidden':''}>
+            <div class="line"><label for="sampleChoice">Example</label><button id="clearIntakeBtn" class="quiet">Start blank</button></div>
+            <select id="sampleChoice">
+              <option disabled ${sample<0?'selected':''}>Choose a sample</option>
+              ${QUICK_MESSY_NOTES.map((q,i)=>`<option value="${i}" ${sample===i?'selected':''}>${escapeHtml(q.name)} · ${['Internship search','Missing details','Many applications','Staff review'][i]}</option>`).join('')}
+            </select>
+            <label for="rawNoteInput">Check-in note</label>
+            <textarea id="rawNoteInput" rows="7" placeholder="Name, graduation year, internship progress and what the Fellow needs…">${escapeHtml(d.rawNote)}</textarea>
+            <div class="line">                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-sm focus-ring">
+                  <span>Import CSV</span>
+                  <input id="csvFileInput" type="file" accept=".csv,text/csv" class="sr-only" />
+                </label>
+<button id="extractBtn" class="go">Review profile →</button></div>
+          </section>
+          <aside class="guide" ${reviewing?'hidden':''}>
+            <h3>How it works</h3>
+            <p><b>1 &nbsp; Add a note</b>Choose a sample or paste a fictional note.</p>
+            <p><b>2 &nbsp; Check the details</b>Review the information pulled from the note before saving.</p>
+            <p><b>3 &nbsp; Choose a follow-up</b>See why the Fellow needs support, then review a draft or involve a coach. Nothing is sent.</p>
+            <button class="quiet" id="jumpQueue">Open existing cases →</button>
+          </aside>
+          <section class="panel review" ${reviewing?'':'hidden'}>
+                          ${d.validationErrors.length > 0 ? `
+                  <div role="alert" class="rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800 space-y-1">
                     <strong>Fix before saving:</strong>
                     <ul class="list-disc pl-4">${d.validationErrors.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
                   </div>
                 ` : ''}
 
                 ${d.duplicateMatch ? `
-                  <div class="rounded-lg bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950 space-y-2">
+                  <div role="alert" class="rounded-lg bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950 space-y-2">
                     <div class="font-semibold">Possible Duplicate Detected (${escapeHtml(d.duplicateMatch.matchType === 'exact_id' ? 'Exact Fellow ID' : 'Same Name & Cohort')})</div>
                     <p>Matches existing synthetic record <strong>${escapeHtml(d.duplicateMatch.matchedFellow.fellow_id)} (${escapeHtml(d.duplicateMatch.matchedFellow.preferred_name)})</strong>. Braven Pulse will not silently merge records.</p>
                     <div class="flex flex-wrap gap-2 pt-1">
@@ -2523,13 +2629,13 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                   </div>
                 ` : ''}
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="fields"><h3>Fellow details</h3>
                   <div>
-                    <label for="f_id" class="block text-xs font-medium text-slate-700 mb-1">Synthetic Fellow ID *</label>
+                    <label for="f_id" class="block text-xs font-medium text-slate-700 mb-1">Fellow ID *</label>
                     <input id="f_id" type="text" value="${escapeHtml(d.fellow_id)}" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm font-mono-code" placeholder="DEMO-1009" />
                   </div>
                   <div>
-                    <label for="f_name" class="block text-xs font-medium text-slate-700 mb-1">Synthetic Preferred Name *</label>
+                    <label for="f_name" class="block text-xs font-medium text-slate-700 mb-1">Preferred name *</label>
                     <input id="f_name" type="text" value="${escapeHtml(d.preferred_name)}" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm" placeholder="e.g., Elena G." />
                   </div>
                   <div>
@@ -2541,12 +2647,18 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                     <input id="f_cohort" type="text" value="${escapeHtml(d.cohort)}" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm" />
                   </div>
                   <div>
-                    <label for="f_grad" class="block text-xs font-medium text-slate-700 mb-1">Graduation Year (blank = unknown)</label>
+                    <label for="f_grad" class="block text-xs font-medium text-slate-700 mb-1">Graduation Year</label>
                     <input id="f_grad" type="number" min="2024" max="2033" value="${escapeHtml(d.graduation_year)}" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm" placeholder="Not provided" />
                   </div>
                   <div>
-                    <label for="f_major" class="block text-xs font-medium text-slate-700 mb-1">Major (blank = unknown)</label>
+                    <label for="f_major" class="block text-xs font-medium text-slate-700 mb-1">Major</label>
                     <input id="f_major" type="text" value="${escapeHtml(d.major)}" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm" placeholder="Not provided" />
+                  </div>
+                  <h3>Internship search</h3><div>
+                    <label for="f_status" class="block text-xs font-medium text-slate-700 mb-1">Internship Status</label>
+                    <select id="f_status" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm bg-white">
+                      ${ALLOWED_INTERNSHIP_STATUS.map((s) => `<option value="${s}" ${d.internship_status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
                   </div>
                   <div>
                     <label for="f_comm" class="block text-xs font-medium text-slate-700 mb-1">Career Community</label>
@@ -2555,17 +2667,11 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                     </select>
                   </div>
                   <div>
-                    <label for="f_status" class="block text-xs font-medium text-slate-700 mb-1">Internship Status</label>
-                    <select id="f_status" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm bg-white">
-                      ${ALLOWED_INTERNSHIP_STATUS.map((s) => `<option value="${s}" ${d.internship_status === s ? 'selected' : ''}>${s}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div>
-                    <label for="f_warm" class="block text-xs font-medium text-slate-700 mb-1">Warm Introductions (blank = unknown)</label>
+                    <label for="f_warm" class="block text-xs font-medium text-slate-700 mb-1">Warm Introductions</label>
                     <input id="f_warm" type="number" min="0" value="${escapeHtml(d.warm_intros_count)}" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm" placeholder="Unknown (not 0)" />
                   </div>
                   <div>
-                    <label for="f_cold" class="block text-xs font-medium text-slate-700 mb-1">Cold Applications (blank = unknown)</label>
+                    <label for="f_cold" class="block text-xs font-medium text-slate-700 mb-1">Cold Applications</label>
                     <input id="f_cold" type="number" min="0" value="${escapeHtml(d.cold_applications_count)}" class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm" placeholder="Unknown" />
                   </div>
                   <div>
@@ -2586,27 +2692,97 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                  <span class="text-xs text-slate-500">3. Save the reviewed profile.</span>
+                  <span class="text-xs text-slate-500"><button type="button" id="backNote" class="quiet">← Edit note</button></span>
                   <button id="saveProfileBtn" type="button" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition focus-ring">
-                    Save and open queue
+                    Save &amp; follow up →
                   </button>
                 </div>
-              </section>
-            </div>
-          </div>
-        `;
+
+          </section>
+          <aside class="guide" ${reviewing?'':'hidden'}>
+            <h3>What the note says</h3>
+            <div class="snapshot"><div><strong>${escapeHtml(String(meta?.extracted?.cold_applications_count ?? '—'))}</strong>Applications</div><div><strong>${escapeHtml(String(meta?.extracted?.warm_intros_count ?? '—'))}</strong>Introductions</div></div>
+            <details open><summary>Original note</summary><p>${escapeHtml(d.rawNote)}</p></details>
+            ${meta?.missingInfo?.length?`<h3>Ask next</h3><ul>${meta.missingInfo.map(q=>`<li>${escapeHtml(q)}</li>`).join('')}</ul>`:''}
+            <details><summary>See how fields were filled</summary>                ${meta ? `
+                  <div class="pt-3 border-t border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-semibold text-slate-700">Extraction Evidence</span>
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${confColors[meta.confidence]}">
+                        Confidence: ${meta.confidence.toUpperCase()}
+                      </span>
+                    </div>
+                    ${Object.keys(meta.evidence).length > 0 ? `
+                      <div class="space-y-1.5">
+                        ${Object.entries(meta.evidence).map(([k, v]) => `
+                          <div class="text-xs flex items-start gap-2 bg-slate-50 rounded px-2.5 py-1.5 border border-slate-100">
+                            <span class="font-mono-code text-[11px] text-blue-700 shrink-0">${escapeHtml(k)}:</span>
+                            <span class="text-slate-700">"${escapeHtml(v)}"</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : `<p class="text-xs text-slate-500 italic">No explicit structured fields detected in note.</p>`}
+
+</div>` : ''}</details>
+          </aside>
+          </div></div>`;
       }
 
-      function renderQueueScreen() {
-        const filtered = getFilteredFellows()
-          .map((f) => ({ fellow: f, evalRes: evaluateNeeds(f, state.rules) }))
-          .filter(({ fellow, evalRes }) => {
-            if (state.queueTierFilter !== 'ALL' && evalRes.tier !== state.queueTierFilter) return false;
-            if (state.queueStatusFilter !== 'ALL' && fellow.follow_up_status !== state.queueStatusFilter) return false;
-            return true;
-          })
-          .sort((a, b) => a.evalRes.priorityRank - b.evalRes.priorityRank || a.fellow.fellow_id.localeCompare(b.fellow.fellow_id));
-
+      let searchTerm='', scope='all';
+      const groups={all:'All Fellows',todo:'Need follow-up',waiting:'Awaiting approval',week:'Completed this week',done:'Completed',active:'In progress'};
+      const tags=['Staff review','Urgent','Watchlist','Routine','Ready'];
+      function stageOf(f){
+        return ['closed','internship_secured'].includes(f.follow_up_status)?'done':
+          ['not_started','unknown'].includes(f.follow_up_status)?'todo':'active';
+      }
+      function resetQueue(){
+        scope='all';searchTerm='';state.queueTierFilter=state.queueStatusFilter='ALL';
+      }
+      function cases(){
+        const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-(start.getDay()+6)%7);
+        return getFilteredFellows().map(fellow=>{
+          const evalRes=evaluateNeeds(fellow,state.rules),stage=stageOf(fellow);
+          return {fellow,evalRes,stage,waiting:stage!=='done'&&!evalRes.suppressAutoDraft&&fellow.approval_status==='pending',
+            week:stage==='done'&&Date.parse(fellow.completedAt)>=start.getTime()};
+        }).sort((a,b)=>Number(a.stage==='done')-Number(b.stage==='done')||a.evalRes.priorityRank-b.evalRes.priorityRank||a.fellow.fellow_id.localeCompare(b.fellow.fellow_id));
+      }
+      function fits(row,k){return k==='all'||row.stage===k||(k==='waiting'&&row.waiting)||(k==='week'&&row.week)}
+      function titleRow(title,sub){
+        return `<div class="dash-head"><div><h1>${title}</h1><p>${sub}</p></div><button class="addNote" id="newNote">＋ Add check-in</button></div>`
+      }
+      function avatar(f){
+        return escapeHtml(f.preferred_name.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())
+      }
+      function renderHome(){
+        const rows=cases(), count=k=>rows.filter(r=>fits(r,k)).length;
+        const hour=new Date().getHours(), greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+        const list=rows.filter(r=>r.stage!=='done').slice(0,4);
+        return `<div class="dashboard">
+          ${titleRow(greeting+', Klord','Here’s what needs your attention today.')}
+          <div class="metrics">${['todo','waiting','week'].map((k,i)=>{
+            const n=count(k);
+            return `<button class="metric box tone${i}" data-scope="${k}">
+              <span>${groups[k]}</span><div><strong>${n}</strong><span class="meter" aria-hidden="true"><i style="width:${100*n/(rows.length||1)}%"></i></span></div>
+              <small>${['No follow-up recorded','Open drafts to review','Closed or placed since Monday'][i]}</small></button>`
+          }).join('')}</div>
+          <div class="dash-lower">
+            <section class="box start"><div class="line"><h2>Start here</h2><button class="quiet" data-scope="all">Full queue →</button></div>
+            ${list.map(({fellow:f,evalRes:e},i)=>{
+              const why=e.suppressAutoDraft?'Staff review required':f.approval_status==='approved'?'Record the follow-up outcome':f.approval_status==='rejected'?'Revise the draft':f.warm_intros_count===0?'No warm introductions':f.internship_status==='interviewing'?'Check interview progress':tags[e.priorityRank]+' · Review next steps';
+              return `<button class="person" data-open="${escapeHtml(f.fellow_id)}"><span class="avatar tone${i%3}">${avatar(f)}</span><span><b>${escapeHtml(f.preferred_name)}</b><small>${why}</small></span><strong>${e.suppressAutoDraft?'Review':f.approval_status==='approved'?'Update':'Open'} →</strong></button>`
+            }).join('')||'<p>No open cases for this campus.</p>'}</section>
+            <section class="box progress"><h2>Follow-ups</h2><p>${rows.length} ${rows.length===1?'Fellow':'Fellows'} in this view</p>
+            ${['done','active','todo'].map((k,i)=>`<button data-scope="${k}" class="bar tone${2-i}"><span>${i===2?'To start':groups[k]}<b>${count(k)}</b></span><span class="meter"><i style="width:${100*count(k)/(rows.length||1)}%"></i></span></button>`).join('')}
+            <small>Select a count to see the Fellows behind it. Drafts can overlap with open cases.</small></section>
+          </div></div>`
+      }
+      function renderQueueScreen(){
+        const filtered=cases().filter(row=>{
+          const {fellow:f,evalRes:e}=row;
+          return fits(row,scope)&&(state.queueTierFilter==='ALL'||e.tier===state.queueTierFilter)
+            &&(state.queueStatusFilter==='ALL'||f.follow_up_status===state.queueStatusFilter)
+            &&[f.preferred_name,f.fellow_id,f.major].join(' ').toLowerCase().includes(searchTerm.trim().toLowerCase())
+        });
         let selected = filtered.find((x) => x.fellow.fellow_id === state.selectedFellowId) || filtered[0] || null;
         if (selected) state.selectedFellowId = selected.fellow.fellow_id;
 
@@ -2617,15 +2793,15 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
               : (selected.fellow.approved_message || (draft ? draft.messageDraft : '')))
           : '';
 
-        return `
-          <div class="space-y-5">
-            <div class="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-semibold text-slate-900">Needs &amp; Intervention Queue</h2>
-                <p class="text-sm text-slate-600">Sorted by support need and urgency—never by perceived talent or employer prestige. Demo actions only; no SMS or external message is sent.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <select id="queueTierFilter" aria-label="Filter by priority tier" class="text-xs rounded-md border border-slate-300 bg-white px-2.5 py-1.5">
+        return `<div class="dashboard">
+        ${titleRow('Fellow queue','Review priority cases and decide who to contact.')}
+        <div class="desk">
+        <section class="box roster">
+          <input type="search" id="findFellow" aria-label="Search Fellows by name, ID or major" placeholder="Search Fellows…" value="${escapeHtml(searchTerm)}">
+          <div class="filters"><select id="scope" aria-label="Show cases">${Object.entries(groups).map(([key,label])=>`<option value="${key}" ${scope===key?'selected':''}>${label}</option>`).join('')}</select>
+          <button class="quiet" id="allCases">Clear</button></div>
+          <details ${state.queueTierFilter!=='ALL'||state.queueStatusFilter!=='ALL'?'open':''}><summary>Priority and outcome</summary>
+                          <select id="queueTierFilter" aria-label="Filter by priority tier" class="text-xs rounded-md border border-slate-300 bg-white px-2.5 py-1.5">
                   <option value="ALL">All Priority Tiers</option>
                   ${ALLOWED_TIERS.map((t) => `<option value="${t}" ${state.queueTierFilter === t ? 'selected' : ''}>${TIER_META[t].label}</option>`).join('')}
                 </select>
@@ -2633,106 +2809,31 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                   <option value="ALL">All Follow-Up Statuses</option>
                   ${ALLOWED_FOLLOW_UP_STATUS.map((s) => `<option value="${s}" ${state.queueStatusFilter === s ? 'selected' : ''}>${s.replace(/_/g, ' ')}</option>`).join('')}
                 </select>
-              </div>
-            </div>
 
-            ${filtered.length === 0 ? `
-              <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-600">
-                No synthetic Fellows match the current filters. Clear filters or add a Fellow in Tab 1.
-              </div>
-            ` : `
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left Master List -->
-                <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-[680px] overflow-y-auto scroll-thin">
-                  ${filtered.map(({ fellow, evalRes }) => {
-                    const meta = TIER_META[evalRes.tier];
-                    const isSel = selected && selected.fellow.fellow_id === fellow.fellow_id;
-                    return `
-                      <button type="button" data-select-fellow="${escapeHtml(fellow.fellow_id)}" class="select-fellow-btn w-full text-left p-3.5 transition focus-ring ${isSel ? 'bg-blue-50/70 border-l-4 border-l-blue-600' : 'hover:bg-slate-50 border-l-4 border-l-transparent'}">
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="font-semibold text-sm text-slate-900">${escapeHtml(fellow.preferred_name)}</span>
-                          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${meta.badge}">${meta.label}</span>
-                        </div>
-                        <div class="text-xs text-slate-600 mt-1">
-                          ${escapeHtml(fellow.major || 'Major unknown')} · ${fellow.graduation_year ? `Class of ${fellow.graduation_year}` : 'Grad year unknown'}
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
-                          <span class="font-mono-code">${escapeHtml(fellow.fellow_id)}</span>
-                          <span>Follow-up: <strong class="text-slate-700">${escapeHtml(fellow.follow_up_status.replace(/_/g, ' '))}</strong></span>
-                        </div>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-
-                <!-- Right Detail Workspace -->
-                <div class="lg:col-span-8 space-y-4">
-                  ${selected ? `
-                    <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-                      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
-                        <div>
-                          <div class="flex flex-wrap items-center gap-2">
-                            <h3 class="text-base font-semibold text-slate-900">${escapeHtml(selected.fellow.preferred_name)}</h3>
-                            <span class="font-mono-code text-xs text-slate-500">${escapeHtml(selected.fellow.fellow_id)}</span>
-                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border ${TIER_META[selected.evalRes.tier].badge}">${TIER_META[selected.evalRes.tier].label}</span>
-                            ${selected.evalRes.isOverridden ? `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300">Staff Override</span>` : ''}
-                          </div>
-                          <p class="text-xs text-slate-600 mt-1">
-                            ${escapeHtml(selected.fellow.campus)} · ${escapeHtml(selected.fellow.cohort)} · ${escapeHtml(selected.fellow.major || 'Major not provided')} (${escapeHtml(selected.fellow.career_community)})
-                          </p>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                          <label for="followUpSelect" class="text-xs font-medium text-slate-700">Outcome:</label>
-                          <select id="followUpSelect" class="text-xs rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-medium">
-                            ${ALLOWED_FOLLOW_UP_STATUS.map((s) => `<option value="${s}" ${selected.fellow.follow_up_status === s ? 'selected' : ''}>${s.replace(/_/g, ' ')}</option>`).join('')}
-                          </select>
-                        </div>
-                      </div>
-
-                      <!-- Confirmed Facts Summary -->
-                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
-                          <div class="text-slate-500">Internship Status</div>
-                          <div class="font-semibold text-slate-900 mt-0.5 capitalize">${escapeHtml(selected.fellow.internship_status)}</div>
-                        </div>
-                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
-                          <div class="text-slate-500">Warm Intros</div>
-                          <div class="font-semibold text-slate-900 mt-0.5">${selected.fellow.warm_intros_count === null ? 'Not provided' : selected.fellow.warm_intros_count}</div>
-                        </div>
-                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
-                          <div class="text-slate-500">Cold Applications</div>
-                          <div class="font-semibold text-slate-900 mt-0.5">${selected.fellow.cold_applications_count === null ? 'Not provided' : selected.fellow.cold_applications_count}</div>
-                        </div>
-                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
-                          <div class="text-slate-500">Last Touchpoint</div>
-                          <div class="font-semibold text-slate-900 mt-0.5 font-mono-code">${escapeHtml(selected.fellow.last_touchpoint_date || 'Not provided')}</div>
-                        </div>
-                      </div>
-
-                      <!-- Transparent Why-Flagged Receipt -->
-                      <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5 space-y-2">
-                        <div class="text-xs font-semibold text-slate-900">Why This Record Is Prioritized Here (Transparent Rule Receipt)</div>
-                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
-                          ${selected.evalRes.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
-                        </ul>
-                        ${selected.evalRes.missingQuestions.length > 0 ? `
-                          <div class="pt-2 border-t border-slate-200 text-xs text-amber-900">
-                            <strong>Open Clarification Questions (Not Penalized):</strong> ${escapeHtml(selected.evalRes.missingQuestions.join(' '))}
-                          </div>
-                        ` : ''}
-                      </div>
-
-                      <!-- Human-Approved Message Draft -->
-                      <div class="space-y-2">
+          </details>
+          <div class="line count"><b>Priority first</b><span role="status">${filtered.length} ${filtered.length===1?'Fellow':'Fellows'}</span></div>
+          <div id="caseList" role="region" tabindex="-1" aria-label="Fellows by priority">
+            ${filtered.map(({fellow:f,evalRes:e,stage})=>`<button class="caseRow" data-select-fellow="${escapeHtml(f.fellow_id)}" aria-pressed="${f===selected.fellow}"><span><b>${escapeHtml(f.preferred_name)}</b><small>${escapeHtml(f.major||f.fellow_id)}</small></span><span class="tag t${stage==='done'?4:e.priorityRank}">${stage==='done'?'Completed':tags[e.priorityRank]}</span></button>`).join('')||'<p>No matching Fellows. Clear your search or change the campus.</p>'}
+          </div>
+        </section>
+        <div id="casePanel" role="region" aria-label="Selected Fellow" tabindex="-1">
+          <button id="backList" class="quiet">↑ Fellow list</button>
+          ${selected?`<div class="box record">
+          <div class="line"><h2>${escapeHtml(selected.fellow.preferred_name)}</h2><span class="tag t${selected.evalRes.priorityRank}">${TIER_META[selected.evalRes.tier].label}${selected.evalRes.isOverridden?' · adjusted':''}</span></div>
+          <p>${[selected.fellow.major,selected.fellow.graduation_year?'Class of '+selected.fellow.graduation_year:'',selected.fellow.fellow_id].filter(Boolean).map(escapeHtml).join(' · ')}</p>
+          <div class="reason"><h3>Why follow up?</h3>
+          <p>${escapeHtml(selected.evalRes.reasons[0]||'Check in on next steps.')}</p>
+          ${selected.evalRes.reasons.length>1||selected.evalRes.missingQuestions.length?`<details><summary>More context and questions</summary><ul>${selected.evalRes.reasons.slice(1).concat(selected.evalRes.missingQuestions).map(t=>`<li>${escapeHtml(t)}</li>`).join('')}</ul></details>`:''}</div>
+          <div class="draft">
+                                <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                          <label for="messageDraftInput" class="text-xs font-semibold text-slate-900">Suggested Outreach Draft (Demo Only — Nothing Is Sent)</label>
+                          <label for="messageDraftInput" class="text-xs font-semibold text-slate-900">${draft.suppressed?'Next step · Talk to a coach':'Suggested message · Nothing is sent'}</label>
                           ${!draft.suppressed ? `<span id="charCountLabel" class="text-[11px] font-mono-code ${currentMsg.length > 240 ? 'text-rose-700 font-semibold' : 'text-slate-500'}">${currentMsg.length} / 240 chars</span>` : ''}
                         </div>
 
                         ${draft.suppressed ? `
                           <div class="rounded-lg bg-rose-50 border border-rose-200 p-4 text-xs text-rose-900 space-y-1.5">
-                            <div class="font-semibold">Automated Outreach Drafting Suppressed — Direct Human Staff Review Required</div>
+                            <div class="font-semibold">Staff review required. Drafting is off for this case.</div>
                             <p>A possible personal stability or safety concern was flagged in this note. Braven Pulse does not diagnose conditions or draft automated nudges for sensitive records. Assign directly to a trained Braven staff member.</p>
                           </div>
                         ` : `
@@ -2740,21 +2841,49 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                           <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="text-xs">
                               Approval status:
-                              <span class="font-semibold ${selected.fellow.approval_status === 'approved' ? 'text-emerald-700' : selected.fellow.approval_status === 'rejected' ? 'text-rose-700' : 'text-amber-700'}">
+                              <span id="approvalLabel" class="font-semibold ${selected.fellow.approval_status === 'approved' ? 'text-emerald-700' : selected.fellow.approval_status === 'rejected' ? 'text-rose-700' : 'text-amber-700'}">
                                 ${escapeHtml(selected.fellow.approval_status.toUpperCase())}
                               </span>
                             </div>
                             <div class="flex flex-wrap gap-2">
                               <button id="regenDraftBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-slate-300 text-xs text-slate-700 hover:bg-slate-50 focus-ring">Reset Draft</button>
                               <button id="rejectDraftBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-rose-300 text-xs text-rose-700 hover:bg-rose-50 focus-ring">Reject</button>
-                              <button id="approveDraftBtn" type="button" class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium focus-ring">Approve Draft</button>
-                              <button id="copyDraftBtn" type="button" class="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium focus-ring">Copy Text</button>
+                              <button id="approveDraftBtn" type="button" class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium focus-ring">Approve draft</button>
+                              <button id="copyDraftBtn" type="button" class="px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium focus-ring">Copy text</button>
                             </div>
                           </div>
                         `}
                       </div>
 
-                      <!-- Coach / Staff Briefing -->
+          </div>
+          <div class="line outcome">                          <label for="followUpSelect" class="text-xs font-medium text-slate-700">Follow-up outcome</label>
+                          <select id="followUpSelect" class="text-xs rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-medium">
+                            ${ALLOWED_FOLLOW_UP_STATUS.map((s) => `<option value="${s}" ${selected.fellow.follow_up_status === s ? 'selected' : ''}>${s.replace(/_/g, ' ')}</option>`).join('')}
+                          </select>
+</div>
+          <details><summary>View full profile</summary>
+          <p>${[selected.fellow.campus,selected.fellow.cohort,selected.fellow.career_community].filter(Boolean).map(escapeHtml).join(' · ')}</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                          <div class="text-slate-500">Internship Status</div>
+                          <div class="font-semibold text-slate-900 mt-0.5 capitalize">${escapeHtml(selected.fellow.internship_status)}</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                          <div class="text-slate-500">Introductions</div>
+                          <div class="font-semibold text-slate-900 mt-0.5">${selected.fellow.warm_intros_count === null ? 'Not provided' : selected.fellow.warm_intros_count}</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                          <div class="text-slate-500">Applications</div>
+                          <div class="font-semibold text-slate-900 mt-0.5">${selected.fellow.cold_applications_count === null ? 'Not provided' : selected.fellow.cold_applications_count}</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+                          <div class="text-slate-500">Last check-in</div>
+                          <div class="font-semibold text-slate-900 mt-0.5 font-mono-code">${escapeHtml(selected.fellow.last_touchpoint_date || 'Not provided')}</div>
+                        </div>
+                      </div>
+
+          </details>
+                                <details ${draft.suppressed?"open":""}><summary>Coach brief and original note</summary>
                       <div class="rounded-lg border border-slate-200 p-3.5 space-y-1.5">
                         <div class="text-xs font-semibold text-slate-900">2-Minute Staff / Coach Briefing</div>
                         <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
@@ -2768,7 +2897,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                         ` : ''}
                       </div>
 
-                      <!-- Staff Override Controls -->
+                      </details><details><summary>Change priority</summary>
                       <div class="pt-3 border-t border-slate-100">
                         <div class="text-xs font-semibold text-slate-900 mb-2">Staff Priority Override (Always Available &amp; Logged)</div>
                         <div class="flex flex-wrap items-center gap-2">
@@ -2779,14 +2908,10 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
                           <input id="overrideReasonInput" type="text" value="${escapeHtml(selected.fellow.override_reason)}" placeholder="Reason for override (logged locally)" class="flex-1 min-w-[180px] text-xs rounded-md border border-slate-300 px-2.5 py-1.5" />
                           <button id="applyOverrideBtn" type="button" class="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium focus-ring">Apply Override</button>
                         </div>
-                      </div>
-                    </div>
-                  ` : ''}
-                </div>
-              </div>
-            `}
-          </div>
-        `;
+                      </div></details>
+
+          </div>`:'<div class="box record"><h2>No results</h2><p>Try a different name or select another group.</p></div>'}
+        </div></div></div>`;
       }
 
       function renderBarRows(cellsMap, totalForScale) {
@@ -2828,7 +2953,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
               </div>
               <div class="flex items-center gap-2">
                 <button id="exportAggCsvBtn" type="button" class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium focus-ring">
-                  Export Anonymized CSV
+                  Download group report
                 </button>
               </div>
             </div>
@@ -2960,7 +3085,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
         return `
           <div class="space-y-6">
             <div>
-              <h2 class="text-lg font-semibold text-slate-900">Staff Runbook, Configurable Rules &amp; Data Export</h2>
+              <h2 class="text-lg font-semibold text-slate-900">Rules &amp; exports</h2>
               <p class="text-sm text-slate-600">Built so a non-technical Braven coordinator can run weekly triage, adjust rules without code, and export review-ready CSVs after handoff.</p>
             </div>
 
@@ -2968,7 +3093,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
               <!-- Configurable Risk Rules -->
               <section class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
                 <div>
-                  <h3 class="text-sm font-semibold text-slate-900">Illustrative Risk Rules (Editable Without Code)</h3>
+                  <h3 class="text-sm font-semibold text-slate-900">When should staff follow up?</h3>
                   <p class="text-xs text-slate-500 mt-0.5">Prototype thresholds are illustrative and configurable—not official Braven policy. Updating immediately re-scores Tab 2 and Tab 3.</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
@@ -2998,7 +3123,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
               <!-- CSV Export & Column Mapping -->
               <section class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
                 <div>
-                  <h3 class="text-sm font-semibold text-slate-900">CSV Export for Review / Import (Not Live Salesforce Sync)</h3>
+                  <h3 class="text-sm font-semibold text-slate-900">Download demo files</h3>
                   <p class="text-xs text-slate-500 mt-0.5">Customize output headers to match your Salesforce or spreadsheet columns before downloading.</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto scroll-thin pr-1">
@@ -3020,7 +3145,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
             <!-- Weekly Staff Runbook & Safe-Use Checklist -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <section class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-                <h3 class="text-sm font-semibold text-slate-900">Plain-Language Weekly Staff Runbook (15-Minute Monday Workflow)</h3>
+                <h3 class="text-sm font-semibold text-slate-900">Your 15-minute weekly checklist</h3>
                 <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-700">
                   <li><strong>Import or paste notes (3 min):</strong> Export last week's check-in notes from Salesforce as CSV (or paste coach notes directly in Tab 1) and review any flagged duplicates.</li>
                   <li><strong>Check Human Review &amp; Urgent items first (5 min):</strong> Open Tab 2. Handle any <em>Human Review Required</em> records privately via direct staff outreach. Never use automated templates for sensitive situations.</li>
@@ -3076,7 +3201,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
       function render() {
         updateHeaderControls();
         const topbarHeading = document.getElementById('bpTopbarHeading');
-        const headingLabels = { intake: 'Fellow intake', queue: 'Intervention queue', aggregate: 'Outcomes & insights', runbook: 'Rules & exports' };
+        const headingLabels = {home:'Overview',intake:'Add check-in',queue:'Fellow queue',aggregate:'Reports',runbook:'Settings'};
         if (topbarHeading) topbarHeading.textContent = headingLabels[state.activeTab] || 'Workspace';
         const root = document.getElementById('appRoot');
         const sectionLabels = {
@@ -3097,12 +3222,24 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
           </div>
         `;
         let screen = '';
-        if (state.activeTab === 'intake') screen = renderIntakeScreen();
+        if(state.activeTab==='home') screen=renderHome();
+        else if (state.activeTab === 'intake') screen = renderIntakeScreen();
         else if (state.activeTab === 'queue') screen = renderQueueScreen();
         else if (state.activeTab === 'aggregate') screen = renderAggregateScreen();
         else screen = renderRunbookScreen();
-        root.innerHTML = screen;
+        const oldList=document.getElementById('caseList');
+        const previousScroll=oldList?.scrollTop||0;
+        root.innerHTML = (guided && state.activeTab==='queue'?steps(3):'')+screen;
         bindScreenListeners();
+        const nextList=document.getElementById('caseList');
+        if(nextList){
+          nextList.scrollTop=previousScroll;
+          const item=nextList.querySelector?.('[aria-pressed=true]');
+          if(item){
+            const box=nextList.getBoundingClientRect(),row=item.getBoundingClientRect();
+            if(row.top<box.top||row.bottom>box.bottom)nextList.scrollTop+=row.top-box.top;
+          }
+        }
       }
 
       function syncDraftFromInputs() {
@@ -3126,40 +3263,41 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
 
       function bindScreenListeners() {
         // Tab 1 listeners
-        document.querySelectorAll('.load-sample-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const q = QUICK_MESSY_NOTES[Number(btn.dataset.sampleIdx)];
-            state.intakeDraft.rawNote = q.note;
-            state.intakeDraft.fellow_id = q.id;
-            state.intakeDraft.preferred_name = q.name;
-            state.intakeDraft.campus = 'Chicago Demo Campus';
-            runExtractionOnDraft();
-            render();
-            showToast(`Loaded synthetic note: ${q.label}`, 'info');
-          });
+        const on=(id,evt,fn)=>document.getElementById(id)?.addEventListener(evt,fn);
+        const fresh=(q)=>{state.intakeDraft={...createDefaultState().intakeDraft,rawNote:q?.note||'',preferred_name:q?.name||'',fellow_id:q?.id||nextId(),cohort:''};lastReviewed='';runExtractionOnDraft();render();focusPanel('rawNoteInput')};
+        on('sampleChoice','change',e=>fresh(QUICK_MESSY_NOTES[Number(e.target.value)]));
+        on('clearIntakeBtn','click',()=>fresh(null));
+        on('rawNoteInput','input',e=>{
+          state.intakeDraft.rawNote=e.target.value;
+          document.getElementById('sampleChoice').selectedIndex=0;
+          e.target.setCustomValidity('');
         });
-
-        const clearIntakeBtn = document.getElementById('clearIntakeBtn');
-        if (clearIntakeBtn) {
-          clearIntakeBtn.addEventListener('click', () => {
-            state.intakeDraft.rawNote = '';
-            state.intakeDraft.fellow_id = `DEMO-${1010 + state.fellows.length}`;
-            state.intakeDraft.preferred_name = '';
-            runExtractionOnDraft();
-            render();
-          });
-        }
-
-        const extractBtn = document.getElementById('extractBtn');
-        if (extractBtn) {
-          extractBtn.addEventListener('click', () => {
-            syncDraftFromInputs();
-            runExtractionOnDraft();
-            render();
-            showToast('Extracted explicit facts only — verify before saving.', 'info');
-          });
-        }
-
+        on('extractBtn','click',()=>{
+          const el=document.getElementById('rawNoteInput');
+          if(!el.value.trim()){el.setCustomValidity('Add a note or choose a sample first.');el.reportValidity();return}
+          const note=el.value;
+          if(note!==lastReviewed){
+            if(!QUICK_MESSY_NOTES.some(q=>q.note===note && q.id===state.intakeDraft.fellow_id)){
+              state.intakeDraft={...createDefaultState().intakeDraft,rawNote:note,fellow_id:nextId(),preferred_name:'',cohort:''};
+            }
+            runExtractionOnDraft();lastReviewed=note;
+          }
+          reviewing=true;render();focusPanel('appRoot');
+        });
+        on('backNote','click',()=>{syncDraftFromInputs();reviewing=false;render();focusPanel('rawNoteInput')});
+        on('jumpQueue','click',()=>document.querySelector('[data-tab="queue"]').click());
+        on('backList','click',()=>focusPanel('caseList'));
+        on('newNote','click',()=>document.querySelector('[data-tab="intake"]').click());
+        on('allCases','click',()=>{resetQueue();render();document.getElementById('findFellow').focus()});
+        on('scope','change',e=>{scope=e.target.value;render()});
+        on('findFellow','input',e=>{
+          searchTerm=e.target.value;const pos=e.target.selectionStart;render();
+          const input=document.getElementById('findFellow');input.focus({preventScroll:true});input.setSelectionRange(pos,pos);
+        });
+        document.querySelectorAll('[data-scope],[data-open]').forEach(button=>button.addEventListener('click',()=>{
+          resetQueue();scope=button.dataset.scope||'all';state.selectedFellowId=button.dataset.open||null;
+          state.activeTab='queue';guided=false;render();focusPanel(button.dataset.open?'casePanel':'appRoot')
+        }));
         const csvInput = document.getElementById('csvFileInput');
         if (csvInput) {
           csvInput.addEventListener('change', (e) => {
@@ -3202,14 +3340,14 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
             });
             if (!valRes.valid) {
               state.intakeDraft.validationErrors = valRes.errors;
-              render();
+              render(); focusPanel('appRoot');
               return;
             }
             const dup = findDuplicates(valRes.normalized, state.fellows);
             if (dup.hasDuplicate) {
               state.intakeDraft.duplicateMatch = { ...dup, pendingNormalized: valRes.normalized };
               state.intakeDraft.validationErrors = [];
-              render();
+              render();focusPanel("appRoot");
               return;
             }
             state.fellows.push(valRes.normalized);
@@ -3218,8 +3356,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
             state.intakeDraft.duplicateMatch = null;
             logActivity('PROFILE_ADDED', valRes.normalized.fellow_id, `Added synthetic Fellow ${valRes.normalized.preferred_name} to queue.`);
             showToast(`Added ${valRes.normalized.preferred_name} to Intervention Queue.`, 'success');
-            state.activeTab = 'queue';
-            render();
+            toQueue();
           });
         }
 
@@ -3236,8 +3373,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
               showToast(`Updated existing record ${match.matchedFellow.fellow_id}.`, 'success');
             }
             state.intakeDraft.duplicateMatch = null;
-            state.activeTab = 'queue';
-            render();
+            toQueue();
           });
         }
 
@@ -3246,15 +3382,14 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
           dupSepBtn.addEventListener('click', () => {
             const match = state.intakeDraft.duplicateMatch;
             if (!match) return;
-            const newId = `DEMO-${1010 + state.fellows.length + Math.floor(Math.random() * 90)}`;
+            const newId = nextId();
             const rec = { ...match.pendingNormalized, fellow_id: newId };
             state.fellows.push(rec);
             state.selectedFellowId = newId;
             state.intakeDraft.duplicateMatch = null;
             logActivity('PROFILE_ADDED', newId, `Saved separate record for ${rec.preferred_name} (new ID ${newId}).`);
             showToast(`Saved separate record as ${newId}.`, 'success');
-            state.activeTab = 'queue';
-            render();
+            toQueue();
           });
         }
 
@@ -3264,10 +3399,10 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
         const statusF = document.getElementById('queueStatusFilter');
         if (statusF) statusF.addEventListener('change', (e) => { state.queueStatusFilter = e.target.value; render(); });
 
-        document.querySelectorAll('.select-fellow-btn').forEach((btn) => {
+        document.querySelectorAll('.caseRow').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.selectedFellowId = btn.dataset.selectFellow;
-            render(); document.querySelector("#appRoot h3")?.scrollIntoView({block:"start"});
+            guided=false;render();focusPanel('casePanel');
           });
         });
 
@@ -3275,6 +3410,12 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
         if (msgInput) {
           msgInput.addEventListener('input', (e) => {
             state.draftMessageEdits[state.selectedFellowId] = e.target.value;
+            const f=state.fellows.find(f=>f.fellow_id===state.selectedFellowId);
+            if(f&&f.approval_status!=='pending'){
+              f.approval_status='pending';f.approved_message='';
+              document.getElementById('approvalLabel').textContent='PENDING';
+              document.getElementById('approvalLabel').className='font-semibold text-slate-700';saveState();
+            }
             const cc = document.getElementById('charCountLabel');
             if (cc) {
               cc.textContent = `${e.target.value.length} / 240 chars`;
@@ -3288,7 +3429,12 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
           followUpSel.addEventListener('change', (e) => {
             const f = state.fellows.find((x) => x.fellow_id === state.selectedFellowId);
             if (!f) return;
-            f.follow_up_status = e.target.value;
+            const previousStage=stageOf(f);
+            f.follow_up_status=e.target.value;
+            if(stageOf(f)!=='done')delete f.completedAt;
+            else if(previousStage!=='done') f.completedAt=new Date().toISOString();
+            scope='all';
+            state.queueStatusFilter='ALL';
             logActivity('OUTCOME_UPDATED', f.fellow_id, `Updated follow-up status to "${f.follow_up_status}".`);
             showToast(`Follow-up status updated to "${f.follow_up_status.replace(/_/g, ' ')}".`, 'success');
             render();
@@ -3301,7 +3447,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
             const f = state.fellows.find((x) => x.fellow_id === state.selectedFellowId);
             if (!f) return;
             const d = draftIntervention(f, evaluateNeeds(f, state.rules));
-            state.draftMessageEdits[f.fellow_id] = d.messageDraft;
+            state.draftMessageEdits[f.fellow_id] = d.messageDraft; f.approval_status='pending';f.approved_message='';saveState();
             render();
           });
         }
@@ -3313,7 +3459,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
             if (!f) return;
             const txt = (document.getElementById('messageDraftInput')?.value || '').trim();
             if (!txt) { showToast('Draft cannot be empty.', 'warn'); return; }
-            f.approval_status = 'approved';
+            if(scope==='waiting')scope='all'; f.approval_status = 'approved';
             f.approved_message = txt;
             state.draftMessageEdits[f.fellow_id] = txt;
             logActivity('DRAFT_APPROVED', f.fellow_id, `Approved outreach draft (demo only — not sent).`);
@@ -3327,7 +3473,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
           rejectBtn.addEventListener('click', () => {
             const f = state.fellows.find((x) => x.fellow_id === state.selectedFellowId);
             if (!f) return;
-            f.approval_status = 'rejected';
+            if(scope==='waiting')scope='all'; f.approval_status = 'rejected';
             logActivity('DRAFT_REJECTED', f.fellow_id, 'Staff rejected suggested draft.');
             showToast('Draft marked rejected.', 'warn');
             render();
@@ -3483,17 +3629,21 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
         if(e.key==='Escape') document.getElementById('cancelResetBtn').click();
         if(e.key==='Tab'){e.preventDefault();document.getElementById(e.target.id==='cancelResetBtn'?'confirmResetBtn':'cancelResetBtn').focus()}
       });
+      document.querySelectorAll('.bp-brand').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();document.querySelector('[data-tab="home"]').click()}));
       // Global Header Listeners
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.activeTab = btn.dataset.tab;
+          if(reviewing && state.activeTab==='intake') syncDraftFromInputs();
+          guided=false;
+          if(btn.dataset.tab==='queue'){resetQueue();state.selectedFellowId=null;} state.activeTab = btn.dataset.tab;
           window.scrollTo({top:0,behavior:'instant'});
           render();
         });
       });
 
       document.getElementById('campusFilter').addEventListener('change', (e) => {
-        state.campusFilter = e.target.value;
+        if(reviewing && state.activeTab==='intake') syncDraftFromInputs();
+        guided=false;state.campusFilter = e.target.value;
         render();
       });
 
@@ -3509,7 +3659,7 @@ body .bp-topbar::before{content:'Pulse · Independent demo · Synthetic data onl
 
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        state = createDefaultState();
+        resetQueue();state = createDefaultState();reviewing=guided=false;lastReviewed="";
         runExtractionOnDraft();
         document.getElementById('resetModal').classList.add('hidden');
         document.getElementById('openResetModalBtn').focus();
