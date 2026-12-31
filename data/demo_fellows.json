@@ -1,0 +1,112 @@
+{
+  "notice": "All records below are fictional demo data. Do not use real student information.",
+  "fellows": [
+    {
+      "fellow_id": "DEMO-1001",
+      "preferred_name": "Maya R.",
+      "campus": "Chicago Demo Campus",
+      "cohort": "2027 Demo Cohort",
+      "graduation_year": 2027,
+      "major": "Finance",
+      "career_community": "Finance",
+      "internship_status": "none",
+      "warm_intros_count": 0,
+      "cold_applications_count": 12,
+      "last_touchpoint_date": "2026-12-10",
+      "blockers": [
+        "No warm introductions",
+        "Unsure which finance roles to target"
+      ],
+      "source_note": "Junior graduating 2027. Finance major. Has not secured an internship. Submitted 12 applications and has no warm introductions. Unsure which roles to target.",
+      "follow_up_status": "not_started"
+    },
+    {
+      "fellow_id": "DEMO-1002",
+      "preferred_name": "Jordan K.",
+      "campus": "Chicago Demo Campus",
+      "cohort": "2027 Demo Cohort",
+      "graduation_year": 2027,
+      "major": "Computer Science",
+      "career_community": "Technology",
+      "internship_status": "interviewing",
+      "warm_intros_count": 2,
+      "cold_applications_count": 5,
+      "last_touchpoint_date": "2026-12-18",
+      "blockers": [
+        "Needs interview practice"
+      ],
+      "source_note": "Senior graduating 2027. Computer Science. Interviewing for two internships. Two warm introductions. Wants practice explaining project work.",
+      "follow_up_status": "not_started"
+    },
+    {
+      "fellow_id": "DEMO-1003",
+      "preferred_name": "Ari S.",
+      "campus": "Chicago Demo Campus",
+      "cohort": "2028 Demo Cohort",
+      "graduation_year": 2028,
+      "major": "Public Health",
+      "career_community": "Healthcare",
+      "internship_status": "searching",
+      "warm_intros_count": 1,
+      "cold_applications_count": 3,
+      "last_touchpoint_date": "2026-12-15",
+      "blockers": [
+        "Needs role clarity"
+      ],
+      "source_note": "Sophomore graduating 2028, Public Health. Searching for a summer internship. One warm introduction. Has not narrowed target roles.",
+      "follow_up_status": "not_started"
+    },
+    {
+      "fellow_id": "DEMO-1004",
+      "preferred_name": "Taylor M.",
+      "campus": "Chicago Demo Campus",
+      "cohort": "2027 Demo Cohort",
+      "graduation_year": 2027,
+      "major": "Marketing",
+      "career_community": "Business & Operations",
+      "internship_status": "unknown",
+      "warm_intros_count": null,
+      "cold_applications_count": null,
+      "last_touchpoint_date": null,
+      "blockers": [
+        "Missing internship details"
+      ],
+      "source_note": "Taylor is exploring marketing roles. Check in went well; needs help identifying next steps.",
+      "follow_up_status": "not_started"
+    },
+    {
+      "fellow_id": "DEMO-1005",
+      "preferred_name": "Sam P.",
+      "campus": "Chicago Demo Campus",
+      "cohort": "2028 Demo Cohort",
+      "graduation_year": 2028,
+      "major": "Economics",
+      "career_community": "Finance",
+      "internship_status": "secured",
+      "warm_intros_count": 3,
+      "cold_applications_count": 8,
+      "last_touchpoint_date": "2026-12-20",
+      "blockers": [],
+      "source_note": "Sophomore graduating 2028, Economics. Secured a summer internship. Three warm introductions and eight applications.",
+      "follow_up_status": "not_started"
+    },
+    {
+      "fellow_id": "DEMO-1006",
+      "preferred_name": "Casey L.",
+      "campus": "Chicago Demo Campus",
+      "cohort": "2027 Demo Cohort",
+      "graduation_year": 2027,
+      "major": "Business Administration",
+      "career_community": "Business & Operations",
+      "internship_status": "none",
+      "warm_intros_count": 1,
+      "cold_applications_count": 10,
+      "last_touchpoint_date": "2026-11-01",
+      "blockers": [
+        "Needs updated target list"
+      ],
+      "source_note": "Senior graduating 2027, Business Administration. No internship secured. One warm introduction. Ten applications. Last staff check-in was November 1.",
+      "follow_up_status": "not_started"
+    }
+  ]
+}
