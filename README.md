@@ -1,24 +1,56 @@
 # Braven Pulse
 
-A standalone demo for staff who review Fellow check-ins, plan outreach and track outcomes. This independent prototype is unaffiliated with Braven. Use fictional records only.
+**Latest release: v1.9.1** — [Open / download the latest app: `Braven_Pulse_v1.9.1.html`](./Braven_Pulse_v1.9.1.html) · [GitHub release v1.9.1](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1) · [Release notes](./docs/RELEASE-1.9.1.md)
 
-## Open the dashboard
+Braven Pulse is a standalone, offline dashboard demo for staff who review Fellow check-ins, plan outreach, and track outcomes. It supports intake and check-in review, outreach review, follow-up tracking, and aggregate insights. This independent prototype is unaffiliated with Braven. Use fictional / synthetic records only.
 
-Download [braven-pulse.html](./braven-pulse.html) and open the saved file in a modern browser. Fonts, branding, demo records and logic are embedded. No account, installation or internet connection is required.
+## Who it is for
 
-1. On **Overview**, select a name under **Start here** or select a number to filter the queue.
-2. In **Fellow queue**, search for Maya. Review the priority explanation and edit the suggested message. Approval sends nothing. Change the follow-up outcome to update the dashboard.
-3. Select **Add check-in** for Elena's sample. Choose **Review profile**, verify the 14 applications and zero introductions, then **Save & follow up**.
-4. **Reports** shows grouped results and hides small groups. **Settings** contains rules, staff exports, the weekly checklist and the demo activity log.
+- Staff reviewing Fellow check-ins and deciding who needs follow-up first.
+- Staff planning and reviewing outreach before anything is sent.
+- Anyone evaluating the prototype workflow with synthetic demo data.
+
+## Open and run the latest release (v1.9.1)
+
+1. Download [`Braven_Pulse_v1.9.1.html`](./Braven_Pulse_v1.9.1.html) — the latest application file, in the repository root — or download it from the [v1.9.1 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1).
+2. Open the saved file in a modern browser. Fonts, branding, demo records, and logic are embedded.
+3. No account, installation, server, or internet connection is required.
+
+The packaged release is [`Braven_Pulse_v1.9.1.zip`](./Braven_Pulse_v1.9.1.zip), also in the repository root and attached to the [v1.9.1 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1).
+
+> v1.9.1 is the latest release. The earlier `braven-pulse.html` file is retained in the repository for history and is not the latest app.
+
+## Main dashboard sections
+
+- **Overview** — start here: select a name under **Start here** or select a number to filter the queue. The pie chart lifts an individual slice on hover or keyboard focus, shows a tooltip, and clicking a slice opens the Fellow Queue filtered to that group.
+- **Fellow queue** — search and review Fellows, read the priority explanation, edit the suggested outreach message, and change the follow-up outcome to update the dashboard. Approving a message in this demo sends nothing.
+- **Add check-in / Review profile** — add a sample check-in, review the profile, and save with follow-up.
+- **Reports** — grouped, aggregate results; small groups are hidden.
+- **Settings** — rules, staff exports, the weekly checklist, and the demo activity log.
+
+## What's new in v1.9.1
+
+See [`docs/RELEASE-1.9.1.md`](./docs/RELEASE-1.9.1.md). In brief: the pie chart is built from individual SVG slices, so hover or focus lifts only that slice; each slice has a tooltip and click-through to the Fellow Queue filter, with keyboard access, the legend intact, and reduced-motion support.
 
 ## How the numbers work
 
-Need follow-up counts cases with no recorded follow-up or an unknown outcome. Awaiting approval counts open, pending drafts that allow outreach. The groups overlap. Completed this week counts closed cases and secured internships recorded since Monday, using the device's local calendar. Follow-up bars summarize current outcomes across the selected campus. A fresh demo starts with five cases to start, two in progress and one completed.
+"Need follow-up" counts cases with no recorded follow-up or an unknown outcome. "Awaiting approval" counts outreach drafts waiting for staff review. Reports show grouped results and hide small groups.
+
+## Repository structure
+
+- `Braven_Pulse_v1.9.1.html` — latest (v1.9.1) standalone application.
+- `Braven_Pulse_v1.9.1.zip` — packaged v1.9.1 release.
+- `docs/RELEASE-1.9.1.md` — v1.9.1 release notes; earlier release notes are also in `docs/`.
+- `assets/`, `data/`, `src/`, `tests/` — supporting source, demo data, and tests.
+- `braven-pulse.html` — earlier build, retained for history; not the latest release.
 
 ## Development
 
-Run `npm run check` with Node.js 18 or later. The inline application and the reference engine in `src/core` are maintained separately. The tests cover the engine, static HTML, five rendered views and simulated UI actions. They do not measure browser layout or accessibility conformance. Sample import fixtures live in `data`. The dashboard adds fictional outcome states to fresh sessions.
+Run `npm run check` with Node.js 18 or later. The inline application and the reference engine in `src/` are covered by the checks in `tests/`.
 
 ## Boundaries
 
-Browser storage is local and may differ between downloaded files. Export any work before resetting the demo. No real student information, authentication, live messaging, CRM connection or production database is supported. Braven branding belongs to its owner. Inter is distributed under the SIL Open Font License included in the HTML.
+- Synthetic data only. Do not enter real Fellow, staff, credential, or other private data.
+- Browser storage is local to the downloaded file and browser, and may differ between downloaded files. Export any work before resetting the demo.
+- Approving outreach in this prototype sends nothing.
+- Independent prototype, unaffiliated with Braven.
