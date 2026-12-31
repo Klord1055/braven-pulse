@@ -1,4 +1,4 @@
-# Braven Pulse 1.3.7 — historical release notes (latest release: v1.9.1; see [RELEASE-1.9.1.md](./RELEASE-1.9.1.md) and the latest app [`Braven_Pulse_v1.9.1.html`](../Braven_Pulse_v1.9.1.html))
+# Braven Pulse 1.3.7 — historical release notes (latest release: v1.9.2; see [RELEASE-1.9.2.md](./RELEASE-1.9.2.md) and the latest app [`Braven_Pulse_v1.9.2.html`](../Braven_Pulse_v1.9.2.html))
 
 This independent demo uses synthetic records only. The HTML includes Inter with its license and the supplied Braven logo. It no longer loads remote fonts or a CSS framework.
 

@@ -1,4 +1,4 @@
-# Data Model, CSV Contracts & Core Engine Reference — current for Braven Pulse v1.9.1 (latest app: [`Braven_Pulse_v1.9.1.html`](../Braven_Pulse_v1.9.1.html); release notes: [RELEASE-1.9.1.md](./RELEASE-1.9.1.md))
+# Data Model, CSV Contracts & Core Engine Reference — current for Braven Pulse v1.9.2 (latest app: [`Braven_Pulse_v1.9.2.html`](../Braven_Pulse_v1.9.2.html); release notes: [RELEASE-1.9.2.md](./RELEASE-1.9.2.md))
 
 ## 1. Core Data Structures
 

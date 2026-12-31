@@ -1,4 +1,4 @@
-# Production Readiness Gaps & Security Roadmap — current for Braven Pulse v1.9.1 (latest app: [`Braven_Pulse_v1.9.1.html`](../Braven_Pulse_v1.9.1.html))
+# Production Readiness Gaps & Security Roadmap — current for Braven Pulse v1.9.2 (latest app: [`Braven_Pulse_v1.9.2.html`](../Braven_Pulse_v1.9.2.html))
 
 **Important Disclosure**: Braven Pulse is an **independent local prototype** running on **synthetic demo data only**. It is **not** FERPA-certified, does **not** connect to Braven's Salesforce or Canvas instances, and does **not** enforce server-side access control.
 
@@ -33,4 +33,4 @@ Still required before any real institutional data:
 - Approved integration credentials, sandbox and field mapping before Salesforce/Canvas integration.
 - Data quality, correction, export and deletion workflows tested with approved synthetic test data.
 
-No production deployment or institutional integration is included in version 1.9.1.
+No production deployment or institutional integration is included in version 1.9.2.
