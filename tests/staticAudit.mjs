@@ -12,7 +12,7 @@ const checks = [
   ['UI explains inference limitation', /not a guarantee against all inference/.test(html)],
   ['UI import requires synthetic demo classification', /demo imports require is_synthetic=true/.test(html)],
   ['UI outreach no longer claims to be from Braven', !/checking in from Braven/.test(html)],
-  ['UI contains all four workflow tabs', ['Fellow intake','Intervention queue','Outcomes &amp; insights','Rules &amp; exports'].every((s) => html.includes(s))],
+  ['UI contains all five workspace tabs', ['Overview','Fellow queue','Add check-in','Reports','Settings'].every((s) => html.includes(s))],
   ['New persistent left navigation is present', /class="bp-sidebar"/.test(html)],
   ['Workspace topbar is separate from sidebar', /class="bp-topbar"/.test(html)],
   ['Navigation is vertically structured', /class="bp-side-nav"/.test(html)],
@@ -50,7 +50,7 @@ function getElementById(id) {
 const document = { getElementById, querySelectorAll:()=>[],addEventListener(){} };
 const sandbox = {document,console,window:{},setTimeout(){}};
 vm.runInNewContext(inline.replace('function render() {','globalThis.openView = tab => {state.activeTab = tab; render()}; function render() {'),sandbox);
-for(const [tab,marker] of Object.entries({intake:'saveProfileBtn',queue:'queueTierFilter',aggregate:'exportAggCsvBtn',runbook:'saveRulesBtn'})) {
+for(const [tab,marker] of Object.entries({home:'Start here',intake:'saveProfileBtn',queue:'queueTierFilter',aggregate:'exportAggCsvBtn',runbook:'saveRulesBtn'})) {
   sandbox.openView(tab);
   assert.ok(getElementById('appRoot').innerHTML.includes(marker),tab);
   console.log('Rendered',tab);
