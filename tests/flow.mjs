@@ -1,13 +1,13 @@
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.1.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.2.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes=new Map();
 const el=id=>{
- if(!nodes.has(id)) nodes.set(id,{value:'',addEventListener(k,fn){this[k]=fn},setAttribute(){},appendChild(){},focus(){},scrollIntoView(){},classList:{add(){},remove(){}}});
+ if(!nodes.has(id)) nodes.set(id,{value:'',addEventListener(k,fn){this[k]=fn},setAttribute(){},appendChild(){},focus(){},scrollIntoView(){},classList:{add(){},remove(){}},querySelector:()=>null,querySelectorAll:()=>[],style:{},innerHTML:''});
  return nodes.get(id);
 };
-const context={document:{getElementById:el,createElement:()=>({}),querySelectorAll:()=>[]},console,window:{},setTimeout(){}};
+const context={document:{getElementById:el,createElement:()=>el('created'),querySelector:s=>el(s),querySelectorAll:()=>[],addEventListener(){}},console,window:{},setTimeout(){}};
 vm.runInNewContext(source.replace('let state = loadState();','let state = loadState(); globalThis.inspect=()=>state; globalThis.open=t=>{state.activeTab=t;render()};'),context);
 const html=()=>el('appRoot').innerHTML;
 const click=id=>{assert.ok(html().includes('id="'+id+'"'),id);el(id).click()};
@@ -20,7 +20,7 @@ const review=()=>{
  for(const [,id,body] of html().matchAll(/<select id="(f_\w+)"[^>]*>([\s\S]*?)<\/select>/g)) el(id).value=body.match(/value="([^"]+)" selected/)?.[1]||'';
  el('f_safety').checked=html().includes('type="checkbox" checked');
 };
-assert.ok(html().includes('Start here'));context.open('intake');
+assert.ok(html().includes('bp-pie-chart'));context.open('intake');
 assert.ok(html().includes('Add a check-in'));
 for (const i of [0,1,2,3]){
  sample(i);review();

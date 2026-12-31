@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.1.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.2.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
   ['Skip link is present', /class="skip-link" href="#appRoot"/.test(html)],
   ['Reduced-motion preference is respected', /prefers-reduced-motion: reduce/.test(html)],
+  ['Reduced-motion disables pie-slice lift transform', /prefers-reduced-motion:reduce\)\{[\s\S]*?bp-pie-slice:hover[\s\S]*?transform:none/.test(html)],
   ['Keyboard focus styling is present', /:focus-visible/.test(html)],
   ['UI uses complementary aggregate suppression', /Complementary Suppression Active/.test(html)],
   ['UI explains inference limitation', /not a guarantee against all inference/.test(html)],
-  ['UI import requires synthetic demo classification', /demo imports require is_synthetic=true/.test(html)],
+  ['UI import requires synthetic demo classification', /sample imports require is_synthetic=true/.test(html)],
   ['UI outreach no longer claims to be from Braven', !/checking in from Braven/.test(html)],
   ['UI contains all five workspace tabs', ['Overview','Fellow queue','Add check-in','Reports','Settings'].every((s) => html.includes(s))],
   ['New persistent left navigation is present', /class="bp-sidebar"/.test(html)],
@@ -44,13 +45,13 @@ import vm from 'node:vm';
 const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes = new Map();
 function getElementById(id) {
-  if (!nodes.has(id)) nodes.set(id,{addEventListener(){},setAttribute(){},classList:{add(){},remove(){}},value:''});
+  if (!nodes.has(id)) nodes.set(id,{addEventListener(){},setAttribute(){},appendChild(){},focus(){},click(){},querySelector:()=>null,querySelectorAll:()=>[],classList:{add(){},remove(){}},value:'',innerHTML:'',style:{}});
   return nodes.get(id);
 }
-const document = { getElementById, querySelectorAll:()=>[],addEventListener(){} };
+const document = { getElementById, createElement:(tag)=>getElementById('created-'+tag), querySelector:(sel)=>getElementById(sel), querySelectorAll:()=>[], addEventListener(){}, body:getElementById('body') };
 const sandbox = {document,console,window:{},setTimeout(){}};
 vm.runInNewContext(inline.replace('function render() {','globalThis.openView = tab => {state.activeTab = tab; render()}; function render() {'),sandbox);
-for(const [tab,marker] of Object.entries({home:'Start here',intake:'saveProfileBtn',queue:'queueTierFilter',aggregate:'exportAggCsvBtn',runbook:'saveRulesBtn'})) {
+for(const [tab,marker] of Object.entries({home:'bp-pie-chart',intake:'saveProfileBtn',queue:'queueTierFilter',aggregate:'exportAggCsvBtn',runbook:'saveRulesBtn'})) {
   sandbox.openView(tab);
   assert.ok(getElementById('appRoot').innerHTML.includes(marker),tab);
   console.log('Rendered',tab);
