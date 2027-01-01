@@ -1,8 +1,10 @@
 # Braven Pulse
 
-**Latest release: v1.9.2** — [Open the live app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.2.html) · [Download the latest app: `Braven_Pulse_v1.9.2.html`](./Braven_Pulse_v1.9.2.html) · [GitHub release v1.9.2](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2) · [Release notes](./docs/RELEASE-1.9.2.md)
+**Latest release: v1.9.3** — [Open the live app](https://klord1055.github.io/braven-pulse/) · [Direct v1.9.3 app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.3.html) · [Download the latest app: `Braven_Pulse_v1.9.3.html`](./Braven_Pulse_v1.9.3.html) · [GitHub release v1.9.3](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.3)
 
-Braven Pulse is a standalone, offline dashboard demo for staff who review Fellow check-ins, plan outreach, and track outcomes. It supports intake and check-in review, outreach review, follow-up tracking, and aggregate insights. This independent prototype is unaffiliated with Braven. Use fictional / synthetic records only.
+v1.9.3 is the only version presented as the live/latest app. The site root opens v1.9.3. Previous releases remain available to download from this repository and from [GitHub Releases](https://github.com/Klord1055/braven-pulse/releases); they are not the live/latest version.
+
+Braven Pulse is a standalone, offline dashboard demo for staff who review Fellow check-ins, plan outreach, and track aggregate program signals. It runs from one HTML file, needs no server or account, and uses synthetic demo data only. This is an independent prototype concept and is not affiliated with Braven.
 
 ## Who it is for
 
@@ -10,48 +12,54 @@ Braven Pulse is a standalone, offline dashboard demo for staff who review Fellow
 - Staff planning and reviewing outreach before anything is sent.
 - Anyone evaluating the prototype workflow with synthetic demo data.
 
-## Open and run the latest release (v1.9.2)
+## What it does
 
-1. Download [`Braven_Pulse_v1.9.2.html`](./Braven_Pulse_v1.9.2.html) — the latest application file, in the repository root — or download it from the [v1.9.2 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2).
-2. Open the saved file in a modern browser. Fonts, branding, demo records, and logic are embedded.
-3. No account, installation, server, or internet connection is required.
+- **Today:** a review queue with a "Start here" focus, a compact support-mix donut, and check-in completion by group.
+- **Intake:** import a Fellow check-in CSV (or use the built-in synthetic demo set), validate the fields, and review priority, owner, and due date.
+- **Outreach:** review a send queue and prepare an approved message; export the queue to CSV.
+- **Insights:** aggregate counts by cohort, campus, check-in type, and theme, with a copyable aggregate summary.
+- **Help:** a plain-language guide to the workflow, privacy, and demo data.
 
-The packaged release is [`Braven_Pulse_v1.9.2.zip`](./Braven_Pulse_v1.9.2.zip), also in the repository root and attached to the [v1.9.2 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2).
+## Privacy and safety
 
-> v1.9.2 is the latest release. The earlier `braven-pulse.html` file is retained in the repository for history and is not the latest app.
+- Offline and browser-only: no server, no account, no network calls, and no telemetry.
+- Synthetic demo data only. Do not load real Fellow records into this prototype.
+- Exports stay in the browser and are not sent anywhere automatically.
+- This prototype is not affiliated with Braven and makes no clinical or eligibility decisions.
 
-## Main dashboard sections
+## Use the latest release (v1.9.3)
 
-- **Overview** — start here: select a name under **Start here** or select a number to filter the queue. The pie chart lifts an individual slice on hover or keyboard focus, shows a tooltip, and clicking a slice opens the Fellow Queue filtered to that group.
-- **Fellow queue** — search and review Fellows, read the priority explanation, edit the suggested outreach message, and change the follow-up outcome to update the dashboard. Approving a message in this demo sends nothing.
-- **Add check-in / Review profile** — add a sample check-in, review the profile, and save with follow-up.
-- **Reports** — grouped, aggregate results; small groups are hidden.
-- **Settings** — rules, staff exports, the weekly checklist, and the demo activity log.
+1. Open the live app: https://klord1055.github.io/braven-pulse/ (the root opens v1.9.3), or open it directly: https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.3.html
+2. Or download `Braven_Pulse_v1.9.3.html` from the repository root, or download the HTML or ZIP from the [v1.9.3 GitHub release](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.3), and open the HTML file in a modern browser.
+3. Load the synthetic demo data or import a check-in CSV that matches the expected fields.
 
-## What's new in v1.9.2
+## Previous releases (downloadable, not live/latest)
 
-See [`docs/RELEASE-1.9.2.md`](./docs/RELEASE-1.9.2.md). QA corrections: Settings export-header labels no longer overlap inputs, automated tests updated and passing, and reduced-motion disables the pie-slice lift. The previous v1.9.1 release remains downloadable from [GitHub releases](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1), and `Braven_Pulse_v1.9.1.html` / `Braven_Pulse_v1.9.1.zip` remain in this repository unchanged.
+Previous versions are preserved for download only:
 
-## How the numbers work
-
-"Need follow-up" counts cases with no recorded follow-up or an unknown outcome. "Awaiting approval" counts outreach drafts waiting for staff review. Reports show grouped results and hide small groups.
+- v1.9.2: [`Braven_Pulse_v1.9.2.html`](./Braven_Pulse_v1.9.2.html) · [`Braven_Pulse_v1.9.2.zip`](./Braven_Pulse_v1.9.2.zip) · [GitHub release v1.9.2](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2) · [Release notes](./docs/RELEASE-1.9.2.md)
+- v1.9.1: [`Braven_Pulse_v1.9.1.html`](./Braven_Pulse_v1.9.1.html) · [`Braven_Pulse_v1.9.1.zip`](./Braven_Pulse_v1.9.1.zip) · [GitHub release v1.9.1](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.1) · [Release notes](./docs/RELEASE-1.9.1.md)
+- Earlier history: [all releases](https://github.com/Klord1055/braven-pulse/releases)
 
 ## Repository structure
 
-- `Braven_Pulse_v1.9.2.html` — latest (v1.9.2) standalone application.
-- `Braven_Pulse_v1.9.2.zip` — packaged v1.9.2 release.
-- `Braven_Pulse_v1.9.1.html` and `Braven_Pulse_v1.9.1.zip` — previous v1.9.1 release, preserved unchanged.
-- `docs/RELEASE-1.9.2.md` — v1.9.2 release notes; `docs/RELEASE-1.9.1.md` and earlier release notes are also in `docs/`.
-- `assets/braven-logo-white.svg` — logo asset. `data/demo_fellows.csv` and `data/demo_fellows.json` — synthetic demo data. `src/core/engine.mjs` — reference engine. `tests/bravenPulse.test.mjs`, `tests/flow.mjs`, `tests/staticAudit.mjs` — checks; the flow and static-audit checks read the latest `Braven_Pulse_v1.9.2.html`. `package.json` — version 1.9.2 and check scripts.
-- `braven-pulse.html` — earlier build, retained for history; not the latest release.
+- `index.html` — site root; opens the latest live app, `Braven_Pulse_v1.9.3.html`.
+- `Braven_Pulse_v1.9.3.html` — the latest standalone, offline app (single file).
+- `Braven_Pulse_v1.9.2.html`, `Braven_Pulse_v1.9.2.zip`, `Braven_Pulse_v1.9.1.html`, `Braven_Pulse_v1.9.1.zip` — previous downloadable releases, preserved in the repository root.
+- `braven-pulse.html` — earlier standalone build kept in the repository.
+- `src/` — modular source used to build the standalone app.
+- `assets/`, `data/` — supporting assets and synthetic demo data.
+- `docs/` — release notes and supporting documentation.
+- `tests/` — automated checks.
+- `package.json` — project metadata and test scripts.
 
-## Development
+## Development checks
 
-Run `npm run check` with Node.js 18 or later. The inline application and the reference engine in `src/` are covered by the checks in `tests/`.
+```bash
+npm test
+npm run check
+```
 
-## Boundaries
+## License
 
-- Synthetic data only. Do not enter real Fellow, staff, credential, or other private data.
-- Browser storage is local to the downloaded file and browser, and may differ between downloaded files. Export any work before resetting the demo.
-- Approving outreach in this prototype sends nothing.
-- Independent prototype, unaffiliated with Braven.
+MIT. See the repository license information in `package.json`.
