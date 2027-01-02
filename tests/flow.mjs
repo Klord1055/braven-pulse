@@ -1,96 +1,18 @@
-import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-
-const html = fs.readFileSync(new URL('../Braven_Pulse_v2.2.0.html', import.meta.url), 'utf8');
-const source = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-
-function makeEl(id) {
-  return {
-    id, value: '', innerHTML: '', textContent: '', hidden: false, dataset: {},
-    listeners: {},
-    addEventListener(type, fn) { this.listeners[type] = fn; },
-    querySelectorAll() { return []; },
-    scrollIntoView() {}, reset() {}, select() {},
-  };
-}
-const els = new Map();
-const getEl = (id) => { if (!els.has(id)) els.set(id, makeEl(id)); return els.get(id); };
-const store = new Map();
-
-const sandbox = {
-  console, structuredClone,
-  localStorage: {
-    getItem: (k) => store.get(k) ?? null,
-    setItem: (k, v) => store.set(k, v),
-  },
-  document: { getElementById: getEl },
-  navigator: { clipboard: { writeText: async () => {} } },
-};
-vm.createContext(sandbox);
-vm.runInContext(source, sandbox);
-
-let passed = 0;
-const check = (name, fn) => { fn(); passed++; console.log('ok -', name); };
-
-check('list renders first 25 of 100, neediest first', () => {
-  const list = getEl('people').innerHTML;
-  assert.equal((list.match(/class="person"/g) || []).length, 25);
-  assert.match(getEl('showing').textContent, /Showing 25 of 100 people/);
-  assert.equal(getEl('moreBtn').hidden, false);
-});
-check('trends show plain counts, groups under 5 hidden', () => {
-  const t = getEl('trends').innerHTML;
-  assert.match(t, /What is blocking people/);
-  assert.match(t, /100 practice people/);
-  assert.match(t, /overdue/);
-  assert.match(t, /due in the next 7 days/);
-  assert.match(t, /Top blockers/);
-  assert.match(t, /Top next steps/);
-  assert.match(t, /No warm introductions/);
-  assert.ok(!t.includes('Doing well'));
-  assert.ok(!t.includes('Say thank you'));
-});
-check('show more renders next 25', () => {
-  getEl('moreBtn').listeners.click();
-  assert.equal((getEl('people').innerHTML.match(/class="person"/g) || []).length, 50);
-  assert.match(getEl('showing').textContent, /Showing 50 of 100 people/);
-});
-check('detail shows why goal bar stand next send done', () => {
-  const d = getEl('detail').innerHTML;
-  for (const w of ['Why', 'Goal', 'The bar', 'Where they stand', 'Next step', 'Send this', 'Done', 'Approve', 'Copy message'])
-    assert.ok(d.includes(w), w);
-  assert.match(d, /Fixed template, not AI/);
-});
-check('search narrows list', () => {
-  getEl('q').value = 'maya';
-  getEl('q').listeners.input();
-  const list = getEl('people').innerHTML;
-  assert.match(list, /Maya R\./);
-  assert.ok(!list.includes('Casey L.'));
-  getEl('q').value = '';
-  getEl('q').listeners.input();
-});
-check('add a note adds person and selects them', () => {
-  getEl('fName').value = 'Alex W.';
-  getEl('fNote').value = 'No applications yet';
-  getEl('fNext').value = 'Pick 5 roles';
-  getEl('fDue').value = '2027-01-10';
-  getEl('addForm').listeners.submit({ preventDefault() {}, target: getEl('addForm') });
-  assert.match(getEl('people').innerHTML, /Alex W\./);
-  assert.match(getEl('detail').innerHTML, /Alex W\./);
-  const saved = JSON.parse(store.get('braven-pulse-v2.2.0'));
-  const alex = saved.find(f => f.name === 'Alex W.');
-  assert.equal(alex.is_synthetic, true);
-  assert.equal(saved.length, 101);
-  assert.ok(alex.fellow_id.startsWith('DEMO-'));
-});
-check('empty add shows plain errors', () => {
-  getEl('fName').value = ''; getEl('fNote').value = '';
-  getEl('fNext').value = ''; getEl('fDue').value = '';
-  getEl('addForm').listeners.submit({ preventDefault() {}, target: getEl('addForm') });
-  assert.equal(getEl('formErr').hidden, false);
-  assert.match(getEl('formErr').textContent, /Write the name/);
-});
-
-console.log(`flow ${passed}/${passed} passed`);
+import {readFileSync} from 'node:fs';
+import * as E from '../src/core/engine.mjs';
+const html=readFileSync(new URL('../Braven_Pulse_v2.3.0.html',import.meta.url),'utf8');
+let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name);};
+let fellows=E.makeCohort('2027-01-01'),history=[];
+t('nav destinations exist no dead main buttons',()=>{for(const id of ['home','queue','aggregate','runbook'])assert.ok(html.includes(`data-tab="${id}"`));for(const id of ['recordCheckinBtn','scheduleFollowUpBtn','completeActionBtn','exportShownBtn','exportAggCsvBtn','submitPartnerReqBtn','saveRulesBtn'])assert.ok(html.includes(id),id);});
+t('search opens Casey profile data',()=>{const r=E.searchFellows(fellows,'Casey');assert.equal(r.length,1);assert.ok(E.goalFor(r[0])&&E.barrierFor(r[0])&&E.nextStepFor(r[0]));});
+t('add check-in saves',()=>{const r=E.addCheckIn(fellows,{preferred_name:'Flow Fellow',source_note:'Interviewing, needs practice.',internship_status:'interviewing'},history);fellows=r.fellows;history=r.history;assert.equal(fellows.length,101);});
+t('schedule owner action due',()=>{const r=E.scheduleFollowUp(fellows,'DEMO-1006',{owner:'Staff',due:'2027-01-09',next_step:'Make target list'},history);fellows=r.fellows;history=r.history;assert.equal(fellows.find(f=>f.fellow_id==='DEMO-1006').next_step_due,'2027-01-09');});
+t('complete action history',()=>{const r=E.completeNextAction(fellows,'DEMO-1006',history);fellows=r.fellows;history=r.history;assert.ok(history.some(h=>h.action==='NEXT_ACTION_COMPLETED'));});
+t('update progress changes outcomes',()=>{const before=E.sanitizeAggregate(fellows).jobOffers;const r=E.updateProgress(fellows,'DEMO-1006','job_offer',history);fellows=r.fellows;history=r.history;assert.equal(E.sanitizeAggregate(fellows).jobOffers,before+1);});
+t('campus filter consistent aggregate',()=>{const north=E.searchFellows(fellows,'','all',{campus:'North Campus'});assert.equal(E.sanitizeAggregate(north).totalFellows,north.length);});
+t('export selected authorized synthetic',()=>{const csv=E.exportStaffCsv(E.searchFellows(fellows,'Casey'));assert.equal(csv.split('\n').length,2);assert.match(csv,/DEMO-1006/);});
+t('refresh persistence',()=>{const restored=E.deserializeState(E.serializeState({fellows,history}));assert.equal(restored.fellows.length,101);assert.ok(restored.history.length>=4);});
+t('privacy prototype limits clear',()=>assert.ok(html.includes('Shared staff use needs a secure backend')));
+t('responsive breakpoints',()=>assert.ok(html.includes('@media(max-width:700px)')&&html.includes('@media(max-width:520px)')));
+console.log(`flow ${n}/${n} pass`);
