@@ -1,22 +1,22 @@
 {
-    "description": "Braven Pulse staff workspace: Overview, Fellows, Outcomes, Administration. 100 synthetic Fellows. Latest app: Braven_Pulse_v2.5.0.html",
-    "engines": {
-        "node": ">=18.0.0"
-    },
-    "keywords": [
-        "braven",
-        "claude-corps",
-        "student-support",
-        "case-management",
-        "privacy-by-design"
-    ],
-    "license": "MIT",
-    "name": "braven-pulse",
-    "scripts": {
-        "check": "npm test && node tests/staticAudit.mjs && node tests/flow.mjs",
-        "serve": "python3 -m http.server 8080",
-        "test": "node tests/bravenPulse.test.mjs"
-    },
-    "type": "module",
-    "version": "2.5.0"
+  "description": "Braven Pulse v1.9.7 staff workspace: Overview, Fellow queue, Add check-in, Reports, Settings. Latest app: Braven_Pulse_v1.9.7.html. Synthetic data only; unaffiliated with Braven.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "braven",
+    "claude-corps",
+    "student-support",
+    "case-management",
+    "privacy-by-design"
+  ],
+  "license": "MIT",
+  "name": "braven-pulse",
+  "scripts": {
+    "check": "npm test && node tests/staticAudit.mjs && node tests/flow.mjs",
+    "serve": "python3 -m http.server 8080",
+    "test": "node tests/bravenPulse.test.mjs"
+  },
+  "type": "module",
+  "version": "1.9.7"
 }
