@@ -1,5 +1,5 @@
 // Braven Pulse — Core Domain Engine (Pure, Deterministic, Testable)
-// Independent prototype concept for Braven Chicago. Synthetic demo data only.
+// Independent staff workspace concept. Synthetic demo data only.
 
 export const ALLOWED_INTERNSHIP_STATUS = ['secured', 'interviewing', 'searching', 'none', 'unknown'];
 
@@ -26,7 +26,6 @@ export const ALLOWED_CAREER_COMMUNITIES = [
 ];
 
 export const ALLOWED_TIERS = [
-  'human_review_required',
   'urgent',
   'watchlist',
   'routine_follow_up',
@@ -79,7 +78,6 @@ export const SEED_FELLOWS = [
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: false,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -102,7 +100,6 @@ export const SEED_FELLOWS = [
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: false,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -125,7 +122,6 @@ export const SEED_FELLOWS = [
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: false,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -148,7 +144,6 @@ export const SEED_FELLOWS = [
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: false,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -171,7 +166,6 @@ export const SEED_FELLOWS = [
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: false,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -194,7 +188,6 @@ export const SEED_FELLOWS = [
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: false,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -217,7 +210,6 @@ export const SEED_FELLOWS = [
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: false,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -233,14 +225,13 @@ export const SEED_FELLOWS = [
     warm_intros_count: null,
     cold_applications_count: null,
     last_touchpoint_date: '2026-12-22',
-    blockers: ['Personal housing stability concern flagged for staff'],
-    source_note: 'Junior graduating 2027, Data Science. Mentioned facing an eviction notice and housing instability this month; paused internship search. Flagged for direct human staff support.',
+    blockers: ['Needs help choosing next steps'],
+    source_note: 'Junior graduating 2027, Data Science. Paused the internship search and wants help choosing next steps.',
     follow_up_status: 'not_started',
     approval_status: 'pending',
     approved_message: '',
     override_tier: null,
     override_reason: '',
-    possible_safety_concern: true,
     is_synthetic: true,
     last_updated: '2026-12-31T09:00:00Z',
   },
@@ -267,19 +258,6 @@ const MAJOR_MAP = [
   { pattern: /\bsupply chain\b|\boperations\b/i, major: 'Operations & Supply Chain', community: 'Business & Operations' },
   { pattern: /\bpolitical science\b|\bpublic policy\b/i, major: 'Public Policy', community: 'Public Policy & Law' },
   { pattern: /\beducation\b/i, major: 'Education', community: 'Education & Nonprofit' },
-];
-
-const SAFETY_PATTERNS = [
-  /\beviction\b/i,
-  /\bhomeless(ness)?\b/i,
-  /\bhousing instability\b/i,
-  /\bunsafe\b/i,
-  /\bcrisis\b/i,
-  /\bself[- ]?harm\b/i,
-  /\bsuicid/i,
-  /\bdomestic violence\b/i,
-  /\bemergency\b/i,
-  /\bfood insecur/i,
 ];
 
 function parseCountToken(token) {
@@ -313,7 +291,6 @@ export function parseIntake(rawText) {
         cold_applications_count: null,
         last_touchpoint_date: null,
         blockers: [],
-        possible_safety_concern: false,
         extraction_conflicts: [],
         review_required: false,
       },
@@ -462,18 +439,6 @@ export function parseIntake(rawText) {
     if (b.re.test(text)) blockers.push(b.label);
   }
 
-  // 9. Possible safety/distress concern (NO diagnosis — flags human review only)
-  let possible_safety_concern = false;
-  for (const sp of SAFETY_PATTERNS) {
-    const sm = text.match(sp);
-    if (sm) {
-      possible_safety_concern = true;
-      evidence.possible_safety_concern = `Flagged for human staff review ("${sm[0]}")`;
-      blockers.push('Possible personal/safety support need — direct human review');
-      break;
-    }
-  }
-
   // Confidence based strictly on how many core fields were explicitly stated
   const coreFound = [
     graduation_year !== null,
@@ -495,7 +460,6 @@ export function parseIntake(rawText) {
       cold_applications_count,
       last_touchpoint_date,
       blockers: Array.from(new Set(blockers)),
-      possible_safety_concern,
       extraction_conflicts: extractionConflicts,
       review_required: reviewRequired,
     },
@@ -592,7 +556,6 @@ export function validateProfile(profile) {
       approved_message: String(profile?.approved_message || ''),
       override_tier: ALLOWED_TIERS.includes(profile?.override_tier) ? profile.override_tier : null,
       override_reason: String(profile?.override_reason || '').trim(),
-      possible_safety_concern: Boolean(profile?.possible_safety_concern),
       is_synthetic: profile?.is_synthetic === true,
       last_updated: profile?.last_updated || new Date().toISOString(),
     },
@@ -632,11 +595,10 @@ function daysBetween(isoA, isoB) {
 }
 
 const TIER_RANK = {
-  human_review_required: 0,
-  urgent: 1,
-  watchlist: 2,
-  routine_follow_up: 3,
-  ready_next_step: 4,
+  urgent: 0,
+  watchlist: 1,
+  routine_follow_up: 2,
+  ready_next_step: 3,
 };
 
 /**
@@ -668,20 +630,15 @@ export function evaluateNeeds(profile, rules = DEFAULT_RULES) {
   const isStale = daysStale !== null && daysStale >= cfg.staleTouchpointDays;
 
   let computedTier = 'routine_follow_up';
-  let suppressAutoDraft = false;
 
-  if (profile.possible_safety_concern) {
-    computedTier = 'human_review_required';
-    suppressAutoDraft = true;
-    reasons.push('Possible personal or safety support concern flagged in note — requires direct human staff review; automated outreach drafting is suppressed.');
-  } else if (
+  if (
     profile.graduation_year !== null &&
     profile.graduation_year <= cfg.urgentGradYearMax &&
     profile.internship_status === 'none' &&
     profile.warm_intros_count === 0
   ) {
     computedTier = 'urgent';
-    reasons.push(`Confirmed Class of ${profile.graduation_year} Fellow with no internship secured and 0 warm introductions (illustrative urgent threshold: grad year <= ${cfg.urgentGradYearMax}).`);
+    reasons.push(`Graduating in ${profile.graduation_year}, no internship yet, and no introductions.`);
   } else if (
     profile.graduation_year !== null &&
     profile.graduation_year <= cfg.urgentGradYearMax &&
@@ -689,7 +646,7 @@ export function evaluateNeeds(profile, rules = DEFAULT_RULES) {
     isStale
   ) {
     computedTier = 'urgent';
-    reasons.push(`Confirmed Class of ${profile.graduation_year} Fellow with no internship secured and ${daysStale} days since last recorded touchpoint (threshold: ${cfg.staleTouchpointDays} days).`);
+    reasons.push(`Graduating in ${profile.graduation_year}, no internship yet, and no check-in for ${daysStale} days.`);
   } else if (
     profile.cold_applications_count !== null &&
     profile.cold_applications_count >= cfg.coldAppWatchlistThreshold &&
@@ -697,10 +654,10 @@ export function evaluateNeeds(profile, rules = DEFAULT_RULES) {
     profile.internship_status !== 'secured'
   ) {
     computedTier = 'watchlist';
-    reasons.push(`Confirmed ${profile.cold_applications_count} applications submitted with 0 warm introductions (watchlist threshold: >= ${cfg.coldAppWatchlistThreshold} applications).`);
+    reasons.push(`${profile.cold_applications_count} applications sent and no introductions yet.`);
   } else if (isStale && profile.internship_status !== 'secured') {
     computedTier = 'watchlist';
-    reasons.push(`${daysStale} days since last recorded touchpoint (threshold: ${cfg.staleTouchpointDays} days) without a secured internship.`);
+    reasons.push(`No check-in for ${daysStale} days and no internship yet.`);
   } else if (
     profile.internship_status === 'secured' ||
     (profile.internship_status === 'interviewing' && (profile.warm_intros_count ?? 0) >= 1)
@@ -708,21 +665,20 @@ export function evaluateNeeds(profile, rules = DEFAULT_RULES) {
     computedTier = 'ready_next_step';
     reasons.push(
       profile.internship_status === 'secured'
-        ? 'Internship confirmed secured — ready for career progression or peer mentoring check-in.'
-        : `Actively interviewing with ${profile.warm_intros_count} warm introduction(s) — focus on interview conversion.`
+        ? 'Internship secured. Check what help they want next.'
+        : `Interviewing now, with ${profile.warm_intros_count} introduction${profile.warm_intros_count === 1 ? '' : 's'}. Help them prepare.`
     );
   } else {
     computedTier = 'routine_follow_up';
     if (missingQuestions.length > 0) {
-      reasons.push(`Missing key intake details (${missingQuestions.length} open question(s)) — routed for routine clarification, not penalized.`);
+      reasons.push(`Some details are missing. Ask the ${missingQuestions.length} question${missingQuestions.length === 1 ? '' : 's'} below.`);
     } else {
-      reasons.push('Active search underway with no urgent risk trigger met — maintain standard check-in cadence.');
+      reasons.push('Search is moving. Keep checking in.');
     }
   }
 
   const isOverridden = Boolean(profile.override_tier && ALLOWED_TIERS.includes(profile.override_tier));
   const tier = isOverridden ? profile.override_tier : computedTier;
-  if (tier === 'human_review_required') suppressAutoDraft = true;
 
   if (isOverridden) {
     reasons.unshift(`Staff override applied (${tier.replace(/_/g, ' ')}): ${profile.override_reason || 'No override note provided'}.`);
@@ -737,28 +693,20 @@ export function evaluateNeeds(profile, rules = DEFAULT_RULES) {
     reasons,
     missingQuestions,
     daysSinceTouchpoint: daysStale,
-    suppressAutoDraft,
   };
 }
 
 /**
- * Draft short message (<240 chars) and concise coach briefing from CONFIRMED facts only.
+ * Fill a fixed message template from confirmed facts only. This is not AI-written.
  */
 export function draftIntervention(profile, evaluation) {
-  if (evaluation.suppressAutoDraft) {
-    return { suppressed: true, messageDraft: '', staffBrief: [
-      'A possible personal or safety concern was flagged. This is not a diagnosis.',
-      'Use the organization’s approved human-support procedure; do not send an automated nudge.',
-      'Keep sensitive details limited to staff who need them.',
-    ] };
-  }
   const firstName = String(profile.preferred_name || '').trim().split(/\s+/)[0];
   const greeting = firstName ? `Hi ${firstName},` : 'Hello,';
   const confirmed = [];
-  if (profile.internship_status === 'none') confirmed.push('your notes indicate that an internship is not yet secured');
-  if (profile.internship_status === 'interviewing') confirmed.push('your notes indicate that you are interviewing');
-  if (profile.internship_status === 'searching') confirmed.push('your notes indicate that you are looking for an internship');
-  if (profile.internship_status === 'secured') confirmed.push('your notes indicate that you have secured an internship');
+  if (profile.internship_status === 'none') confirmed.push('you have not secured an internship yet');
+  if (profile.internship_status === 'interviewing') confirmed.push('you are interviewing');
+  if (profile.internship_status === 'searching') confirmed.push('you are looking for an internship');
+  if (profile.internship_status === 'secured') confirmed.push('you have secured an internship');
   let ask = 'Would it be useful to discuss a next step?';
   if (evaluation.tier === 'urgent') ask = 'Would you like to discuss what support or next step would be useful?';
   else if (evaluation.tier === 'watchlist') ask = 'Would a check-in about your next step be useful?';
@@ -766,10 +714,10 @@ export function draftIntervention(profile, evaluation) {
   const factSentence = confirmed.length ? `${confirmed[0]}. ` : '';
   const messageDraft = `${greeting} I wanted to check in. ${factSentence}${ask}`.slice(0, 240);
   const staffBrief = [
-    `Confirmed status: ${profile.internship_status === 'unknown' ? 'Not provided' : profile.internship_status}.`,
-    profile.major ? `Recorded major: ${profile.major}.` : 'Major or target field: not provided.',
-    profile.blockers?.length ? `Recorded support needs: ${profile.blockers.join('; ')}.` : 'No explicit support blocker recorded.',
-    evaluation.missingQuestions?.length ? `Clarify: ${evaluation.missingQuestions[0]}` : 'Ask the Fellow what support would be useful before proposing a specific intervention.',
+    `Internship: ${profile.internship_status === 'unknown' ? 'not provided' : profile.internship_status}.`,
+    profile.major ? `Major: ${profile.major}.` : 'Major: not provided.',
+    profile.blockers?.length ? `Needs help with: ${profile.blockers.join('; ')}.` : 'No help topic recorded.',
+    evaluation.missingQuestions?.length ? `Ask next: ${evaluation.missingQuestions[0]}` : 'Ask what help would be useful.',
   ];
   return { suppressed: false, messageDraft, staffBrief };
 }
@@ -824,7 +772,6 @@ export function sanitizeAggregate(fellows, rules = DEFAULT_RULES, partnerRequest
     const categoriesForFellow = new Set();
     for (const b of f.blockers || []) {
       const low = String(b).toLowerCase();
-      if (low.includes('safety') || low.includes('housing') || low.includes('personal')) continue;
       if (low.includes('warm') || low.includes('referral')) categoriesForFellow.add('Warm network / referral gap');
       else if (low.includes('role') || low.includes('target') || low.includes('clarity')) categoriesForFellow.add('Role clarity / targeting');
       else if (low.includes('interview') || low.includes('practice')) categoriesForFellow.add('Interview & story prep');
@@ -849,7 +796,7 @@ export function sanitizeAggregate(fellows, rules = DEFAULT_RULES, partnerRequest
   const safeMetric = (value) => value > 0 && value < minSize ? `Suppressed (< ${minSize})` : value;
   const safePartnerRequests = Array.isArray(partnerRequests) ? partnerRequests.length : 0;
   return {
-    notice: 'Aggregate-only output. A breakdown dimension is fully suppressed if any positive cell is below the configured minimum. This prototype safeguard is not a guarantee against all inference or a production privacy control.',
+    notice: 'Group numbers only. A whole breakdown is hidden when any group in it is smaller than the set minimum, so a small group cannot be worked out by subtraction.',
     totalFellows: list.length, smallCellMinSize: minSize,
     approvedInterventions: safeMetric(approvedInterventions),
     completedFollowUps: safeMetric(completedFollowUps),
@@ -960,7 +907,6 @@ export function importCsv(csvText, existingFellows = []) {
       rawObj[h] = cols[i] !== undefined ? cols[i].trim() : '';
     });
 
-    const parsedSafety = parseIntake(rawObj.source_note || '').extracted.possible_safety_concern;
     const candidate = {
       fellow_id: rawObj.fellow_id,
       preferred_name: rawObj.preferred_name,
@@ -976,7 +922,6 @@ export function importCsv(csvText, existingFellows = []) {
       blockers: rawObj.blockers || '',
       source_note: rawObj.source_note || '',
       follow_up_status: rawObj.follow_up_status || 'not_started',
-      possible_safety_concern: parsedSafety,
       is_synthetic: rawObj.is_synthetic === 'true' && String(rawObj.fellow_id || '').startsWith('DEMO-'),
     };
     if (!candidate.is_synthetic) {
