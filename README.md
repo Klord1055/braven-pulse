@@ -1,33 +1,33 @@
 # Braven Pulse
 
-**Latest release: v1.9.4** — [Open Braven Pulse](https://klord1055.github.io/braven-pulse/) · [Direct v1.9.4 app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.4.html) · [Download `Braven_Pulse_v1.9.4.html`](./Braven_Pulse_v1.9.4.html) · [Release notes](./docs/RELEASE-1.9.4.md)
+**Latest release: v1.9.5** — [Open Braven Pulse](https://klord1055.github.io/braven-pulse/) · [Direct v1.9.5 app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.5.html) · [Download `Braven_Pulse_v1.9.5.html`](./Braven_Pulse_v1.9.5.html) · [Release notes](./docs/RELEASE-1.9.5.md)
 
 Braven Pulse is a standalone Fellow support workspace for reviewing check-ins, prioritizing follow-up, approving outreach drafts, recording outcomes, and viewing aggregate reports. The current build operates with synthetic data only and does not connect to Braven or any live student, email, SMS, or CRM system.
 
-## Run v1.9.4
+## Run v1.9.5
 
-Download [`Braven_Pulse_v1.9.4.html`](./Braven_Pulse_v1.9.4.html) and open it in a modern browser. The interface, synthetic records, branding, fonts, and logic are embedded. No account, installation, server, or internet connection is required.
+Download [`Braven_Pulse_v1.9.5.html`](./Braven_Pulse_v1.9.5.html) and open it in a modern browser. The interface, synthetic records, branding, fonts, and logic are embedded. No account, installation, server, or internet connection is required.
 
-The packaged release is [`Braven_Pulse_v1.9.4.zip`](./Braven_Pulse_v1.9.4.zip).
+The packaged release is [`Braven_Pulse_v1.9.5.zip`](./Braven_Pulse_v1.9.5.zip).
 
 ## Documentation
 
 - [Braven Pulse System Guide](./docs/BRAVEN_PULSE_SYSTEM_GUIDE.md) — every workspace section, data flow, connection, synthetic-data boundary, export, rule, and production requirement.
 - [Data Model and API Reference](./docs/DATA_MODEL_AND_API.md)
 - [Production Readiness Gaps](./docs/PRODUCTION_READINESS_GAPS.md)
-- [v1.9.4 Release Notes](./docs/RELEASE-1.9.4.md)
+- [v1.9.5 Release Notes](./docs/RELEASE-1.9.5.md)
 
 ## Workspace
 
 - **Overview** — follow-up metrics, Fellow outcomes chart, and priority cases.
-- **Fellow queue** — search, case review, priority reasons, outreach approval, overrides, and outcomes.
+- **Fellow queue** — search, sort (priority, name, last check-in, or graduation year), case review, priority reasons, outreach approval, priority changes, and outcomes.
 - **Add check-in** — example notes, typed notes, CSV import, extraction review, validation, and duplicate protection.
 - **Reports** — campus/cohort and employer-partner aggregate views with small-cell suppression.
 - **Settings** — follow-up rules, CSV exports, column mapping, and activity history.
 
 ## Version policy
 
-v1.9.4 is the newest and only live version. The site root redirects to v1.9.4. Earlier releases remain downloadable for history: [v1.9.3](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.3), [v1.9.2](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2), and preserved v1.9.1 files in this repository. v1.9.1 must not be edited.
+v1.9.5 is the newest and only live version. The site root redirects to v1.9.5. Earlier releases remain downloadable for history: [v1.9.4](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.4), [v1.9.3](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.3), [v1.9.2](https://github.com/Klord1055/braven-pulse/releases/tag/v1.9.2), and preserved v1.9.1 files in this repository. v1.9.1 must not be edited.
 
 ## Development
 
