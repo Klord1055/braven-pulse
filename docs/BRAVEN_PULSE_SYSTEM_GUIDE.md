@@ -1,6 +1,6 @@
 # Braven Pulse System Guide
 
-Current application: **Braven Pulse v1.9.5** (`Braven_Pulse_v1.9.5.html`)
+Current application: **Braven Pulse v1.9.6** (`Braven_Pulse_v1.9.6.html`)
 
 ## Purpose and operating boundary
 
@@ -97,11 +97,11 @@ The donut chart classifies Fellows into:
 
 The center number is the number of classified Fellows. Each legend row shows the count and percentage. Hovering or focusing a chart slice emphasizes it and displays its label. Selecting a slice or legend row opens the Fellow queue filtered to that outcome group.
 
-The v1.9.3 spacing correction is retained in v1.9.5: on wide cards, the donut and legend form one compact centered group; counts and percentages stay aligned; tablet layouts shrink the tracks; mobile layouts stack.
+The v1.9.3 spacing correction is retained in v1.9.6: on wide cards, the donut and legend form one compact centered group; counts and percentages stay aligned; tablet layouts shrink the tracks; mobile layouts stack.
 
 ### Priority follow-ups
 
-The table lists up to six incomplete cases in priority order. Each row shows the Fellow, the main reason for follow-up, the priority tier, and an action button. Selecting a row action opens that Fellow in the queue. **View all Fellows** opens the unscoped queue.
+The table lists up to six incomplete cases in priority order. Each row shows the Fellow, the main reason for follow-up, the priority tier, and an action button. Selecting a row action opens that Fellow in the queue. **Open Fellow queue** opens the unscoped staff queue. This is a staff workspace only; there is no fellow-facing view.
 
 Overview does not own separate Fellow data. Every number and row is recalculated from the same records used by the queue and Reports, so intake saves, approvals, outcome changes, rule changes, imports, and resets are reflected immediately.
 
@@ -131,7 +131,7 @@ Priority tiers, from highest to lowest, are:
 
 A possible personal stability or safety concern routes the case to Human Review Required and suppresses automated outreach drafting. The system does not diagnose a condition. Staff handle that case directly.
 
-### Suggested message and approval
+### Draft message to Fellow and staff approval
 
 For eligible cases, Braven Pulse prepares a short outreach draft from confirmed facts in the record. Staff can edit the draft. Editing an approved draft returns its approval status to pending, preventing an earlier approval from silently covering changed text.
 
@@ -362,12 +362,13 @@ The engine returns a tier, rank, reasons, missing questions, computed tier, over
 
 The clean operational interface does not make this build production-ready for real student data. Before any real-data use, the system would need institutional authorization, privacy and legal review, authenticated role-based access, server-side authorization, encrypted database storage, retention and deletion controls, tamper-evident audit logging, approved integrations, accessibility testing with real users, and operational support procedures.
 
-Until those controls exist and are approved, Braven Pulse v1.9.5 remains a synthetic-data workspace.
+Until those controls exist and are approved, Braven Pulse v1.9.6 remains a synthetic-data staff workspace.
 
 ## Version and preservation policy
 
-- **v1.9.5** is the newest operational build and the only version that should be presented as live.
-- **v1.9.3** remains downloadable as the prior release.
+- **v1.9.6** is the newest operational build
+- **v1.9.5** remains downloadable as the prior release. and the only version that should be presented as live.
+- **v1.9.3** remains downloadable as an earlier release.
 - **v1.9.2** remains downloadable as an earlier release.
 - **v1.9.1** is preserved unchanged as the previous stable reference release and must not be edited.
-- The site root should open or redirect to v1.9.5 so visitors do not land on an older interface.
+- The site root should open or redirect to v1.9.6 so visitors do not land on an older interface.
