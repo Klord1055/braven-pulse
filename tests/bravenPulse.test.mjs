@@ -232,7 +232,7 @@ test('end-to-end workflow: parse -> validate -> queue -> draft -> approve -> out
   assert.equal(agg.totalFellows, 9);
   assert.equal(agg.approvedInterventions, 'Suppressed (< 5)');
   assert.equal(agg.warmIntroOutcomes, 'Suppressed (< 5)');
-  assert.equal(agg.partnerWarmIntroRequestsCount, 'Suppressed (< 5)');
+  assert.equal(agg.partnerWarmIntroRequestsCount, 1); // staff-logged partner demand is operational data, shown exactly
 });
 
 
@@ -280,3 +280,11 @@ test('aggregate dimension is fully suppressed when any positive cell is below k'
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed (total ${passed + failed})\n`);
 if (failed > 0) process.exit(1);
+
+test('filled CSV template row imports successfully', () => {
+  const template = 'fellow_id,preferred_name,campus,cohort,graduation_year,major,career_community,internship_status,warm_intros_count,cold_applications_count,last_touchpoint_date,blockers,source_note,follow_up_status,is_synthetic\nDEMO-2001,Example Fellow,Campus,2027 Cohort,2027,Finance,Finance,searching,0,3,2027-01-01,Needs role clarity,Synthetic example note,not_started,true\n';
+  const res = importCsv(template, []);
+  assert.equal(res.errors.length, 0);
+  assert.equal(res.imported.length, 1);
+  assert.equal(res.imported[0].is_synthetic, true);
+});

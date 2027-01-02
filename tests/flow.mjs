@@ -1,7 +1,7 @@
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.6.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.7.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes=new Map();
 const el=id=>{
  if(!nodes.has(id)) nodes.set(id,{value:'',addEventListener(k,fn){this[k]=fn},setAttribute(){},appendChild(){},focus(){},scrollIntoView(){},classList:{add(){},remove(){}},querySelector:()=>null,querySelectorAll:()=>[],style:{},innerHTML:''});
@@ -20,10 +20,10 @@ const review=()=>{
  for(const [,id,body] of html().matchAll(/<select id="(f_\w+)"[^>]*>([\s\S]*?)<\/select>/g)) el(id).value=body.match(/value="([^"]+)" selected/)?.[1]||'';
  el('f_safety').checked=html().includes('type="checkbox" checked');
 };
-assert.ok(html().includes('bp-pie-chart'));context.open('intake');
+assert.ok(html().includes('bp-pie-chart'));assert.ok(html().includes('<h1>Overview</h1>'));assert.ok(html().includes('Open queue →'));context.open('intake');assert.ok(!html().includes('Example loaded'));
 assert.ok(html().includes('Add a check-in'));
 for (const i of [0,1,2,3]){
- sample(i);review();
+ sample(i);assert.ok(html().includes('Example loaded'));review();
  const name=el('f_name').value;
  if(!i){
   el('f_major').value='Finance & Economics';click('backNote');review();
@@ -41,7 +41,7 @@ for (const i of [0,1,2,3]){
  context.open('intake');
 }
 sample(0);review();click('saveProfileBtn');
-assert.ok(html().includes('dupUpdateExistingBtn'));assert.equal(context.inspect().fellows.length,12);
+assert.ok(html().includes('dupUpdateExistingBtn'));assert.ok(html().includes('Existing:'));assert.ok(html().includes('will change')||html().includes('New:'));assert.equal(context.inspect().fellows.length,12);
 console.log('PASS duplicate warning');
 // Drive dashboard events through the same handlers as the standalone file.
 const listeners = new Map();
@@ -57,7 +57,7 @@ el('findFellow').setSelectionRange=()=>{};
 context.open('home');
 const count=k=>Number(html().match(new RegExp('data-scope="'+k+'"[^]*?<strong>([0-9]+)'))[1]);
 const prior=count('week');
-listeners.get('scopewaiting')();
+listeners.get('scopewaiting')();assert.ok(html().includes('Showing: Awaiting approval'));assert.ok(html().includes('Campus scope:'));assert.ok(html().includes('>Search</label>'));assert.ok(html().includes('bp-facts-row'));
 assert.ok(!html().includes('data-select-fellow="DEMO-1008"'));
 listeners.get('select-fellowDEMO-1001')();
 el('messageDraftInput').value='Can we meet?';
@@ -84,3 +84,15 @@ assert.deepEqual(sortedNames,[...sortedNames].sort((a,b)=>a.localeCompare(b)));
 context.inspect().queueSort='priority';context.open('queue');
 console.log('PASS queue sort by name');
 console.log('PASS dashboard links, search, approval reset, completion and reopening, protected cases');
+
+context.inspect().partnerRequests.push({id:'REQ-T',org:'Example Partner',community:'Finance',note:'Coffee chats'});
+context.inspect().aggregateMode='partner';context.open('aggregate');
+assert.ok(html().includes('Log a partner request (staff only)'));
+assert.ok(html().includes('data-partner-edit="REQ-T"'));
+assert.ok(html().includes('>1</div>'));
+context.open('runbook');
+assert.equal([...html().matchAll(/data-map-idx=/g)].length,15);
+assert.ok(html().includes('Queue search and filters do not apply'));
+assert.ok(html().includes('Download group report (CSV)'));
+assert.ok(html().includes('Seed Loaded'));
+console.log('PASS partner exact count, export mappings, activity labels');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.6.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.7.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
@@ -45,7 +45,33 @@ const checks = [
   ['Readable minimum text override is present', /braven-195-clarity-and-readability/.test(html)],
   ['Staff-only workspace: no fellow-facing view wording', !/view as fellow|View all Fellows|Fellow Support Workspace/i.test(html) && html.includes('Open Fellow queue') && html.includes('Staff Workspace')],
   ['Draft is labeled staff review, not fellow view', html.includes('Draft message to Fellow — staff review')],
-  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.6')],
+  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.7')],
+  ['CSV template includes is_synthetic and example row', /CSV_TEMPLATE[^;]*is_synthetic/.test(html) && html.includes('Download CSV template') && html.includes('downloadTemplateBtn')],
+  ['Persistent synthetic-only staff banner', html.includes('Staff workspace · Synthetic records only') && html.includes('Do not enter real Fellow data')],
+  ['Suppressed bars are empty hatched, not full width', html.includes('Hidden: group smaller than 5') && !html.includes('bp-report-bar-fill suppressed" style="width:100%')],
+  ['Reports explain scope and suppression', html.includes('bp-report-summary') && html.includes('cannot be worked out by subtraction')],
+  ['Partner logging is staff-only with edit/delete', html.includes('Log a partner request (staff only)') && html.includes('data-partner-edit') && html.includes('data-partner-delete') && html.includes('Exact staff-logged count')],
+  ['Queue context preserved and scope chip shown', !/btn\.dataset\.tab==='queue'\{resetQueue/.test(html) && html.includes('clearScopeChip') && html.includes('Campus scope:')],
+  ['Campus scope labeled and disabled on intake', html.includes('>Campus scope</label>') && html.includes("select.disabled=state.activeTab==='intake'")],
+  ['Outcome undo without filter reset', html.includes("label:'Undo'") && html.includes('Completed or closed this week')],
+  ['Draft guide and safeguards', html.includes('240-character guide') && html.includes('This draft is not approved yet') && html.includes('Reset this draft?')],
+  ['Duplicate diff and CSV duplicate actions', html.includes('Existing:') && html.includes('data-csv-dup-update') && html.includes('downloadSkippedCsvBtn') && html.includes('viewImportedBtn')],
+  ['Intake starts blank, example labeled', html.includes('Example loaded') && html.includes('Replace the note you typed?')],
+  ['All export mappings and scope helper', html.includes('state.csvMapping.map') && html.includes('Restore default column names') && html.includes('Queue search and filters do not apply')],
+  ['Settings range validation', html.includes('ruleChecks') && html.includes('Rules saved. Fellow queue and Reports updated.')],
+  ['Activity plain, local, confirm/download', html.includes('downloadLogBtn') && html.includes('toLocaleString()') && html.includes('Clear the activity log?')],
+  ['Overview heading and metric affordance', html.includes("titleRow('Overview'") && html.includes('Open queue →')],
+  ['Queue visible labels, facts, selection notice', html.includes('>Search</label>') && html.includes('>Priority</label>') && html.includes('bp-facts-row') && html.includes('Selected case changed')],
+  ['Staff vocabulary, no coach labels', !/Talk to a coach|Coach brief|Staff \/ Coach/.test(html) && html.includes('Staff brief')],
+  ['Override reason required', html.includes('Add a short reason for this priority change')],
+  ['Intake plain language and date input', html.includes('How this profile was filled') && html.includes('Most details found') && html.includes('id="f_date" type="date"') && html.includes('Select campus')],
+  ['One group report download name', (html.match(/Download group report \(CSV\)/g)||[]).length>=2 && !html.includes('Anonymized Aggregate CSV')],
+  ['Old internal names removed', !/Intervention Queue|Aggregate View|default risk rules/.test(html)],
+  ['Mobile labels and stacked priority cards', html.includes('bp-nav-label') && html.includes('bp-priority-table tr{border:1px') && html.includes('urgent</span>')],
+  ['Readability and touch targets', html.includes('braven-197-usability-fixes') && html.includes('min-height:40px')],
+  ['Toast errors persistent and dismissible', html.includes('Dismiss notification') && html.includes("tone!=='error'&&tone!=='warn'")],
+  ['Reset describedby and inert background', html.includes('aria-describedby="resetModalDesc"') && html.includes('el.inert=true')],
+  ['Reduced motion scroll auto', /prefers-reduced-motion: reduce\)\{html\{scroll-behavior:auto/.test(html)],
 ];
 for (const [label, ok] of checks) {
   assert.ok(ok, label);
