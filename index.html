@@ -1,3 +1,28 @@
----
----
-{% include_relative Braven_Pulse_v1.9.5.html %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Braven Pulse 1.9.5 — Fellow Support Workspace</title>
+<link rel="canonical" href="./">
+<script>
+fetch('./Braven_Pulse_v1.9.5.html?v=beccb80b', {cache: 'no-store'})
+  .then(function (response) {
+    if (!response.ok) throw new Error(response.status);
+    return response.text();
+  })
+  .then(function (html) {
+    document.open();
+    document.write(html);
+    document.close();
+  })
+  .catch(function () {
+    document.body.innerHTML = '<p><a href="./Braven_Pulse_v1.9.5.html">Open Braven Pulse v1.9.5</a></p>';
+  });
+</script>
+</head>
+<body></body>
+</html>
