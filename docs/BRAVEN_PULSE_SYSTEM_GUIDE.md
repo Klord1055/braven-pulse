@@ -1,6 +1,6 @@
 # Braven Pulse System Guide
 
-Current application: **Braven Pulse v1.9.8** (`Braven_Pulse_v1.9.8.html`)
+Current application: **Braven Pulse v1.9.9** (`Braven_Pulse_v1.9.9.html`)
 
 ## Purpose and operating boundary
 
@@ -362,15 +362,23 @@ The engine returns a tier, rank, reasons, missing questions, computed tier, over
 
 The clean operational interface does not make this build production-ready for real student data. Before any real-data use, the system would need institutional authorization, privacy and legal review, authenticated role-based access, server-side authorization, encrypted database storage, retention and deletion controls, tamper-evident audit logging, approved integrations, accessibility testing with real users, and operational support procedures.
 
-Until those controls exist and are approved, Braven Pulse v1.9.8 remains a synthetic-data staff workspace.
+Until those controls exist and are approved, Braven Pulse v1.9.9 remains a synthetic-data staff workspace.
 
 ## v1.9.7 usability corrections
 
 A staff usability pass marked v1.9.6 at 7.0/10 and v1.9.7 fixes all 38 marks: CSV template includes `is_synthetic` with an example row and a template download beside Import; a persistent synthetic-only staff banner and note warning; suppressed report groups use empty hatched bars with scope/reason text; partner requests are staff-logged operational records with an exact count, edit, and confirmed delete, and nothing is sent; queue context is preserved with scope/campus chips; outcome changes offer Undo; draft copy/reset/reject safeguards; duplicate diffs preserve nonblank existing values and CSV duplicates can update, save with a new ID, or download skipped rows; intake starts blank with examples labeled; all 15 export mappings are editable with scope stated; settings ranges are validated; Activity Log uses plain labels and local times with confirmed clear and download; Overview, queue labels/facts, staff vocabulary, intake plain language, mobile labeled navigation and stacked priority cards, readability/touch targets, persistent error toasts, reset focus containment, and reduced-motion scrolling were corrected.
 
+## v1.9.9 spacing, responsive layout, and eye flow
+
+v1.9.9 keeps the lean v1.9.8 screens and puts every view on one spacing scale: 4, 8, 12, 16, 24, 32, and 48 pixels. Cards use 24px padding on wide screens and 16px when narrow. Separate groups sit 24px apart; related items inside a group sit 8-16px apart. Buttons, inputs, selects, and disclosure rows are at least 52px tall; the main action is 64px. Person avatar circles are all exactly 40px with centered initials, including Casey L.
+
+Eye flow starts at the top-left heading, moves to one supporting line, then down one aligned column to the main action. Related controls are grouped inside the same card. Overview reads heading, three numbers, Open Fellow queue, then Who needs help first. Fellow queue reads find, list, then case; search, Show, Sort by, Priority, and Outcome share one alignment grid with the same word edge, control edges, and 52px height. Add check-in reads note, review, then guide. Reports and Settings use equal aligned cards instead of competing blocks.
+
+The layout changes with screen width instead of squeezing. Queue and intake stack at 1100px. The sidebar becomes a labeled top navigation at 900px and report/settings grids stack. Numbers, fields, filters, and tables stack at 700px. Person-row tags and Open actions move under the name at 520px. Text wraps, controls keep their big height, and the page does not scroll sideways.
+
 ## Version and preservation policy
 
-- **v1.9.7** is the newest operational build and the only version that should be presented as live.
-- **v1.9.6**, **v1.9.5**, **v1.9.4**, **v1.9.3**, and **v1.9.2** remain downloadable as earlier releases.
+- **v1.9.9** is the newest operational build and the only version that should be presented as live.
+- **v1.9.8**, **v1.9.7**, **v1.9.6**, **v1.9.5**, **v1.9.4**, **v1.9.3**, and **v1.9.2** remain downloadable as earlier releases.
 - **v1.9.1** is preserved unchanged as the previous stable reference release and must not be edited.
-- The site root should open or redirect to v1.9.7 so visitors do not land on an older interface.
+- The site root should open or redirect to v1.9.9 so visitors do not land on an older interface.
