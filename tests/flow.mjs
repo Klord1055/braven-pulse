@@ -1,7 +1,7 @@
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.5.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.6.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes=new Map();
 const el=id=>{
  if(!nodes.has(id)) nodes.set(id,{value:'',addEventListener(k,fn){this[k]=fn},setAttribute(){},appendChild(){},focus(){},scrollIntoView(){},classList:{add(){},remove(){}},querySelector:()=>null,querySelectorAll:()=>[],style:{},innerHTML:''});

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.5.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.6.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
@@ -43,7 +43,9 @@ const checks = [
   ['CSV synthetic requirement is stated before import', /CSV rows must have is_synthetic=true and a DEMO- ID/.test(html)],
   ['Reports and Settings use top-level headings', />Reports<\/h1>/.test(html) && />Settings<\/h1>/.test(html)],
   ['Readable minimum text override is present', /braven-195-clarity-and-readability/.test(html)],
-  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.5')],
+  ['Staff-only workspace: no fellow-facing view wording', !/view as fellow|View all Fellows|Fellow Support Workspace/i.test(html) && html.includes('Open Fellow queue') && html.includes('Staff Workspace')],
+  ['Draft is labeled staff review, not fellow view', html.includes('Draft message to Fellow — staff review')],
+  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.6')],
 ];
 for (const [label, ok] of checks) {
   assert.ok(ok, label);
