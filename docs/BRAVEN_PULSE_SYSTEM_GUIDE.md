@@ -1,10 +1,10 @@
 # Braven Pulse System Guide
 
-Current application: **Braven Pulse v1.9.9** (`Braven_Pulse_v1.9.9.html`)
+Current application: **Braven Pulse v2.0.0** (`Braven_Pulse_v2.0.0.html`)
 
 ## Purpose and operating boundary
 
-Braven Pulse is a staff workspace for reviewing Fellow check-ins, deciding who needs follow-up, preparing outreach for human approval, recording outcomes, and viewing privacy-protected group results. The interface behaves like an operational workspace: navigation, queues, records, drafts, reports, rules, exports, and activity history all respond to the current data.
+Braven Pulse is a staff workspace. Pick a person, see why they need help, check a fixed message template, approve or copy it, and record what happened. Reports show group numbers only. There is no AI writing messages.
 
 All records in this build are **synthetic**. Names, IDs, notes, outcomes, partner requests, and activity events are fictional test data. The application does not connect to Braven, Salesforce, a student information system, email, SMS, or any other live service. Approving or copying a draft does not send a message. Partner requests are stored only in the browser workspace. Exports are files generated locally by the browser.
 
@@ -61,15 +61,15 @@ The left navigation contains five work areas:
 4. **Reports** (`aggregate`)
 5. **Settings** (`runbook`)
 
-The queue badge shows the number of urgent cases. Selecting a navigation item changes the active view without reloading the page. The top bar heading follows the active view.
+The queue badge shows how many people are marked Help first. Selecting a navigation item changes the view without reloading the page. Each view has one clear heading; the top bar only holds the Campus picker.
 
-### Campus filter
+### Campus picker
 
-The campus selector filters the records used by Overview, Fellow queue, and Reports. `All campuses` uses every record. A specific campus restricts calculations and lists to that campus. Intake and Settings remain available regardless of the selected campus.
+The Campus picker filters Overview, Fellow queue, Reports, and downloads. `All campuses` uses every record. Add check-in and Settings are not filtered by campus.
 
-### Reset data
+### Start over
 
-**Reset data** opens a confirmation dialog. Confirming restores the eight synthetic seed Fellows, default follow-up rules, default CSV column mapping, an empty partner-request list, and the initial activity event. It also clears saved browser state for the workspace. Export anything needed before resetting.
+**Settings → Start over → Reset data** opens a confirmation dialog. Confirming restores the eight synthetic seed Fellows, default rules, default download headings, an empty partner-request list, and the starting history. Download anything needed first.
 
 ### Persistence
 
@@ -79,31 +79,19 @@ The workspace saves Fellow records, rules, CSV mapping, partner requests, and up
 
 Overview is the simple first screen: three plain numbers (Need follow-up, Waiting for staff OK, Done this week), one big **Open Fellow queue** button, and **Who needs help first**. The old donut chart was removed from Overview in v1.9.8; group breakdowns live in Reports.
 
-### Metric cards
+### Three numbers
 
-- **Need follow-up:** Fellows whose stage is not completed and who have no recorded follow-up outcome.
-- **Awaiting approval:** Fellows with an outreach draft in `pending` approval status.
-- **Completed this week:** Fellows marked completed or placed since Monday, based on the completion timestamp recorded by the workspace.
+- **Need follow-up:** not done and no outcome recorded yet.
+- **Waiting for staff OK:** message draft is waiting for staff to approve it.
+- **Done this week:** marked done or closed since Monday.
 
-Selecting a metric opens the Fellow queue with the corresponding scope applied.
+The numbers are plain information, not buttons. One big **Open Fellow queue** button is the next step.
 
-### Fellow outcomes chart
+### Who needs help first
 
-The donut chart classifies Fellows into:
+Up to six people, in priority order. Each row has the same 40px initial circle, a dark readable name, one plain reason, and **Open**. Tap the row to open that person in the queue. This is a staff workspace only; there is no fellow-facing view.
 
-- **Need follow-up**
-- **In progress**
-- **Completed**
-
-The center number is the number of classified Fellows. Each legend row shows the count and percentage. Hovering or focusing a chart slice emphasizes it and displays its label. Selecting a slice or legend row opens the Fellow queue filtered to that outcome group.
-
-The v1.9.3 spacing correction is retained in v1.9.7: on wide cards, the donut and legend form one compact centered group; counts and percentages stay aligned; tablet layouts shrink the tracks; mobile layouts stack.
-
-### Priority follow-ups
-
-The table lists up to six incomplete cases in priority order. Each row shows the Fellow, the main reason for follow-up, the priority tier, and an action button. Selecting a row action opens that Fellow in the queue. **Open Fellow queue** opens the unscoped staff queue. This is a staff workspace only; there is no fellow-facing view.
-
-Overview does not own separate Fellow data. Every number and row is recalculated from the same records used by the queue and Reports, so intake saves, approvals, outcome changes, rule changes, imports, and resets are reflected immediately.
+Every number and row comes from the same records as the queue and Reports, so saves, approvals, outcomes, rule changes, imports, and resets show up right away.
 
 ## Fellow queue
 
@@ -111,48 +99,47 @@ The queue is the casework screen.
 
 ### Finding and filtering cases
 
-Staff can search by Fellow name or ID and filter by priority tier and follow-up status. Overview metric, chart, and priority-row selections also set queue scope. The list shows matching Fellows with priority labels. Selecting a Fellow loads the full case panel without leaving the queue.
+Type a name in **Find a person**. Extra choices stay folded under **More choices**: Show, Sort by, Priority, and Outcome. When any filter is on, **Clear filters** is visible next to the count. Selecting a person opens their case beside the list, or below it on a narrow screen.
 
 Search and filters affect only which records are displayed. They do not modify records or aggregate totals outside the queue.
 
 ### Case summary and priority explanation
 
-The case panel shows the Fellow's name, major, class year, ID, campus, cohort, career community, internship status, warm introductions, cold applications, blockers, source note, and last touchpoint when available.
+The case shows the name, major, class year, and ID first. **About this Fellow** holds campus, cohort, career area, internship, introductions, applications, and last check-in. There is no second duplicate profile section.
 
-**Why follow up?** displays the first reason produced by the priority engine. The engine evaluates explicit facts only. Unknown counts remain unknown and are not treated as zero.
+**Why help now?** shows one plain reason. Unknown counts stay unknown and are never treated as zero.
 
-Priority tiers, from highest to lowest, are:
+Priority words, from first to last, are:
 
-1. **Human Review Required**
-2. **Urgent Support**
-3. **Watchlist**
-4. **Routine Follow-Up**
-5. **Ready for Next Step**
+1. **Help first**
+2. **Keep an eye on**
+3. **Normal follow-up**
+4. **Doing well**
 
-A possible personal stability or safety concern routes the case to Human Review Required and suppresses automated outreach drafting. The system does not diagnose a condition. Staff handle that case directly.
+Every case gets the same message template. No case has drafting turned off.
 
-### Draft message to Fellow and staff approval
+### Message draft
 
-For eligible cases, Braven Pulse prepares a short outreach draft from confirmed facts in the record. Staff can edit the draft. Editing an approved draft returns its approval status to pending, preventing an earlier approval from silently covering changed text.
+Every case gets a short fixed template filled from confirmed facts. It is not AI. Staff check and edit it. Editing an approved draft puts it back to **Waiting for staff OK**, so old approval never covers new words.
 
 Available actions depend on case state:
 
-- **Approve draft:** marks the current text approved and records the event.
-- **Reject:** marks the draft rejected so it can be revised.
-- **Copy text:** copies the current draft to the clipboard for use in an approved external channel. Braven Pulse itself sends nothing.
-- **Reset Draft:** restores the generated draft and clears the local edit.
+- **Approve:** marks the current words approved. This sends nothing.
+- **Copy:** copies the words so staff can send them themselves.
+- **Needs changes:** marks the draft for editing.
+- **Use template again:** puts the fixed template back and clears edits, after asking first.
 
-Approval status feeds Overview's awaiting-approval count, Reports' approved-draft count, staff CSV export, and the activity log.
+Approval feeds Overview's Waiting for staff OK number, Reports, the staff file, and History.
 
 ### Follow-up outcome
 
-Staff record outcomes such as contacted, replied, referred, internship lead, interview, internship secured, closed, or unknown. Outcome changes update the Fellow record, Overview classification, priority table, Reports distributions, exports, and activity history.
+Under **What happened?**, staff record contacted, replied, referred, internship lead, interview, internship secured, closed, or unknown. The change can be undone from the message that appears.
 
-Completed or placed outcomes remove the Fellow from active priority work and contribute to the completed group. Changing the outcome back to an active state reopens the case in Overview and the queue.
+Done outcomes move the person out of active work. Changing the outcome back reopens the case.
 
 ### Priority override
 
-Staff can apply a priority override with a reason. The override changes the displayed and operational tier while preserving the underlying computed evaluation for auditability. Overrides affect queue ordering, filters, Overview priority presentation, and exported priority tier.
+Under **Change priority**, pick a priority, write why, and save. Pick **Automatic** to return to the rule. The reason is saved in History.
 
 ## Add check-in
 
@@ -166,11 +153,11 @@ Staff can:
 - start blank and type or paste a synthetic check-in note;
 - import a synthetic CSV file.
 
-Example notes cover internship search, missing details, many applications, and staff review. They are test inputs, not records of real people.
+Example notes cover internship search, missing details, many applications, and needing a plan. They are test inputs, not records of real people.
 
 ### Extraction
 
-**Review profile** parses explicit facts from the note, including name, graduation year, major or career community, internship status, warm introductions, cold applications, dates, blockers, and possible safety concerns. The parser preserves evidence spans and identifies missing information and contradictions.
+**Next: check it** reads explicit facts from the note: name, graduation year, major or career area, internship, introductions, applications, dates, and what is in the way. It keeps the words it used and flags missing or conflicting details.
 
 The parser does not invent missing facts. If a count is not stated, it remains blank or unknown rather than becoming zero. Contradictory statements, such as secured and not secured, are flagged for staff review.
 
@@ -178,14 +165,14 @@ The parser does not invent missing facts. If a count is not stated, it remains b
 
 The review form exposes the extracted fields for correction before saving. Required fields are marked. Validation checks IDs, names, dates, counts, and allowed status values. Errors must be corrected before the record can be saved.
 
-The review also shows what the note says, the original note, and questions to ask next when information is missing.
+The side guide shows **Ask next**, the original note, and the words used to fill each field. It does not repeat the application and introduction numbers.
 
 ### Duplicate protection
 
 Before saving, the system checks for an exact Fellow ID match and for a normalized name-plus-cohort match. A possible duplicate is never silently merged. Staff choose either:
 
-- **Update Existing Record**, or
-- **Save with New Unique ID**.
+- **Update saved record**, or
+- **Save as a new person**.
 
 CSV import applies the same duplicate logic across existing records and rows in the import batch. Duplicate rows are reported and skipped unless handled through the intake review flow.
 
@@ -195,7 +182,7 @@ CSV import applies the same duplicate logic across existing records and rows in 
 
 ### CSV import contract
 
-CSV import requires `fellow_id` and `preferred_name` headers. Supported fields include campus, cohort, graduation year, major, career community, internship status, warm introductions, cold applications, last touchpoint date, blockers, source note, follow-up status, approval status, safety flag, and `is_synthetic`.
+CSV import requires `fellow_id` and `preferred_name` headers. Supported fields include campus, cohort, graduation year, major, career community, internship status, warm introductions, cold applications, last touchpoint date, blockers, source note, follow-up status, and `is_synthetic`.
 
 Imported rows must have `is_synthetic=true` and a `DEMO-` ID. This is a hard synthetic-data guard for this build. Malformed rows are isolated in the import report; valid rows can still be imported. Quoted commas are supported.
 
@@ -203,7 +190,7 @@ Imported rows must have `is_synthetic=true` and a `DEMO-` ID. This is a hard syn
 
 Reports converts the currently filtered Fellow records into aggregate views. It does not provide drill-down to individual Fellows.
 
-### Campus / Cohort Leadership View
+### Campus and year
 
 This view shows:
 
@@ -213,25 +200,23 @@ This view shows:
 - partner introduction conversations;
 - internship pipeline distribution;
 - career community breakdown;
-- common blocker categories, excluding sensitive topics;
+- common problems;
 - campus counts;
 - cohort counts.
 
-### Employer Partner View
+### Employer partners
 
-This view shows aggregate talent-pool counts by career community and a form for logging a warm-introduction conversation request. The form records partner organization, target career community, and conversation focus. Logged requests appear in the workspace and increase the aggregate partner-request count. No Fellow names are revealed, no students are selected, and no introduction is sent.
+This view shows career-area group counts and a staff-only form to save a partner request: employer name, career area, and what they want to talk about. Saved requests can be edited or deleted. Nothing is sent, no Fellow is selected, and no names are shown.
 
 ### Small-cell suppression
 
 Reports use allowlisted aggregate fields only. Names, IDs, contact details, raw notes, evidence, and individual flags are excluded.
 
-The default minimum group size is five. If any positive cell in a breakdown dimension is below the configured minimum, the entire dimension is suppressed. This complementary suppression reduces the ability to reconstruct a small group by subtracting visible groups from a total. Suppressed values display as suppressed rather than as exact counts.
-
-Staff can adjust the small-cell minimum in Reports or Settings, subject to the enforced minimum of five. Changing it recalculates suppression immediately.
+The minimum group size is five by default. If any group in a breakdown is smaller than the minimum, the whole breakdown is hidden, so a small group cannot be worked out by subtraction. The rule is explained once at the top of Reports, not repeated on every card. Change the minimum in Settings; it cannot go below five.
 
 ### Group report download
 
-**Download group report** generates an aggregate CSV locally. It contains dimension, group label, display value, and suppression flag. It does not contain individual Fellow records.
+**Download group report (CSV)** is on Reports only. It contains group labels and hidden-or-shown values, never individual records.
 
 ## Settings
 
@@ -239,34 +224,30 @@ Settings contains follow-up rules, export controls, and activity history.
 
 ### Follow-up rules
 
-Configurable values are:
+- **Help first if graduating in or before:** default 2027.
+- **Keep an eye on at this many applications:** default 10.
+- **Keep an eye on after days with no check-in:** default 30.
+- **Hide report groups smaller than:** default 5, never below 5.
 
-- **Urgent Max Graduation Year:** latest graduation year treated as urgent when the Fellow has no internship secured and no warm introductions.
-- **Cold-Apps Watchlist Threshold:** cold-application count that contributes to watchlist evaluation when progress is absent.
-- **Stale Touchpoint Days:** number of days after the last touchpoint before a case is treated as stale.
-- **Small-Cell Suppression Min:** minimum positive group size for aggregate reporting, with a floor of five.
-
-**Apply Rules Live** saves the values and immediately re-evaluates queue priorities, Overview ordering, and Reports suppression. **Restore Defaults** returns to graduation year 2027, 10 cold applications, 30 stale days, and minimum group size five.
+**Save rules** updates the queue and Reports right away. **Restore default rules** asks first and can be undone.
 
 These are workspace rules for synthetic operation. They are not presented as official Braven policy.
 
 ### Exports
 
-Staff can rename export headers before downloading. The mapping connects internal fields to spreadsheet or CRM-style column names. Supported mapped fields include campus, cohort, graduation year, major, career community, internship status, warm introductions, cold applications, last touchpoint, blockers, priority tier, follow-up status, and approval status.
+Under **Change download headings**, staff can rename the 15 staff-file headings. Plain field names are shown; internal field names are not repeated beside them.
 
 Export actions:
 
-- **Download Staff CSV:** operational synthetic records for review or import into another test system.
-- **Blank CSV Template:** header-only file for preparing synthetic imports.
-- **Anonymized Aggregate CSV:** suppressed group-level report with no individual records.
+- **Download staff file (CSV):** synthetic records for review or another test system.
+- **Download CSV template:** example row with `is_synthetic=true` and a `DEMO-` ID.
+- The group report download lives on Reports, so it is not duplicated here.
 
 CSV generation escapes commas, quotes, and line breaks. Formula-like cell values are neutralized so spreadsheet applications do not execute them as formulas.
 
-### Activity Log
+### History
 
-The activity log records material workspace events, including seed loading, profile creation, CSV import, draft approval, outcome changes, rule changes, exports, partner requests, and resets. Each event contains a timestamp, actor, action, target ID, and detail.
-
-The log is stored in browser storage and capped at 100 saved events. **Clear Log** removes the visible history from the workspace. It is an operational history for this synthetic build, not a tamper-evident audit system.
+History records saves, imports, approvals, outcomes, rule changes, downloads, partner requests, and resets in plain words with local times. **See history** holds the list plus **Download history** and **Clear history**. It is stored in the browser, capped at 100 saved events, and is not a tamper-evident audit system.
 
 ## Data model
 
@@ -292,7 +273,6 @@ The log is stored in browser storage and capped at 100 saved events. **Clear Log
 | `approved_message` | Current approved or edited draft text |
 | `override_tier` | Optional staff-selected priority tier |
 | `override_reason` | Reason for the override |
-| `possible_safety_concern` | Routes case to human review and suppresses automated drafting |
 | `is_synthetic` | Required synthetic-data marker |
 | `last_updated` | Record update timestamp |
 | `completedAt` | Completion timestamp when applicable |
@@ -317,18 +297,17 @@ The log is stored in browser storage and capped at 100 saved events. **Clear Log
 
 The engine combines explicit record facts with current rules:
 
-- safety concern -> Human Review Required;
-- near-graduation, no internship, and zero warm introductions -> urgent evaluation;
-- high cold applications without progress -> watchlist evaluation;
-- stale touchpoint -> increased follow-up need;
-- interviewing, referred, lead, secured, or completed states -> next-step or completion handling;
-- unknown facts -> missing-information prompts, not negative assumptions.
+- graduating soon, no internship, and no introductions -> Help first;
+- many applications and no introductions -> Keep an eye on;
+- no check-in for a while -> Keep an eye on;
+- interviewing or internship secured -> Doing well;
+- unknown facts -> questions to ask, not a penalty.
 
-The engine returns a tier, rank, reasons, missing questions, computed tier, override state, and whether automated drafting must be suppressed. The queue uses the tier and reasons; Overview uses rank and stage; exports use the operational tier; Reports use outcomes and aggregate categories rather than exposing individual priority reasons.
+The engine returns the priority, rank, plain reasons, missing questions, computed priority, and override state. Every case can use the fixed message template.
 
 ## Synthetic data flow
 
-1. The workspace starts with eight synthetic Fellows covering urgent, watchlist, interviewing, routine, human-review, and completed states.
+1. The workspace starts with eight synthetic Fellows covering Help first, Keep an eye on, interviewing, normal follow-up, and done states.
 2. Example notes and CSV fixtures add synthetic records through the same validation path as typed notes.
 3. Every save updates one shared Fellow collection.
 4. Overview and queue derive operational views from that collection.
@@ -343,9 +322,9 @@ The engine returns a tier, rank, reasons, missing questions, computed tier, over
 
 | Area | Connection in this build |
 | --- | --- |
-| Overview to queue | Metric, chart, legend, and priority selections open filtered cases |
+| Overview to queue | Big button opens the queue; a person row opens that case |
 | Intake to queue | Saved check-in opens the Fellow case |
-| Queue to Overview | Approval and outcome changes recalculate metrics and chart |
+| Queue to Overview | Approval and outcome changes recalculate the three numbers and list |
 | Queue to Reports | Outcomes and approvals change aggregate distributions |
 | Settings rules to queue | Rule changes immediately re-evaluate priorities |
 | Settings rules to Reports | Small-cell minimum immediately changes suppression |
@@ -362,7 +341,7 @@ The engine returns a tier, rank, reasons, missing questions, computed tier, over
 
 The clean operational interface does not make this build production-ready for real student data. Before any real-data use, the system would need institutional authorization, privacy and legal review, authenticated role-based access, server-side authorization, encrypted database storage, retention and deletion controls, tamper-evident audit logging, approved integrations, accessibility testing with real users, and operational support procedures.
 
-Until those controls exist and are approved, Braven Pulse v1.9.9 remains a synthetic-data staff workspace.
+Until those controls exist and are approved, Braven Pulse v2.0.0 remains a synthetic-data staff workspace.
 
 ## v1.9.7 usability corrections
 
@@ -376,9 +355,21 @@ Eye flow starts at the top-left heading, moves to one supporting line, then down
 
 The layout changes with screen width instead of squeezing. Queue and intake stack at 1100px. The sidebar becomes a labeled top navigation at 900px and report/settings grids stack. Numbers, fields, filters, and tables stack at 700px. Person-row tags and Open actions move under the name at 520px. Text wraps, controls keep their big height, and the page does not scroll sideways.
 
+## v2.0.0 full-page fix
+
+Klord said the page was confusing, spacing was inconsistent, Casey L's circle did not match, search did not line up with Show and Sort by, names could look pale, and the safety drafting block made no sense because no AI writes the drafts. v2.0.0 fixes the whole page:
+
+- The safety drafting block, safety checkbox, safety flag, and Human Review Required tier are removed. Every case gets the same fixed template. The template is not AI; staff check, edit, approve, or copy it, and approving sends nothing.
+- Priority words are plain: Help first, Keep an eye on, Normal follow-up, Doing well.
+- Names, labels, muted text, placeholders, banner, Campus picker, and navigation are dark and readable at full opacity. Small text is at least 14px; labels and buttons are 16px or larger.
+- Duplicate fluff is gone: no duplicate top-bar heading, no Reset in two places, no duplicate full-profile section, no duplicate group-report download, no repeated hidden-group explanation on every report card, and no duplicate intake numbers in the guide.
+- Clear filters is visible whenever a filter is on. Details rows show a chevron that turns when open. Draft actions read Approve, Copy, Needs changes, Use template again. Change priority labels come before their fields.
+- Spacing keeps the v1.9.9 scale, avatar circles stay identical 40px, search/Show/Sort stay aligned, eye flow goes heading to next step, and layouts stack at 1100, 900, 700, and 520 pixels with no sideways scroll.
+- Old saved records are cleaned on load: removed fields are dropped and an old removed priority returns to Automatic.
+
 ## Version and preservation policy
 
-- **v1.9.9** is the newest operational build and the only version that should be presented as live.
-- **v1.9.8**, **v1.9.7**, **v1.9.6**, **v1.9.5**, **v1.9.4**, **v1.9.3**, and **v1.9.2** remain downloadable as earlier releases.
+- **v2.0.0** is the newest operational build and the only version that should be presented as live.
+- **v1.9.9**, **v1.9.8**, **v1.9.7**, **v1.9.6**, **v1.9.5**, **v1.9.4**, **v1.9.3**, and **v1.9.2** remain downloadable as earlier releases.
 - **v1.9.1** is preserved unchanged as the previous stable reference release and must not be edited.
-- The site root should open or redirect to v1.9.9 so visitors do not land on an older interface.
+- The site root should open or redirect to v2.0.0 so visitors do not land on an older interface.
