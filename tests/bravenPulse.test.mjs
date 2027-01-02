@@ -61,10 +61,10 @@ test('parseIntake NEVER invents missing facts and keeps unknown != 0', () => {
   assert.ok(res.missingInfo.length >= 4);
 });
 
-test('parseIntake flags possible safety concern without diagnosing', () => {
+test('parseIntake does not create a safety flag or block drafting', () => {
   const res = parseIntake('Junior graduating 2027, Data Science. Facing an eviction notice this month.');
-  assert.equal(res.extracted.possible_safety_concern, true);
-  assert.ok(res.evidence.possible_safety_concern);
+  assert.equal('possible_safety_concern' in res.extracted, false);
+  assert.equal(res.evidence.possible_safety_concern, undefined);
 });
 
 // 2. Validation & Duplicates
@@ -98,8 +98,7 @@ test('evaluateNeeds flags Class of 2027 + no internship + 0 warm intros as urgen
   const maya = SEED_FELLOWS.find((f) => f.fellow_id === 'DEMO-1001');
   const res = evaluateNeeds(maya, DEFAULT_RULES);
   assert.equal(res.tier, 'urgent');
-  assert.equal(res.suppressAutoDraft, false);
-  assert.ok(res.reasons[0].includes('0 warm introductions'));
+  assert.ok(res.reasons[0].includes('no introductions'));
 });
 
 test('evaluateNeeds does NOT penalize unknown data as 0 or urgent', () => {
@@ -109,14 +108,14 @@ test('evaluateNeeds does NOT penalize unknown data as 0 or urgent', () => {
   assert.ok(res.missingQuestions.length >= 3);
 });
 
-test('evaluateNeeds suppresses automated draft on safety concern', () => {
+test('every case gets the same fixed template draft for staff review', () => {
   const morgan = SEED_FELLOWS.find((f) => f.fellow_id === 'DEMO-1008');
   const evalRes = evaluateNeeds(morgan, DEFAULT_RULES);
-  assert.equal(evalRes.tier, 'human_review_required');
-  assert.equal(evalRes.suppressAutoDraft, true);
+  assert.notEqual(evalRes.tier, 'human_review_required');
+  assert.equal('suppressAutoDraft' in evalRes, false);
   const draft = draftIntervention(morgan, evalRes);
-  assert.equal(draft.suppressed, true);
-  assert.equal(draft.messageDraft, '');
+  assert.equal(draft.suppressed, false);
+  assert.ok(draft.messageDraft.includes('Morgan'));
 });
 
 test('evaluateNeeds honors configurable thresholds and human overrides', () => {
@@ -275,7 +274,7 @@ test('aggregate dimension is fully suppressed when any positive cell is below k'
   assert.equal(agg.dimensionSuppression.campus, true);
   assert.equal(agg.byCampus['Campus A'].count, null);
   assert.equal(agg.byCampus['Campus B'].count, null);
-  assert.ok(agg.notice.includes('not a guarantee'));
+  assert.ok(agg.notice.includes('cannot be worked out by subtraction'));
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed (total ${passed + failed})\n`);

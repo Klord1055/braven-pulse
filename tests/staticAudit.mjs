@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.9.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v2.0.0.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
@@ -44,17 +44,17 @@ const checks = [
   ['Reports and Settings use top-level headings', />Reports<\/h1>/.test(html) && />Settings<\/h1>/.test(html)],
   ['Readable minimum text override is present', /braven-195-clarity-and-readability/.test(html)],
   ['Staff-only workspace: no fellow-facing view wording', !/view as fellow|View all Fellows|Fellow Support Workspace/i.test(html) && html.includes('Open Fellow queue') && html.includes('Staff Workspace')],
-  ['Draft is labeled staff review, not fellow view', html.includes('Draft message to Fellow — staff review')],
-  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.9')],
+  ['Draft is a plain fixed template, not AI', html.includes('Message draft') && html.includes('Fixed template, not AI') && html.includes('Approving does not send anything')],
+  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 2.0.0')],
   ['CSV template includes is_synthetic and example row', /CSV_TEMPLATE[^;]*is_synthetic/.test(html) && html.includes('Download CSV template') && html.includes('downloadTemplateBtn')],
-  ['Persistent synthetic-only staff banner', html.includes('Staff workspace · Synthetic records only') && html.includes('Do not enter real Fellow data')],
+  ['Persistent synthetic-only staff banner', html.includes('Synthetic records only. Do not enter real Fellow data.') && html.includes('Do not enter real Fellow data')],
   ['Suppressed bars are empty hatched, not full width', html.includes('Hidden: group smaller than 5') && !html.includes('bp-report-bar-fill suppressed" style="width:100%')],
   ['Reports explain scope and suppression', html.includes('bp-report-summary') && html.includes('cannot be worked out by subtraction')],
-  ['Partner logging is staff-only with edit/delete', html.includes('Log a partner request (staff only)') && html.includes('data-partner-edit') && html.includes('data-partner-delete') && html.includes('Exact staff-logged count')],
-  ['Queue context preserved and scope chip shown', !/btn\.dataset\.tab==='queue'\{resetQueue/.test(html) && html.includes('clearScopeChip') && html.includes('Campus scope:')],
-  ['Campus scope labeled and disabled on intake', html.includes('>Campus scope</label>') && html.includes("select.disabled=state.activeTab==='intake'")],
-  ['Outcome undo without filter reset', html.includes("label:'Undo'") && html.includes('Completed or closed this week')],
-  ['Draft guide and safeguards', html.includes('240-character guide') && html.includes('This draft is not approved yet') && html.includes('Reset this draft?')],
+  ['Partner logging is staff-only with edit/delete', html.includes('Log a partner request (staff only)') && html.includes('data-partner-edit') && html.includes('data-partner-delete') && html.includes('Partner requests saved by staff')],
+  ['Queue context preserved and scope chip shown', !/btn\.dataset\.tab==='queue'\{resetQueue/.test(html) && html.includes('clearScopeChip') && html.includes('Campus: ${escapeHtml(state.campusFilter)}')],
+  ['Campus labeled and disabled on intake', html.includes('>Campus</label>') && html.includes("select.disabled=state.activeTab==='intake'")],
+  ['Outcome undo without filter reset', html.includes("label:'Undo'") && html.includes('Done this week')],
+  ['Draft guide and safeguards', html.includes('240-character guide') && html.includes('This draft is not approved yet') && html.includes('Use the template again?')],
   ['Duplicate diff and CSV duplicate actions', html.includes('Existing:') && html.includes('data-csv-dup-update') && html.includes('downloadSkippedCsvBtn') && html.includes('viewImportedBtn')],
   ['Intake starts blank, example labeled', html.includes('Example loaded') && html.includes('Replace the note you typed?')],
   ['All export mappings and scope helper', html.includes('state.csvMapping.map') && html.includes('Restore default column names') && html.includes('Queue search and filters do not apply')],
@@ -63,10 +63,10 @@ const checks = [
   ['Overview heading and one big queue button', html.includes("titleRow('Overview'") && html.includes('bp-big-button') && html.includes('Who needs help first')],
   ['Lean v1.9.8: plain numbers, no donut on Overview, collapsed extras', html.includes('braven-198-lean') && html.includes('bp-plain-numbers') && !html.includes('class="box bp-analytics-card"') && html.includes('More choices') && html.includes('Use an example') && html.includes('Add many from a file (CSV)') && html.includes('Change download headings') && html.includes('See history')],
   ['Queue visible labels, facts, selection notice', html.includes('>Find a person</label>') && html.includes('>Priority</label>') && html.includes('bp-facts-row') && html.includes('Selected case changed')],
-  ['Staff vocabulary, no coach labels', !/Talk to a coach|Coach brief|Staff \/ Coach/.test(html) && html.includes('Staff brief')],
+  ['Staff vocabulary, no coach labels', !/Talk to a coach|Coach brief|Staff \/ Coach/.test(html) && html.includes('Quick facts')],
   ['Override reason required', html.includes('Add a short reason for this priority change')],
-  ['Intake plain language and date input', html.includes('How this profile was filled') && html.includes('Most details found') && html.includes('id="f_date" type="date"') && html.includes('Select campus')],
-  ['One group report download name', (html.match(/Download group report \(CSV\)/g)||[]).length>=2 && !html.includes('Anonymized Aggregate CSV')],
+  ['Intake plain language and date input', html.includes('How this profile was filled') && html.includes('Most details found') && html.includes('id="f_date" type="date"') && html.includes('Campus name')],
+  ['One group report download name', (html.match(/Download group report \(CSV\)/g)||[]).length===1 && !html.includes('Anonymized Aggregate CSV')],
   ['Old internal names removed', !/Intervention Queue|Aggregate View|default risk rules/.test(html)],
   ['Mobile labels and stacked priority cards', html.includes('bp-nav-label') && html.includes('bp-priority-table tr{border:1px') && html.includes('urgent</span>')],
   ['Readability and touch targets', html.includes('braven-197-usability-fixes') && html.includes('min-height:40px')],
@@ -79,6 +79,11 @@ const checks = [
   ['Eye flow top-left grouped hierarchy', html.includes('Eyes start top-left') && html.includes('.dash-head,#appRoot .intro') && html.includes('align-items:flex-start!important') && html.includes('--bp-reading-max:960px') && html.includes('gap:var(--bp-section-gap)!important')],
   ['Big buttons remain big when narrow', html.includes('min-height:var(--bp-control-height)!important') && html.includes('min-height:var(--bp-primary-height)!important') && html.includes('min-height:64px!important;padding:var(--bp-space-2) var(--bp-space-1)!important')],
   ['Queue search Show Sort aligned grid', html.includes('Queue search/Show/Sort alignment') && html.includes('width:calc(100% - 32px)!important;margin-left:var(--bp-space-4)!important') && html.includes('#appRoot .roster .filters{') && html.includes('grid-template-columns:96px minmax(0,1fr)!important') && html.includes('#appRoot .roster .bp-filter-group{')],
+  ['v2 safety drafting block removed everywhere', !/possible_safety_concern|human_review_required|Human Review Required|Staff review required\. Drafting is off|personal stability or safety|f_safety|suppressAutoDraft/.test(html) && !/possible_safety_concern|human_review_required|suppressAutoDraft/.test(engine)],
+  ['v2 names and muted text are dark, never pale', html.includes('braven-200-full-fix') && html.includes('--bp-muted:#334155') && html.includes('#appRoot .bp-person-text b') && html.includes('color:var(--bp-ink)!important;font-size:18px!important') && html.includes('opacity:1!important')],
+  ['v2 duplicate fluff removed', !html.includes('View full profile') && !html.includes('id="exportAggCsvBtn2"') && !html.includes('id="quickMinCell"') && !html.includes('id="bpTopbarHeading"') && (html.match(/Download group report \(CSV\)/g)||[]).length===1],
+  ['v2 plain priority words and clear filters', html.includes('Help first') && html.includes('Keep an eye on') && html.includes('Normal follow-up') && html.includes('Doing well') && html.includes('id="clearFiltersBtn"')],
+  ['v2 responsive and eye-flow rules retained', html.includes('@media(max-width:1100px)') && html.includes('@media(max-width:900px)') && html.includes('@media(max-width:700px)') && html.includes('@media(max-width:520px)') && html.includes('overflow-x:clip')],
 ];
 for (const [label, ok] of checks) {
   assert.ok(ok, label);
