@@ -1,6 +1,6 @@
 # Braven Pulse System Guide
 
-Current application: **Braven Pulse v1.9.4** (`Braven_Pulse_v1.9.4.html`)
+Current application: **Braven Pulse v1.9.5** (`Braven_Pulse_v1.9.5.html`)
 
 ## Purpose and operating boundary
 
@@ -97,7 +97,7 @@ The donut chart classifies Fellows into:
 
 The center number is the number of classified Fellows. Each legend row shows the count and percentage. Hovering or focusing a chart slice emphasizes it and displays its label. Selecting a slice or legend row opens the Fellow queue filtered to that outcome group.
 
-The v1.9.3 spacing correction is retained in v1.9.4: on wide cards, the donut and legend form one compact centered group; counts and percentages stay aligned; tablet layouts shrink the tracks; mobile layouts stack.
+The v1.9.3 spacing correction is retained in v1.9.5: on wide cards, the donut and legend form one compact centered group; counts and percentages stay aligned; tablet layouts shrink the tracks; mobile layouts stack.
 
 ### Priority follow-ups
 
@@ -362,12 +362,12 @@ The engine returns a tier, rank, reasons, missing questions, computed tier, over
 
 The clean operational interface does not make this build production-ready for real student data. Before any real-data use, the system would need institutional authorization, privacy and legal review, authenticated role-based access, server-side authorization, encrypted database storage, retention and deletion controls, tamper-evident audit logging, approved integrations, accessibility testing with real users, and operational support procedures.
 
-Until those controls exist and are approved, Braven Pulse v1.9.4 remains a synthetic-data workspace.
+Until those controls exist and are approved, Braven Pulse v1.9.5 remains a synthetic-data workspace.
 
 ## Version and preservation policy
 
-- **v1.9.4** is the newest operational build and the only version that should be presented as live.
+- **v1.9.5** is the newest operational build and the only version that should be presented as live.
 - **v1.9.3** remains downloadable as the prior release.
 - **v1.9.2** remains downloadable as an earlier release.
 - **v1.9.1** is preserved unchanged as the previous stable reference release and must not be edited.
-- The site root should open or redirect to v1.9.4 so visitors do not land on an older interface.
+- The site root should open or redirect to v1.9.5 so visitors do not land on an older interface.
