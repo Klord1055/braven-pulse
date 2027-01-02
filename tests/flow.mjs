@@ -1,7 +1,7 @@
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.7.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.8.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes=new Map();
 const el=id=>{
  if(!nodes.has(id)) nodes.set(id,{value:'',addEventListener(k,fn){this[k]=fn},setAttribute(){},appendChild(){},focus(){},scrollIntoView(){},classList:{add(){},remove(){}},querySelector:()=>null,querySelectorAll:()=>[],style:{},innerHTML:''});
@@ -20,7 +20,7 @@ const review=()=>{
  for(const [,id,body] of html().matchAll(/<select id="(f_\w+)"[^>]*>([\s\S]*?)<\/select>/g)) el(id).value=body.match(/value="([^"]+)" selected/)?.[1]||'';
  el('f_safety').checked=html().includes('type="checkbox" checked');
 };
-assert.ok(html().includes('bp-pie-chart'));assert.ok(html().includes('<h1>Overview</h1>'));assert.ok(html().includes('Open queue →'));context.open('intake');assert.ok(!html().includes('Example loaded'));
+assert.ok(html().includes('bp-plain-numbers'));assert.ok(!html().includes('bp-pie-chart'));assert.ok(html().includes('<h1>Overview</h1>'));assert.ok(html().includes('Open Fellow queue'));assert.ok(html().includes('Who needs help first'));context.open('intake');assert.ok(!html().includes('Example loaded'));
 assert.ok(html().includes('Add a check-in'));
 for (const i of [0,1,2,3]){
  sample(i);assert.ok(html().includes('Example loaded'));review();
@@ -55,9 +55,9 @@ context.document.querySelectorAll = selector=>{
 };
 el('findFellow').setSelectionRange=()=>{};
 context.open('home');
-const count=k=>Number(html().match(new RegExp('data-scope="'+k+'"[^]*?<strong>([0-9]+)'))[1]);
+const count=k=>Number(html().match(new RegExp('data-count="'+k+'"[^]*?<strong>([0-9]+)'))[1]);
 const prior=count('week');
-listeners.get('scopewaiting')();assert.ok(html().includes('Showing: Awaiting approval'));assert.ok(html().includes('Campus scope:'));assert.ok(html().includes('>Search</label>'));assert.ok(html().includes('bp-facts-row'));
+context.open('queue');el('scope').change({target:{value:'waiting'}});assert.ok(html().includes('Showing: Awaiting approval'));assert.ok(!html().includes('Campus scope:'));assert.ok(html().includes('>Find a person</label>'));assert.ok(html().includes('bp-facts-row'));
 assert.ok(!html().includes('data-select-fellow="DEMO-1008"'));
 listeners.get('select-fellowDEMO-1001')();
 el('messageDraftInput').value='Can we meet?';
@@ -71,7 +71,7 @@ search('not-a-real-fellow');assert.match(html(),/No results/);
 search('mAyA');assert.equal(context.inspect().selectedFellowId,'DEMO-1001');
 el('followUpSelect').change({target:{value:'closed'}});
 context.open('home');assert.equal(count('week'),prior+1);
-listeners.get('scopeweek')();assert.match(html(),/data-select-fellow="DEMO-1001"/);
+context.open('queue');el('scope').change({target:{value:'week'}});assert.match(html(),/data-select-fellow="DEMO-1001"/);
 listeners.get('select-fellowDEMO-1001')();el('followUpSelect').change({target:{value:'replied'}});
 context.open('home');assert.equal(count('week'),prior);
 const first=html().match(/data-open="([^"]+)"/)[1];

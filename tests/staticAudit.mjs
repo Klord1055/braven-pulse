@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.7.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.8.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
@@ -45,7 +45,7 @@ const checks = [
   ['Readable minimum text override is present', /braven-195-clarity-and-readability/.test(html)],
   ['Staff-only workspace: no fellow-facing view wording', !/view as fellow|View all Fellows|Fellow Support Workspace/i.test(html) && html.includes('Open Fellow queue') && html.includes('Staff Workspace')],
   ['Draft is labeled staff review, not fellow view', html.includes('Draft message to Fellow — staff review')],
-  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.7')],
+  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.8')],
   ['CSV template includes is_synthetic and example row', /CSV_TEMPLATE[^;]*is_synthetic/.test(html) && html.includes('Download CSV template') && html.includes('downloadTemplateBtn')],
   ['Persistent synthetic-only staff banner', html.includes('Staff workspace · Synthetic records only') && html.includes('Do not enter real Fellow data')],
   ['Suppressed bars are empty hatched, not full width', html.includes('Hidden: group smaller than 5') && !html.includes('bp-report-bar-fill suppressed" style="width:100%')],
@@ -60,8 +60,9 @@ const checks = [
   ['All export mappings and scope helper', html.includes('state.csvMapping.map') && html.includes('Restore default column names') && html.includes('Queue search and filters do not apply')],
   ['Settings range validation', html.includes('ruleChecks') && html.includes('Rules saved. Fellow queue and Reports updated.')],
   ['Activity plain, local, confirm/download', html.includes('downloadLogBtn') && html.includes('toLocaleString()') && html.includes('Clear the activity log?')],
-  ['Overview heading and metric affordance', html.includes("titleRow('Overview'") && html.includes('Open queue →')],
-  ['Queue visible labels, facts, selection notice', html.includes('>Search</label>') && html.includes('>Priority</label>') && html.includes('bp-facts-row') && html.includes('Selected case changed')],
+  ['Overview heading and one big queue button', html.includes("titleRow('Overview'") && html.includes('bp-big-button') && html.includes('Who needs help first')],
+  ['Lean v1.9.8: plain numbers, no donut on Overview, collapsed extras', html.includes('braven-198-lean') && html.includes('bp-plain-numbers') && !html.includes('class="box bp-analytics-card"') && html.includes('More choices') && html.includes('Use an example') && html.includes('Add many from a file (CSV)') && html.includes('Change download headings') && html.includes('See history')],
+  ['Queue visible labels, facts, selection notice', html.includes('>Find a person</label>') && html.includes('>Priority</label>') && html.includes('bp-facts-row') && html.includes('Selected case changed')],
   ['Staff vocabulary, no coach labels', !/Talk to a coach|Coach brief|Staff \/ Coach/.test(html) && html.includes('Staff brief')],
   ['Override reason required', html.includes('Add a short reason for this priority change')],
   ['Intake plain language and date input', html.includes('How this profile was filled') && html.includes('Most details found') && html.includes('id="f_date" type="date"') && html.includes('Select campus')],
@@ -89,7 +90,7 @@ function getElementById(id) {
 const document = { getElementById, createElement:(tag)=>getElementById('created-'+tag), querySelector:(sel)=>getElementById(sel), querySelectorAll:()=>[], addEventListener(){}, body:getElementById('body') };
 const sandbox = {document,console,window:{},setTimeout(){}};
 vm.runInNewContext(inline.replace('function render() {','globalThis.openView = tab => {state.activeTab = tab; render()}; function render() {'),sandbox);
-for(const [tab,marker] of Object.entries({home:'bp-pie-chart',intake:'saveProfileBtn',queue:'queueTierFilter',aggregate:'exportAggCsvBtn',runbook:'saveRulesBtn'})) {
+for(const [tab,marker] of Object.entries({home:'bp-plain-numbers',intake:'saveProfileBtn',queue:'queueTierFilter',aggregate:'exportAggCsvBtn',runbook:'saveRulesBtn'})) {
   sandbox.openView(tab);
   assert.ok(getElementById('appRoot').innerHTML.includes(marker),tab);
   console.log('Rendered',tab);
