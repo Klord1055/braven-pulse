@@ -1,7 +1,7 @@
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.2.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync(new URL('../Braven_Pulse_v1.9.5.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes=new Map();
 const el=id=>{
  if(!nodes.has(id)) nodes.set(id,{value:'',addEventListener(k,fn){this[k]=fn},setAttribute(){},appendChild(){},focus(){},scrollIntoView(){},classList:{add(){},remove(){}},querySelector:()=>null,querySelectorAll:()=>[],style:{},innerHTML:''});
@@ -77,4 +77,10 @@ context.open('home');assert.equal(count('week'),prior);
 const first=html().match(/data-open="([^"]+)"/)[1];
 listeners.get('open'+first)();assert.equal(context.inspect().selectedFellowId,first);
 assert.ok(!html().includes('id="messageDraftInput"'));
+context.inspect().queueSort='name';context.open('queue');
+assert.ok(html().includes('id="queueSort"'));
+const sortedNames=[...html().matchAll(/data-select-fellow="[^"]+" aria-current="(?:true|false)"><span><b>([^<]+)<\/b>/g)].map(m=>m[1]);
+assert.deepEqual(sortedNames,[...sortedNames].sort((a,b)=>a.localeCompare(b)));
+context.inspect().queueSort='priority';context.open('queue');
+console.log('PASS queue sort by name');
 console.log('PASS dashboard links, search, approval reset, completion and reopening, protected cases');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.2.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.5.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
@@ -9,9 +9,9 @@ const checks = [
   ['Reduced-motion preference is respected', /prefers-reduced-motion: reduce/.test(html)],
   ['Reduced-motion disables pie-slice lift transform', /prefers-reduced-motion:reduce\)\{[\s\S]*?bp-pie-slice:hover[\s\S]*?transform:none/.test(html)],
   ['Keyboard focus styling is present', /:focus-visible/.test(html)],
-  ['UI uses complementary aggregate suppression', /Complementary Suppression Active/.test(html)],
-  ['UI explains inference limitation', /not a guarantee against all inference/.test(html)],
-  ['UI import requires synthetic demo classification', /sample imports require is_synthetic=true/.test(html)],
+  ['UI uses complementary aggregate suppression', /totalSuppressedCells/.test(html) && /smallCellMinSize/.test(html)],
+  ['Explanatory prototype copy is removed from product UI', !/How it works|Prototype boundary|Your 15-minute weekly checklist|SAMPLE DATA|Sample records|Download demo files|Local Demo Activity Log|Note on staff time/.test(html)],
+  ['UI import requires synthetic classification', /imports require is_synthetic=true/.test(html)],
   ['UI outreach no longer claims to be from Braven', !/checking in from Braven/.test(html)],
   ['UI contains all five workspace tabs', ['Overview','Fellow queue','Add check-in','Reports','Settings'].every((s) => html.includes(s))],
   ['New persistent left navigation is present', /class="bp-sidebar"/.test(html)],
@@ -34,6 +34,16 @@ const checks = [
   ['Core engine uses complementary suppression', /hide the entire dimension if any positive cell/.test(engine)],
   ['Core engine preserves parser conflict state', /extraction_conflicts: extractionConflicts/.test(engine)],
   ['Core engine requires explicit synthetic import marker', /rawObj\.is_synthetic === 'true'/.test(engine)],
+  ['Queue has an explicit sort control', /id="queueSort"/.test(html) && /Priority first/.test(html) && /Last check-in, newest first/.test(html)],
+  ['No dead jumpQueue handler remains', !/jumpQueue/.test(html)],
+  ['Every button declares type=button', ![...html.matchAll(/<button\b[^>]*>/g)].some(m=>!/type=/.test(m[0]))],
+  ['Override reason has an accessible label', /for="overrideReasonInput"/.test(html)],
+  ['Export column inputs are labeled', /aria-label="Export column name for/.test(html)],
+  ['Approval does not send is stated in the queue', /Approving does not send anything/.test(html)],
+  ['CSV synthetic requirement is stated before import', /CSV rows must have is_synthetic=true and a DEMO- ID/.test(html)],
+  ['Reports and Settings use top-level headings', />Reports<\/h1>/.test(html) && />Settings<\/h1>/.test(html)],
+  ['Readable minimum text override is present', /braven-195-clarity-and-readability/.test(html)],
+  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.5')],
 ];
 for (const [label, ok] of checks) {
   assert.ok(ok, label);
