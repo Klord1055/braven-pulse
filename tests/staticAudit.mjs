@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.8.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../Braven_Pulse_v1.9.9.html', import.meta.url), 'utf8');
 const engine = fs.readFileSync(new URL('../src/core/engine.mjs', import.meta.url), 'utf8');
 const checks = [
   ['HTML document has a main landmark', /<main id="appRoot"/.test(html)],
@@ -45,7 +45,7 @@ const checks = [
   ['Readable minimum text override is present', /braven-195-clarity-and-readability/.test(html)],
   ['Staff-only workspace: no fellow-facing view wording', !/view as fellow|View all Fellows|Fellow Support Workspace/i.test(html) && html.includes('Open Fellow queue') && html.includes('Staff Workspace')],
   ['Draft is labeled staff review, not fellow view', html.includes('Draft message to Fellow — staff review')],
-  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.8')],
+  ['Fellow outcomes spacing is compact and responsive', html.includes('braven-194-fellow-outcomes-spacing') && html.includes('grid-template-columns:220px minmax(280px,420px)') && html.includes('grid-template-columns:minmax(160px,200px) minmax(0,380px)') && html.includes('<title>Braven Pulse 1.9.9')],
   ['CSV template includes is_synthetic and example row', /CSV_TEMPLATE[^;]*is_synthetic/.test(html) && html.includes('Download CSV template') && html.includes('downloadTemplateBtn')],
   ['Persistent synthetic-only staff banner', html.includes('Staff workspace · Synthetic records only') && html.includes('Do not enter real Fellow data')],
   ['Suppressed bars are empty hatched, not full width', html.includes('Hidden: group smaller than 5') && !html.includes('bp-report-bar-fill suppressed" style="width:100%')],
@@ -73,6 +73,12 @@ const checks = [
   ['Toast errors persistent and dismissible', html.includes('Dismiss notification') && html.includes("tone!=='error'&&tone!=='warn'")],
   ['Reset describedby and inert background', html.includes('aria-describedby="resetModalDesc"') && html.includes('el.inert=true')],
   ['Reduced motion scroll auto', /prefers-reduced-motion: reduce\)\{html\{scroll-behavior:auto/.test(html)],
+  ['Consistent spacing scale v1.9.9', html.includes('braven-199-consistent-spacing-responsive-eye-flow') && html.includes('--bp-space-1:4px;--bp-space-2:8px;--bp-space-3:12px;--bp-space-4:16px') && html.includes('--bp-space-5:24px;--bp-space-6:32px;--bp-space-7:48px') && html.includes('--bp-card-pad:24px') && html.includes('--bp-control-height:52px') && html.includes('--bp-primary-height:64px')],
+  ['Avatar circles identical and centered', html.includes('--bp-avatar-size:40px') && html.includes('.bp-avatar,#appRoot .avatar,#appRoot .bp-fellow-avatar') && html.includes('flex:0 0 var(--bp-avatar-size)!important') && html.includes('place-items:center!important') && (html.match(/class="bp-avatar"/g)||[]).length>=2 && html.includes('bp-person-text')],
+  ['Responsive stacking, no sideways scroll', html.includes('overflow-x:clip') && html.includes('@media(max-width:1100px)') && html.includes('@media(max-width:900px)') && html.includes('@media(max-width:700px)') && html.includes('@media(max-width:520px)') && html.includes('grid-template-areas:"avatar text" "avatar action"') && html.includes('#appRoot .bp-priority-table{width:100%!important;min-width:0!important')],
+  ['Eye flow top-left grouped hierarchy', html.includes('Eyes start top-left') && html.includes('.dash-head,#appRoot .intro') && html.includes('align-items:flex-start!important') && html.includes('--bp-reading-max:960px') && html.includes('gap:var(--bp-section-gap)!important')],
+  ['Big buttons remain big when narrow', html.includes('min-height:var(--bp-control-height)!important') && html.includes('min-height:var(--bp-primary-height)!important') && html.includes('min-height:64px!important;padding:var(--bp-space-2) var(--bp-space-1)!important')],
+  ['Queue search Show Sort aligned grid', html.includes('Queue search/Show/Sort alignment') && html.includes('width:calc(100% - 32px)!important;margin-left:var(--bp-space-4)!important') && html.includes('#appRoot .roster .filters{') && html.includes('grid-template-columns:96px minmax(0,1fr)!important') && html.includes('#appRoot .roster .bp-filter-group{')],
 ];
 for (const [label, ok] of checks) {
   assert.ok(ok, label);
