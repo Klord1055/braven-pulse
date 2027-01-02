@@ -1,5 +1,5 @@
 {
-    "description": "Braven Pulse one page: who needs help first, 100 synthetic Fellows. Latest app: Braven_Pulse_v2.2.0.html",
+    "description": "Braven Pulse staff workspace: Overview, Fellows, Outcomes, Administration. 100 synthetic Fellows. Latest app: Braven_Pulse_v2.3.0.html",
     "engines": {
         "node": ">=18.0.0"
     },
@@ -18,5 +18,5 @@
         "test": "node tests/bravenPulse.test.mjs"
     },
     "type": "module",
-    "version": "2.2.0"
+    "version": "2.3.0"
 }

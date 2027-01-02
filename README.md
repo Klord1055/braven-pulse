@@ -1,15 +1,24 @@
 # Braven Pulse
 
-**Latest release: v1.9.7** — [Open Braven Pulse](https://klord1055.github.io/braven-pulse/) · [Direct v1.9.7 app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v1.9.7.html) · [Download `Braven_Pulse_v1.9.7.html`](./Braven_Pulse_v1.9.7.html)
+**Latest release: v2.3.0** — [Open Braven Pulse](https://klord1055.github.io/braven-pulse/) · [Direct v2.3.0 app](https://klord1055.github.io/braven-pulse/Braven_Pulse_v2.3.0.html) · [Download `Braven_Pulse_v2.3.0.html`](./Braven_Pulse_v2.3.0.html) · [Release notes](./docs/RELEASE-2.3.0.md)
 
-An independent, offline Fellow support staff workspace for intake, outreach review and aggregate insights. Synthetic data only. Unaffiliated with Braven.
+Staff workspace with four pages: **Overview, Fellows, Outcomes, Administration**. Overview shows who needs support and upcoming actions. Fellows is the directory and profile workspace. Outcomes separates actual results from staff activity. Administration holds data, configuration, and history.
 
-The v1.9.7 interface includes a sidebar with Overview, Fellow queue, Add check-in, Reports, and Settings.
+100 synthetic practice Fellows. Plain statuses: Needs support, Making progress, Opportunity secured. Journey stages from Exploring to Career progression. Record check-ins, schedule follow-ups with owner and due date, update progress, and approve or copy fixed template messages. Approving sends nothing; drafts are not AI.
 
-## Earlier / archived downloads
+## Run v2.3.0
+Download [`Braven_Pulse_v2.3.0.html`](./Braven_Pulse_v2.3.0.html) and open it in a modern browser. No account, installation, server, or internet connection is required. The packaged release is [`Braven_Pulse_v2.3.0.zip`](./Braven_Pulse_v2.3.0.zip).
 
-These files remain available to download and have not been deleted:
+## Documentation
+- [Braven Pulse System Guide](./docs/BRAVEN_PULSE_SYSTEM_GUIDE.md)
+- [v2.3.0 Release Notes](./docs/RELEASE-2.3.0.md)
+- [v1.9.7 Release Notes](./docs/RELEASE-1.9.7.md)
 
-- [Download `Braven_Pulse_v2.0.0.html`](./Braven_Pulse_v2.0.0.html)
-- [Download `Braven_Pulse_v2.1.0.html`](./Braven_Pulse_v2.1.0.html)
-- [Download `Braven_Pulse_v2.2.0.html`](./Braven_Pulse_v2.2.0.html) · [v2.2.0 release notes](./docs/RELEASE_NOTES_v2.2.0.md)
+## Version policy
+v2.3.0 is the newest version; the site root redirects to it. v1.9.7 is archived unchanged. Earlier releases remain downloadable, and preserved v1.9.1 files must not be edited.
+
+## Development
+Run `npm run check` with Node.js 18 or later.
+
+## Data boundary
+Staff only. Synthetic practice records only (`DEMO-` IDs, `is_synthetic=true`). Do not enter real Fellow, staff, credential, or other private data. State is stored locally in the browser. No login, permissions, shared database, or connection to Braven or any live student, email, SMS, or CRM system. Shared staff use needs a secure backend and institutional approval.
