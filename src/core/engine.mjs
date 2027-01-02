@@ -566,7 +566,7 @@ export function validateProfile(profile) {
   const blockers = Array.isArray(profile?.blockers)
     ? profile.blockers.map((b) => String(b).trim()).filter(Boolean)
     : typeof profile?.blockers === 'string'
-      ? profile.blockers.split(';').map((b) => b.trim()).filter(Boolean)
+      ? profile.blockers.split(/[;,\n]/).map((b) => b.trim()).filter(Boolean)
       : [];
 
   return {
@@ -746,7 +746,7 @@ export function evaluateNeeds(profile, rules = DEFAULT_RULES) {
  */
 export function draftIntervention(profile, evaluation) {
   if (evaluation.suppressAutoDraft) {
-    return { suppressed: true, messageDraft: '', coachBrief: [
+    return { suppressed: true, messageDraft: '', staffBrief: [
       'A possible personal or safety concern was flagged. This is not a diagnosis.',
       'Use the organization’s approved human-support procedure; do not send an automated nudge.',
       'Keep sensitive details limited to staff who need them.',
@@ -765,13 +765,13 @@ export function draftIntervention(profile, evaluation) {
   else if (evaluation.tier === 'ready_next_step') ask = 'Would a check-in about preparing for the next stage be useful?';
   const factSentence = confirmed.length ? `${confirmed[0]}. ` : '';
   const messageDraft = `${greeting} I wanted to check in. ${factSentence}${ask}`.slice(0, 240);
-  const coachBrief = [
+  const staffBrief = [
     `Confirmed status: ${profile.internship_status === 'unknown' ? 'Not provided' : profile.internship_status}.`,
     profile.major ? `Recorded major: ${profile.major}.` : 'Major or target field: not provided.',
     profile.blockers?.length ? `Recorded support needs: ${profile.blockers.join('; ')}.` : 'No explicit support blocker recorded.',
     evaluation.missingQuestions?.length ? `Clarify: ${evaluation.missingQuestions[0]}` : 'Ask the Fellow what support would be useful before proposing a specific intervention.',
   ];
-  return { suppressed: false, messageDraft, coachBrief };
+  return { suppressed: false, messageDraft, staffBrief };
 }
 
 /**
@@ -854,7 +854,7 @@ export function sanitizeAggregate(fellows, rules = DEFAULT_RULES, partnerRequest
     approvedInterventions: safeMetric(approvedInterventions),
     completedFollowUps: safeMetric(completedFollowUps),
     warmIntroOutcomes: safeMetric(warmIntroOutcomes),
-    partnerWarmIntroRequestsCount: safeMetric(safePartnerRequests),
+    partnerWarmIntroRequestsCount: safePartnerRequests,
     byCampus: byCampus.cells, byCohort: byCohort.cells, byCareerCommunity: byCareerCommunity.cells,
     internshipPipeline: internshipPipeline.cells, followUpDistribution: followUpDistribution.cells,
     blockerCategories: blockerCategories.cells,
