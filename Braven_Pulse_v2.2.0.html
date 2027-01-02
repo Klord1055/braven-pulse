@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braven Pulse 2.2.0 — Who needs help first</title>
+<style>
+  :root{
+    --ink:#17202a; --muted:#4b5563; --line:#d7dee8; --bg:#f6f8fb;
+    --card:#ffffff; --accent:#0b6e4f; --accent-ink:#ffffff; --soft:#e8f4ef;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.5}
+  main{max-width:880px;margin:0 auto;padding:var(--s6) var(--s4) var(--s7)}
+  .quiet{color:var(--muted);font-size:14px;margin:0 0 var(--s5)}
+  h1{font-size:36px;line-height:1.15;margin:0 0 var(--s2)}
+  .sub{color:var(--muted);font-size:18px;margin:0 0 var(--s5)}
+  label{display:block;font-weight:700;margin:0 0 var(--s2)}
+  input,textarea{width:100%;min-height:52px;padding:12px 16px;font:inherit;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:12px}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus,button:focus-visible{outline:3px solid #7fc8a9;outline-offset:2px}
+  .search{margin-bottom:var(--s5)}
+  .trends{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--s5);margin-bottom:var(--s5)}
+  .trends h2{font-size:22px;margin:0 0 var(--s2)}
+  .trends .counts{color:var(--muted);margin:0 0 var(--s4)}
+  .trends .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+  .trends h3{font-size:16px;margin:0 0 var(--s2)}
+  .trends ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+  .trends li{display:flex;justify-content:space-between;gap:var(--s3)}
+  .trends li b{white-space:nowrap}
+  .showing{color:var(--muted);margin:var(--s4) 0 0}
+  #moreBtn{width:100%;min-height:52px;margin-top:var(--s3);border-radius:12px;cursor:pointer;
+    font:inherit;font-weight:700;padding:12px 16px;background:var(--card);color:var(--ink);
+    border:1px solid var(--line)}
+  #moreBtn:hover{border-color:var(--accent)}
+  ul.people{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+  .person{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:var(--s4);cursor:pointer;font:inherit;color:var(--ink);
+    display:flex;gap:var(--s4);align-items:center;min-height:76px}
+  .person:hover{border-color:var(--accent)}
+  .person[aria-current="true"]{border-color:var(--accent);background:var(--soft)}
+  .avatar{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--accent);
+    color:var(--accent-ink);display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px}
+  .person .name{font-size:20px;font-weight:700;display:block}
+  .person .why{color:var(--muted);display:block}
+  .person .due{margin-left:auto;text-align:right;color:var(--muted);white-space:nowrap}
+  .person .due b{color:var(--ink);display:block}
+  .done-tag{color:var(--accent);font-weight:700}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:var(--s5);margin-top:var(--s5)}
+  section.card h2{font-size:28px;margin:0 0 var(--s2)}
+  .step{margin:var(--s4) 0}
+  .step b{display:block;font-size:18px}
+  .step span{color:var(--muted)}
+  .big{display:block;width:100%;min-height:64px;border:0;border-radius:14px;cursor:pointer;
+    background:var(--accent);color:var(--accent-ink);font:inherit;font-size:20px;font-weight:700;
+    padding:16px;margin-top:var(--s4)}
+  .row{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s3)}
+  .row button{flex:1 1 180px;min-height:52px;border-radius:12px;cursor:pointer;font:inherit;
+    font-weight:700;padding:12px 16px;background:var(--card);color:var(--ink);
+    border:1px solid var(--line)}
+  .row button:hover{border-color:var(--accent)}
+  .msg{margin-top:var(--s4)}
+  .note{color:var(--muted);font-size:14px;margin-top:var(--s2)}
+  .ok{color:var(--accent);font-weight:700}
+  .err{color:#b3261e;font-weight:700}
+  form .field{margin-bottom:var(--s4)}
+  @media (max-width:560px){
+    main{padding:var(--s5) var(--s3) var(--s6)}
+    h1{font-size:30px}
+    .person{flex-wrap:wrap}
+    .person .due{margin-left:56px;text-align:left}
+    section.card{padding:var(--s4)}
+    .trends{padding:var(--s4)}
+    .trends .cols{grid-template-columns:1fr;gap:var(--s4)}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="quiet">Staff only · 100 practice people · Do not type real student data · v2.2.0</p>
+  <h1>Who needs help first</h1>
+  <p class="sub">Tap a name. See why. Do the next step.</p>
+
+  <section class="trends" id="trends" aria-label="What is blocking people"></section>
+
+  <div class="search">
+    <label for="q">Find a person</label>
+    <input id="q" type="search" placeholder="Type a name" autocomplete="off">
+  </div>
+
+  <ul class="people" id="people"></ul>
+  <p class="note" id="empty" hidden>No one matches. Clear the search.</p>
+  <p class="showing" id="showing"></p>
+  <button type="button" id="moreBtn" hidden>Show more people</button>
+
+  <section class="card" id="detail" aria-live="polite"></section>
+
+  <section class="card">
+    <h2>Add a note</h2>
+    <p class="sub">One note. One next step. One due date.</p>
+    <form id="addForm">
+      <div class="field"><label for="fName">Name</label>
+        <input id="fName" type="text" placeholder="Example: Alex W."></div>
+      <div class="field"><label for="fNote">Why do they need help?</label>
+        <textarea id="fNote" placeholder="Example: No applications yet. Unsure which roles to pick."></textarea></div>
+      <div class="field"><label for="fNext">Next step</label>
+        <input id="fNext" type="text" placeholder="Example: Pick 5 roles to apply to"></div>
+      <div class="field"><label for="fDue">Due date</label>
+        <input id="fDue" type="date"></div>
+      <p class="err" id="formErr" hidden></p>
+      <button class="big" type="submit">Add this person</button>
+    </form>
+  </section>
+</main>
+
+<script>
+'use strict';
+const TODAY = '2027-01-01';
+const KEY = 'braven-pulse-v2.2.0';
+const PAGE_SIZE = 25;
+
+const FIRST_NAMES = ['Alex','Bailey','Cameron','Dana','Ellis','Finley','Gray','Harper','Indigo','Jules','Kai','Logan','Micah','Noor','Oakley','Parker','Quinn','Reese','Skyler','Tatum','Uma','Vale','Wren','Yael','Zion','Amari','Blair','Cleo','Dorian','Emery','Frankie','Gemma','Hollis','Imani','Jaden','Kira','Lane','Marlowe','Nia','Omar','Priya','Rami','Sasha','Tariq','Umar','Vera'];
+const TRACKS = ['finance','marketing','technology','healthcare','operations','consulting','data','education','media','nonprofit'];
+const PROFILES = [
+  {blocker:'No warm introductions',nextKind:'Ask for introductions',weight:16,why:t=>`No warm introductions for ${t} roles.`,bar:'Knows target roles and has people to ask',stand:n=>`Searching. ${4+(n%14)} applications sent. No introductions.`,next:t=>`Ask 2 people for ${t} introductions`},
+  {blocker:'Unsure which roles to pick',nextKind:'Pick 5 roles',weight:15,why:t=>`Unsure which ${t} roles to pick.`,bar:'Has a short list of target roles',stand:n=>`Searching. ${n%6} applications sent. List is not set.`,next:t=>`Pick 5 ${t} roles to apply to`},
+  {blocker:'No applications yet',nextKind:'Send first applications',weight:14,why:()=>'No applications yet. Does not know where to start.',bar:'Applies every week',stand:()=>'No internship. 0 applications sent.',next:t=>`Send the first 3 ${t} applications`},
+  {blocker:'Applications but no answers',nextKind:'Apply to new roles',weight:13,why:t=>`Applications sent, no answers from ${t} roles.`,bar:'Applies to fresh roles every week',stand:n=>`No internship. ${10+(n%18)} applications sent. No interviews yet.`,next:t=>`Apply to 5 new ${t} roles this week`},
+  {blocker:'Needs interview practice',nextKind:'Practice interview',weight:11,why:()=>'Has interviews coming. Needs practice explaining project work.',bar:'Explains project work clearly',stand:n=>`Interviewing for ${1+(n%3)} internships. ${1+(n%4)} introductions.`,next:()=>'Practice explaining one project out loud'},
+  {blocker:'Missing details',nextKind:'Reply with details',weight:9,why:()=>'Missing internship details. Staff do not know where they stand.',bar:'Staff know where they stand',stand:()=>'Missing details. Staff do not know yet.',next:()=>'Reply with where you are in the search'},
+  {blocker:'Paused the search',nextKind:'Make a simple plan',weight:7,why:()=>'Paused the search. Wants help choosing next steps.',bar:'Has a simple plan with dates',stand:()=>'Paused. No plan yet.',next:()=>'Pick one path and write the first 3 steps'},
+  {blocker:'Resume not ready',nextKind:'Fix resume',weight:7,why:t=>`Resume is not ready for ${t} roles.`,bar:'Resume shows results with numbers',stand:n=>`Searching. ${2+(n%8)} applications sent. Resume is old.`,next:()=>'Fix the resume with results and numbers'},
+];
+const SEED = [
+  {fellow_id:'DEMO-1006',name:'Casey L.',blocker:'Applications but no answers',nextKind:'Make a target list',why:'No internship yet. Last check-in was Nov 1.',goal:'Get a business internship',bar:'Has a target list and applies every week',stand:'No internship. 10 applications sent. List is old.',next:'Make a new list of 10 roles to apply to',due:'2027-01-03',done:false,approved:false,is_synthetic:true},
+  {fellow_id:'DEMO-1001',name:'Maya R.',blocker:'No warm introductions',nextKind:'Ask for introductions',why:'No warm introductions. Unsure which finance roles to pick.',goal:'Get a finance internship',bar:'Knows her target roles and has people to ask',stand:'No internship. 12 applications sent. No introductions.',next:'Pick 5 finance roles and ask for 2 introductions',due:'2027-01-05',done:false,approved:false,is_synthetic:true},
+  {fellow_id:'DEMO-1007',name:'Devon T.',blocker:'No warm introductions',nextKind:'Ask for introductions',why:'16 applications, no answers, no warm introductions.',goal:'Get an audit or finance internship',bar:'Applies with introductions, not cold only',stand:'Searching. No interviews yet.',next:'Ask 2 people for introductions this week',due:'2027-01-06',done:false,approved:false,is_synthetic:true},
+  {fellow_id:'DEMO-1008',name:'Morgan V.',blocker:'Paused the search',nextKind:'Make a simple plan',why:'Paused the search. Wants help choosing next steps.',goal:'Restart the internship search',bar:'Has a simple plan with dates',stand:'Paused. No plan yet.',next:'Pick one path and write the first 3 steps',due:'2027-01-08',done:false,approved:false,is_synthetic:true},
+  {fellow_id:'DEMO-1004',name:'Taylor M.',blocker:'Missing details',nextKind:'Reply with details',why:'Missing internship details.',goal:'Get a marketing internship',bar:'Staff know where she stands',stand:'Missing details. Staff do not know yet.',next:'Reply with where you are in the search',due:'2027-01-09',done:false,approved:false,is_synthetic:true},
+  {fellow_id:'DEMO-1002',name:'Jordan K.',blocker:'Needs interview practice',nextKind:'Practice interview',why:'Needs interview practice.',goal:'Land a tech internship',bar:'Explains project work clearly',stand:'Interviewing for 2 internships. 2 introductions.',next:'Practice explaining one project out loud',due:'2027-01-12',done:false,approved:false,is_synthetic:true},
+  {fellow_id:'DEMO-1003',name:'Ari S.',blocker:'Unsure which roles to pick',nextKind:'Pick 5 roles',why:'Has not narrowed target roles.',goal:'Get a healthcare internship',bar:'Has a short list of target roles',stand:'Searching. 3 applications sent. 1 introduction.',next:'Pick 5 healthcare roles to apply to',due:'2027-01-15',done:false,approved:false,is_synthetic:true},
+  {fellow_id:'DEMO-1005',name:'Sam P.',blocker:'Doing well',nextKind:'Say thank you',why:'Doing well. Internship secured.',goal:'Start the internship strong',bar:'Ready for day one',stand:'Internship secured. 3 introductions.',next:'Write a thank-you note to your introductions',due:'2027-01-20',done:false,approved:false,is_synthetic:true},
+];
+function addDays(iso,days){ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
+function makeCohort(){
+  const bag=[]; PROFILES.forEach((p,i)=>{ for(let k=0;k<p.weight;k++) bag.push(i); });
+  const out=[...structuredClone(SEED)];
+  for(let i=0;i<92;i++){
+    const profile=PROFILES[bag[(i*37)%bag.length]];
+    const track=TRACKS[(i*3)%TRACKS.length];
+    const initial='ABCDEFGHIJKLMNOPQRSTUVWXYZ'[(i*7+Math.floor(i/FIRST_NAMES.length)*11)%26];
+    out.push({fellow_id:'DEMO-'+(1101+i),name:FIRST_NAMES[i%FIRST_NAMES.length]+' '+initial+'.',
+      blocker:profile.blocker,nextKind:profile.nextKind,why:profile.why(track),
+      goal:i%4===3?`Get a strong first job in ${track}`:`Get a ${track} internship`,
+      bar:profile.bar,stand:profile.stand(i),next:profile.next(track),
+      due:addDays(TODAY,((i*13)%35)-4),done:i%11===10,approved:i%5===0,is_synthetic:true});
+  }
+  return out;
+}
+function topCounts(field){
+  const counts=new Map();
+  for(const f of fellows){ if(f.done||!f[field]) continue; counts.set(f[field],(counts.get(f[field])||0)+1); }
+  return [...counts.entries()].filter(([,c])=>c>=5)
+    .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,4);
+}
+function renderTrends(){
+  const open=fellows.filter(f=>!f.done);
+  const overdue=open.filter(f=>f.due&&f.due<TODAY).length;
+  const dueWeek=open.filter(f=>f.due&&f.due>=TODAY&&f.due<=addDays(TODAY,7)).length;
+  const list=rows=>rows.map(([label,count])=>`<li><span>${esc(label)}</span><b>${count}</b></li>`).join('');
+  document.getElementById('trends').innerHTML=`
+    <h2>What is blocking people</h2>
+    <p class="counts">${fellows.length} practice people · ${overdue} overdue · ${dueWeek} due in the next 7 days · ${fellows.length-open.length} done. Groups under 5 stay hidden.</p>
+    <div class="cols">
+      <div><h3>Top blockers</h3><ul>${list(topCounts('blocker'))}</ul></div>
+      <div><h3>Top next steps</h3><ul>${list(topCounts('nextKind'))}</ul></div>
+    </div>`;
+}
+
+let fellows = load();
+let selectedId = sorted(fellows)[0] ? sorted(fellows)[0].fellow_id : null;
+let message = '';
+let shown = PAGE_SIZE;
+
+function load(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (Array.isArray(saved) && saved.length && saved.every(f => f.is_synthetic === true && String(f.fellow_id).startsWith('DEMO-'))) return saved;
+  }catch(e){}
+  return makeCohort();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(fellows)); }catch(e){} }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function initials(name){ return name.split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase(); }
+function needScore(f){
+  if (f.done) return 999;
+  let s = 50;
+  if (f.due && f.due < TODAY) s -= 30;
+  else if (f.due && f.due <= addDays(TODAY,7)) s -= 15;
+  if (/no internship|paused|missing/i.test(f.stand)) s -= 10;
+  if (/no warm|unsure|missing/i.test(f.why)) s -= 5;
+  return s;
+}
+function sorted(list){ return [...list].sort((a,b)=> needScore(a)-needScore(b) || String(a.due).localeCompare(String(b.due))); }
+function formatDue(iso){
+  if(!iso) return 'this week';
+  return new Date(iso+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+}
+function template(f){
+  return 'Hi ' + f.name.split(' ')[0] + ', checking in. Your next step is: ' + f.next +
+    '. Can we get that done by ' + formatDue(f.due) + '? Reply here and tell me how it goes.';
+}
+
+const peopleEl = document.getElementById('people');
+const detailEl = document.getElementById('detail');
+const emptyEl = document.getElementById('empty');
+const qEl = document.getElementById('q');
+
+function render(){
+  renderTrends();
+  const q = qEl.value.trim().toLowerCase();
+  const list = sorted(fellows).filter(f => !q ||
+    [f.name,f.why,f.goal,f.next,f.blocker].join(' ').toLowerCase().includes(q));
+  emptyEl.hidden = list.length > 0;
+  const page = list.slice(0, shown);
+  document.getElementById('showing').textContent =
+    list.length ? 'Showing ' + page.length + ' of ' + list.length + ' people.' : '';
+  const moreBtn = document.getElementById('moreBtn');
+  moreBtn.hidden = page.length >= list.length;
+  peopleEl.innerHTML = page.map(f => `
+    <li><button type="button" class="person" data-id="${esc(f.fellow_id)}"
+      aria-current="${f.fellow_id === selectedId}">
+      <span class="avatar" aria-hidden="true">${esc(initials(f.name))}</span>
+      <span><span class="name">${esc(f.name)}</span>
+      <span class="why">${esc(f.why)}</span></span>
+      <span class="due">${f.done ? '<span class="done-tag">Done</span>' :
+        '<b>Due ' + esc(formatDue(f.due)) + '</b>' + esc(f.next)}</span>
+    </button></li>`).join('');
+  peopleEl.querySelectorAll('.person').forEach(btn =>
+    btn.addEventListener('click', () => { selectedId = btn.dataset.id; message=''; render(); }));
+
+  const f = fellows.find(x => x.fellow_id === selectedId) || list[0];
+  if (!f){ detailEl.innerHTML = '<h2>Pick a name above</h2>'; return; }
+  selectedId = f.fellow_id;
+  detailEl.innerHTML = `
+    <h2>${esc(f.name)}</h2>
+    <div class="step"><b>Why</b><span>${esc(f.why)}</span></div>
+    <div class="step"><b>Goal</b><span>${esc(f.goal)}</span></div>
+    <div class="step"><b>The bar</b><span>${esc(f.bar)}</span></div>
+    <div class="step"><b>Where they stand</b><span>${esc(f.stand)}</span></div>
+    <div class="step"><b>Next step</b><span>${esc(f.next)} · Due ${esc(formatDue(f.due))}</span></div>
+    <div class="msg">
+      <label for="draft">Send this</label>
+      <textarea id="draft">${esc(template(f))}</textarea>
+      <p class="note">Fixed template, not AI. Check it. Edit it. Approving sends nothing.</p>
+      ${f.approved ? '<p class="ok">Approved. Copy it and send it yourself.</p>' : ''}
+      ${message ? '<p class="ok">' + esc(message) + '</p>' : ''}
+      <div class="row">
+        <button type="button" id="approveBtn">Approve</button>
+        <button type="button" id="copyBtn">Copy message</button>
+      </div>
+    </div>
+    ${f.done
+      ? '<button type="button" class="big" id="undoBtn">Undo done</button>'
+      : '<button type="button" class="big" id="doneBtn">Done</button>'}`;
+  document.getElementById('approveBtn').addEventListener('click', () => {
+    f.approved = true; message = ''; save(); render();
+  });
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const text = document.getElementById('draft').value;
+    try{ await navigator.clipboard.writeText(text); message = 'Copied. Paste it where you send messages.'; }
+    catch(e){ document.getElementById('draft').select(); message = 'Selected. Press copy.'; }
+    render();
+  });
+  const doneBtn = document.getElementById('doneBtn');
+  if (doneBtn) doneBtn.addEventListener('click', () => { f.done = true; save(); render(); });
+  const undoBtn = document.getElementById('undoBtn');
+  if (undoBtn) undoBtn.addEventListener('click', () => { f.done = false; save(); render(); });
+}
+
+qEl.addEventListener('input', () => { shown = PAGE_SIZE; render(); });
+document.getElementById('moreBtn').addEventListener('click', () => { shown += PAGE_SIZE; render(); });
+
+document.getElementById('addForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const note = document.getElementById('fNote').value.trim();
+  const next = document.getElementById('fNext').value.trim();
+  const due = document.getElementById('fDue').value;
+  const err = document.getElementById('formErr');
+  const errors = [];
+  if (!name) errors.push('Write the name.');
+  if (!note) errors.push('Write why they need help.');
+  if (!next) errors.push('Write the next step.');
+  if (!due) errors.push('Pick a due date.');
+  if (errors.length){ err.textContent = errors.join(' '); err.hidden = false; return; }
+  err.hidden = true;
+  let n = 1001;
+  while (fellows.some(f => f.fellow_id === 'DEMO-' + n)) n++;
+  const fellow = {fellow_id:'DEMO-'+n,name,blocker:'Missing details',nextKind:'Other next step',why:note,goal:'Get a strong first job',
+    bar:'Ready to apply and interview well',stand:'Just added. Staff check the note.',
+    next,due,done:false,approved:false,is_synthetic:true};
+  fellows.push(fellow);
+  selectedId = fellow.fellow_id;
+  qEl.value = '';
+  const pos = sorted(fellows).findIndex(f => f.fellow_id === fellow.fellow_id);
+  shown = Math.ceil((pos + 1) / PAGE_SIZE) * PAGE_SIZE;
+  save();
+  e.target.reset();
+  render();
+  detailEl.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+render();
+</script>
+</body>
+</html>
