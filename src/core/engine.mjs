@@ -1,12 +1,25 @@
-// Braven Pulse v2.3.0 core logic. Staff workspace, synthetic records only.
+// Braven Pulse v2.5.0 core logic. Staff workspace, synthetic records only.
 // Four pages: Overview, Fellows, Outcomes, Administration.
-// Drafts are fixed templates, not AI. Approving sends nothing. No safety block.
-export const VERSION = '2.3.0';
+// Drafts are fixed templates, not AI. Reviewing sends nothing. No safety block.
+// One source of truth: normalizeFellow derives status/journey/review/follow-up consistently.
+export const VERSION = '2.5.0';
 export const SMALL_GROUP_MIN = 5;
 export const JOURNEY_STAGES = ['Exploring','Preparing','Applying','Interviewing','Opportunity secured','Career progression'];
 export const todayIso = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 export function addDaysIso(iso, days){ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()+days); return todayIso(d); }
 export const isSynthetic = f => Boolean(f && f.is_synthetic===true && String(f.fellow_id||'').startsWith('DEMO-'));
+export function normalizeFellow(f){
+  const out={...(f||{})};
+  if(['internship_secured','job_offer','closed'].includes(out.follow_up_status))out.internship_status='secured';
+  else if(out.follow_up_status==='interview'&&out.internship_status!=='secured')out.internship_status='interviewing';
+  else if(out.internship_status==='secured'&&!['job_offer','closed'].includes(out.follow_up_status))out.follow_up_status='internship_secured';
+  else if(out.internship_status==='interviewing'&&['not_started','unknown','contacted','replied'].includes(out.follow_up_status))out.follow_up_status='interview';
+  out.review_status=out.approval_status==='approved'?'reviewed':out.approval_status==='rejected'?'needs_changes':'waiting_for_review';
+  out.action_completed=Boolean(out.action_completed);
+  out.follow_up_completion=out.action_completed?'Completed':(out.follow_up_completion==='Completed'?'In progress':out.follow_up_completion||'In progress');
+  if(!out.action_completed)out.action_completed_at=null;
+  return out;
+}
 export function plainStatusFor(f, tier){
   if(f.internship_status==='secured'||['internship_secured','job_offer','closed'].includes(f.follow_up_status)) return 'Opportunity secured';
   if(['urgent','watchlist'].includes(tier)||['none','unknown'].includes(f.internship_status)) return 'Needs support';
@@ -41,7 +54,7 @@ export function draftIntervention(f){
 }
 export const goalFor=f=>f.goal||`Secure a ${f.career_community&&f.career_community!=='Unknown'?f.career_community.toLowerCase()+' ':''}internship or strong first job`;
 export const barrierFor=f=>(f.blockers&&f.blockers.length)?f.blockers.join('; '):'No barrier recorded';
-export const helpGivenFor=f=>f.help_given||(f.approval_status==='approved'?'Message approved by staff (not sent by the app)':'No support recorded yet');
+export const helpGivenFor=f=>f.help_given||(f.approval_status==='approved'?'Message reviewed by staff (not sent by the app)':'No support recorded yet');
 export function nextStepFor(f){
   if(f.next_step) return f.next_step;
   const b=barrierFor(f).toLowerCase();
@@ -56,7 +69,7 @@ export function nextStepFor(f){
 export const dueFor=f=>f.next_step_due||addDaysIso(todayIso(),7);
 export const isDueSoon=f=>plainStatusFor(f)!=='Opportunity secured'&&!f.action_completed&&dueFor(f)<=addDaysIso(todayIso(),7);
 export function enrichFellow(f,i=0){
-  return {...f,goal:goalFor(f),help_given:helpGivenFor(f),next_step:nextStepFor(f),
+  return normalizeFellow({...f,goal:goalFor(f),help_given:helpGivenFor(f),next_step:nextStepFor(f),
     next_step_due:f.next_step_due||addDaysIso(todayIso(),[-3,2,5,9,14,21][i%6]),
     action_owner:f.action_owner||['Staff','Fellow','Leadership Coach'][i%3],
     action_completed:Boolean(f.action_completed),action_completed_at:f.action_completed_at||null,
@@ -64,7 +77,7 @@ export function enrichFellow(f,i=0){
     response_status:f.response_status||'Not contacted yet',sessions_attended:f.sessions_attended??(4+(i%7)),
     sessions_missed:f.sessions_missed??(i%4),mentorship_status:f.mentorship_status||(i%3===0?'Mentor matched':'No mentor yet'),
     coaching_status:f.coaching_status||(i%2===0?'Leadership Coach active':'Coach check-in due'),
-    follow_up_completion:f.follow_up_completion||'In progress'};
+    follow_up_completion:f.follow_up_completion||'In progress'});
 }
 const SEED=[
  ['DEMO-1001','Maya R.',2027,'Finance','Finance','none',0,12,'2026-12-10',['No warm introductions','Unsure which finance roles to target']],
@@ -105,7 +118,7 @@ export function searchFellows(fellows,query,scope='all',opts={}){
     if(opts.campus&&opts.campus!=='ALL'&&f.campus!==opts.campus)return false;
     if(opts.cohort&&opts.cohort!=='ALL'&&f.cohort!==opts.cohort)return false;
     if(opts.stage&&opts.stage!=='ALL'&&journeyStage(f)!==opts.stage)return false;
-    return !q||[f.preferred_name,f.fellow_id,f.major,f.cohort,f.career_community,plain,journeyStage(f)].join(' ').toLowerCase().includes(q);
+    return !q||[f.preferred_name,f.major,f.cohort,f.career_community,plain,journeyStage(f)].join(' ').toLowerCase().includes(q);
   });
 }
 export function sortFellows(fellows,mode='priority'){
@@ -124,10 +137,10 @@ export function suppressSmallCells(counts,min=SMALL_GROUP_MIN){
   return {cells,suppressedCount,minGroupSize:min};
 }
 function protect(raw,min){ if(Object.values(raw).some(n=>n>0&&n<min)) return {cells:Object.fromEntries(Object.keys(raw).map(k=>[k,{count:null,suppressed:true,display:'Hidden: group smaller than '+min}])),suppressedCount:Object.keys(raw).length,dimensionSuppressed:true}; return suppressSmallCells(raw,min); }
-export function sanitizeAggregate(fellows,rules={},partnerRequests=[]){
+export function sanitizeAggregate(fellows,rules={}){
   const min=Math.max(5,rules.smallCellMinSize||5),byCampus={},byCohort={},byCareer={},pipeline={secured:0,interviewing:0,searching:0,none:0,unknown:0},barriers={};
   let approved=0,followUps=0,internships=0,offers=0,interviewing=0,progressing=0,needs=0,secured=0,engaged=0,support=0,supportInterview=0,supportOffer=0;
-  for(const f of fellows){
+  for(const rawF of fellows){ const f=normalizeFellow(rawF);
     byCampus[f.campus]=(byCampus[f.campus]||0)+1;byCohort[f.cohort]=(byCohort[f.cohort]||0)+1;byCareer[f.career_community]=(byCareer[f.career_community]||0)+1;
     pipeline[f.internship_status]=(pipeline[f.internship_status]||0)+1;
     for(const b of f.blockers||[]) barriers[b]=(barriers[b]||0)+1;
@@ -143,8 +156,8 @@ export function sanitizeAggregate(fellows,rules={},partnerRequests=[]){
     if(supported){support++;if(f.internship_status==='interviewing')supportInterview++;if(f.internship_status==='secured'||['internship_secured','job_offer'].includes(f.follow_up_status))supportOffer++;}
   }
   const dims=[protect(byCampus,min),protect(byCohort,min),protect(byCareer,min),protect(pipeline,min),protect(barriers,min)];
-  return {totalFellows:fellows.length,smallCellMinSize:min,approvedInterventions:approved,completedFollowUps:followUps,
-    partnerWarmIntroRequestsCount:partnerRequests.length,internshipsSecured:internships,jobOffers:offers,interviewingNow:interviewing,
+  return {totalFellows:fellows.length,smallCellMinSize:min,messagesReviewed:approved,completedFollowUps:followUps,
+    internshipsSecured:internships,jobOffers:offers,interviewingNow:interviewing,
     progressing,needsSupport:needs,opportunitiesSecured:secured,engaged,supportProvided:support,supportThenInterview:supportInterview,supportThenOffer:supportOffer,
     byCampus:dims[0].cells,byCohort:dims[1].cells,byCareerCommunity:dims[2].cells,internshipPipeline:dims[3].cells,blockerCategories:dims[4].cells,
     totalSuppressedCells:dims.reduce((a,d)=>a+d.suppressedCount,0)};
@@ -170,7 +183,7 @@ export function importCsv(text,existing=[]){
   const headers=rows[0].map(h=>h.trim().toLowerCase()),imported=[],duplicates=[],errors=[],seen=[...existing];
   for(let r=1;r<rows.length;r++){
     const raw={};headers.forEach((h,i)=>raw[h]=(rows[r][i]||'').trim());
-    if(!(raw.is_synthetic==='true'&&String(raw.fellow_id||'').startsWith('DEMO-'))){errors.push(`Row ${r+1}: imports require is_synthetic=true and a DEMO- ID.`);continue;}
+    if(!(raw.is_synthetic==='true'&&String(raw.fellow_id||'').startsWith('DEMO-'))){errors.push(`Row ${r+1}: only synthetic practice records are accepted.`);continue;}
     const f=enrichFellow({fellow_id:raw.fellow_id,preferred_name:raw.preferred_name,campus:raw.campus||'Campus',cohort:raw.cohort||'',graduation_year:raw.graduation_year?Number(raw.graduation_year):null,major:raw.major||null,career_community:raw.career_community||'Unknown',internship_status:raw.internship_status||'unknown',warm_intros_count:raw.warm_intros_count===''?null:Number(raw.warm_intros_count),cold_applications_count:raw.cold_applications_count===''?null:Number(raw.cold_applications_count),last_touchpoint_date:raw.last_touchpoint_date||null,blockers:raw.blockers?raw.blockers.split(';').map(x=>x.trim()).filter(Boolean):[],source_note:raw.source_note||'',follow_up_status:raw.follow_up_status||'not_started',approval_status:'pending',is_synthetic:true},seen.length);
     const dup=findDuplicates(f,seen);
     if(dup.hasDuplicate){duplicates.push({row:r+1,record:f,matchType:dup.matchType,matchedId:dup.matchedFellow.fellow_id});continue;}
@@ -180,8 +193,8 @@ export function importCsv(text,existing=[]){
 }
 const csvCell=v=>{const s=v==null?'':String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
 export function exportStaffCsv(fellows){
-  const cols=['fellow_id','preferred_name','campus','cohort','graduation_year','major','career_community','internship_status','plain_status','journey_stage','next_step','next_step_due','action_owner','is_synthetic'];
-  return [cols.join(','),...fellows.map(f=>cols.map(c=>csvCell(c==='plain_status'?plainStatusFor(f,evaluateNeeds(f).tier):c==='journey_stage'?journeyStage(f):c==='next_step'?nextStepFor(f):c==='next_step_due'?dueFor(f):f[c])).join(','))].join('\n');
+  const cols=['preferred_name','campus','cohort','graduation_year','major','career_community','internship_status','plain_status','journey_stage','next_step','next_step_due','action_owner','review_status'];
+  return [cols.join(','),...fellows.map(raw=>{const f=normalizeFellow(raw);return cols.map(c=>csvCell(c==='plain_status'?plainStatusFor(f,evaluateNeeds(f).tier):c==='journey_stage'?journeyStage(f):c==='next_step'?nextStepFor(f):c==='next_step_due'?dueFor(f):f[c])).join(',');})].join('\n');
 }
 export function addCheckIn(fellows,input,history=[]){
   const errors=[];
@@ -196,17 +209,17 @@ export function addCheckIn(fellows,input,history=[]){
 }
 export function scheduleFollowUp(fellows,id,{owner,due,next_step},history=[]){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(due||''))return{errors:['Pick a follow-up date.'],fellows,history};
-  const next=fellows.map(f=>f.fellow_id===id?{...f,action_owner:owner||'Staff',next_step_due:due,next_step:next_step||nextStepFor(f),action_completed:false,action_completed_at:null}:f);
+  const next=fellows.map(f=>f.fellow_id===id?normalizeFellow({...f,action_owner:owner||'Staff',next_step_due:due,next_step:next_step||nextStepFor(f),action_completed:false,action_completed_at:null,follow_up_completion:'In progress'}):f);
   return{errors:[],fellows:next,history:[{timestamp:new Date().toISOString(),action:'FOLLOW_UP_SCHEDULED',target_id:id,detail:`Scheduled follow-up for ${due}. Owner: ${owner||'Staff'}.`},...history]};
 }
 export function completeNextAction(fellows,id,history=[]){
   const f=fellows.find(x=>x.fellow_id===id);
-  const next=fellows.map(x=>x.fellow_id===id?{...x,action_completed:true,action_completed_at:new Date().toISOString(),follow_up_completion:'Completed'}:x);
+  const next=fellows.map(x=>x.fellow_id===id?normalizeFellow({...x,action_completed:true,action_completed_at:new Date().toISOString(),follow_up_completion:'Completed'}):x);
   return{fellows:next,history:[{timestamp:new Date().toISOString(),action:'NEXT_ACTION_COMPLETED',target_id:id,detail:`Completed next action: ${f?nextStepFor(f):''}.`},...history]};
 }
 export function updateProgress(fellows,id,status,history=[]){
-  const next=fellows.map(f=>f.fellow_id===id?{...f,follow_up_status:status,internship_status:status==='job_offer'?'secured':f.internship_status,completedAt:['internship_secured','job_offer'].includes(status)?new Date().toISOString():f.completedAt}:f);
+  const next=fellows.map(f=>f.fellow_id===id?normalizeFellow({...f,follow_up_status:status,completedAt:['internship_secured','job_offer','closed'].includes(status)?new Date().toISOString():undefined}):f);
   return{fellows:next,history:[{timestamp:new Date().toISOString(),action:'PROGRESS_UPDATED',target_id:id,detail:`Updated progress to ${status}.`},...history]};
 }
-export const serializeState=state=>JSON.stringify(state);
-export const deserializeState=text=>JSON.parse(text);
+export const serializeState=state=>JSON.stringify({...state,fellows:(state.fellows||[]).map(normalizeFellow)});
+export const deserializeState=text=>{const s=JSON.parse(text);return {...s,fellows:(s.fellows||[]).map(normalizeFellow)};};
