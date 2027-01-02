@@ -1,6 +1,6 @@
 # Braven Pulse System Guide
 
-Current application: **Braven Pulse v1.9.6** (`Braven_Pulse_v1.9.6.html`)
+Current application: **Braven Pulse v1.9.7** (`Braven_Pulse_v1.9.7.html`)
 
 ## Purpose and operating boundary
 
@@ -97,7 +97,7 @@ The donut chart classifies Fellows into:
 
 The center number is the number of classified Fellows. Each legend row shows the count and percentage. Hovering or focusing a chart slice emphasizes it and displays its label. Selecting a slice or legend row opens the Fellow queue filtered to that outcome group.
 
-The v1.9.3 spacing correction is retained in v1.9.6: on wide cards, the donut and legend form one compact centered group; counts and percentages stay aligned; tablet layouts shrink the tracks; mobile layouts stack.
+The v1.9.3 spacing correction is retained in v1.9.7: on wide cards, the donut and legend form one compact centered group; counts and percentages stay aligned; tablet layouts shrink the tracks; mobile layouts stack.
 
 ### Priority follow-ups
 
@@ -362,13 +362,15 @@ The engine returns a tier, rank, reasons, missing questions, computed tier, over
 
 The clean operational interface does not make this build production-ready for real student data. Before any real-data use, the system would need institutional authorization, privacy and legal review, authenticated role-based access, server-side authorization, encrypted database storage, retention and deletion controls, tamper-evident audit logging, approved integrations, accessibility testing with real users, and operational support procedures.
 
-Until those controls exist and are approved, Braven Pulse v1.9.6 remains a synthetic-data staff workspace.
+Until those controls exist and are approved, Braven Pulse v1.9.7 remains a synthetic-data staff workspace.
+
+## v1.9.7 usability corrections
+
+A staff usability pass marked v1.9.6 at 7.0/10 and v1.9.7 fixes all 38 marks: CSV template includes `is_synthetic` with an example row and a template download beside Import; a persistent synthetic-only staff banner and note warning; suppressed report groups use empty hatched bars with scope/reason text; partner requests are staff-logged operational records with an exact count, edit, and confirmed delete, and nothing is sent; queue context is preserved with scope/campus chips; outcome changes offer Undo; draft copy/reset/reject safeguards; duplicate diffs preserve nonblank existing values and CSV duplicates can update, save with a new ID, or download skipped rows; intake starts blank with examples labeled; all 15 export mappings are editable with scope stated; settings ranges are validated; Activity Log uses plain labels and local times with confirmed clear and download; Overview, queue labels/facts, staff vocabulary, intake plain language, mobile labeled navigation and stacked priority cards, readability/touch targets, persistent error toasts, reset focus containment, and reduced-motion scrolling were corrected.
 
 ## Version and preservation policy
 
-- **v1.9.6** is the newest operational build
-- **v1.9.5** remains downloadable as the prior release. and the only version that should be presented as live.
-- **v1.9.3** remains downloadable as an earlier release.
-- **v1.9.2** remains downloadable as an earlier release.
+- **v1.9.7** is the newest operational build and the only version that should be presented as live.
+- **v1.9.6**, **v1.9.5**, **v1.9.4**, **v1.9.3**, and **v1.9.2** remain downloadable as earlier releases.
 - **v1.9.1** is preserved unchanged as the previous stable reference release and must not be edited.
-- The site root should open or redirect to v1.9.6 so visitors do not land on an older interface.
+- The site root should open or redirect to v1.9.7 so visitors do not land on an older interface.
