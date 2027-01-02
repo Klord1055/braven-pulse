@@ -1,22 +1,22 @@
 {
-  "name": "braven-pulse",
-  "version": "1.9.8",
-  "description": "Braven Pulse staff workspace for Fellow follow-up. Synthetic-data build; latest app: Braven_Pulse_v1.9.8.html",
-  "type": "module",
-  "scripts": {
-    "test": "node tests/bravenPulse.test.mjs",
-    "serve": "python3 -m http.server 8080",
-    "check": "npm test && node tests/staticAudit.mjs && node tests/flow.mjs"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "keywords": [
-    "braven",
-    "claude-corps",
-    "student-support",
-    "case-management",
-    "privacy-by-design"
-  ],
-  "license": "MIT"
+    "description": "Braven Pulse staff workspace for Fellow follow-up. Synthetic-data build; latest app: Braven_Pulse_v1.9.9.html",
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "keywords": [
+        "braven",
+        "claude-corps",
+        "student-support",
+        "case-management",
+        "privacy-by-design"
+    ],
+    "license": "MIT",
+    "name": "braven-pulse",
+    "scripts": {
+        "check": "npm test && node tests/staticAudit.mjs && node tests/flow.mjs",
+        "serve": "python3 -m http.server 8080",
+        "test": "node tests/bravenPulse.test.mjs"
+    },
+    "type": "module",
+    "version": "1.9.9"
 }
