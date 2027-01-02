@@ -1,6 +1,6 @@
 # Braven Pulse System Guide
 
-Current application: **Braven Pulse v1.9.7** (`Braven_Pulse_v1.9.7.html`)
+Current application: **Braven Pulse v1.9.8** (`Braven_Pulse_v1.9.8.html`)
 
 ## Purpose and operating boundary
 
@@ -77,7 +77,7 @@ The workspace saves Fellow records, rules, CSV mapping, partner requests, and up
 
 ## Overview
 
-Overview is the operational summary for the currently selected campus.
+Overview is the simple first screen: three plain numbers (Need follow-up, Waiting for staff OK, Done this week), one big **Open Fellow queue** button, and **Who needs help first**. The old donut chart was removed from Overview in v1.9.8; group breakdowns live in Reports.
 
 ### Metric cards
 
@@ -362,7 +362,7 @@ The engine returns a tier, rank, reasons, missing questions, computed tier, over
 
 The clean operational interface does not make this build production-ready for real student data. Before any real-data use, the system would need institutional authorization, privacy and legal review, authenticated role-based access, server-side authorization, encrypted database storage, retention and deletion controls, tamper-evident audit logging, approved integrations, accessibility testing with real users, and operational support procedures.
 
-Until those controls exist and are approved, Braven Pulse v1.9.7 remains a synthetic-data staff workspace.
+Until those controls exist and are approved, Braven Pulse v1.9.8 remains a synthetic-data staff workspace.
 
 ## v1.9.7 usability corrections
 
