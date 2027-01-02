@@ -1,57 +1,35 @@
 # Braven Pulse System Guide
 
-Current application: **Braven Pulse v2.2.0** (`Braven_Pulse_v2.2.0.html`)
+Current application: **Braven Pulse v2.3.0** (`Braven_Pulse_v2.3.0.html`)
 
-## What it does
+Staff workspace for synthetic practice records only. Four pages: **Overview, Fellows, Outcomes, Administration**. Administration is secondary. There is no separate check-in, intervention, approval, or reports dashboard.
 
-One page for staff: **Who needs help first.** Tap a name. See why. Do the next step.
+## Overview
+Total Fellows, Need support, Making progress, Opportunities secured, Follow-ups due, Needs attention, Upcoming actions (Fellow, action, owner, due), Common barriers, No recent engagement, Recent changes. Small barrier groups under 5 stay hidden.
 
-The page carries a synthetic cohort of 100 practice Fellows: 8 named seeds plus 92 generated records, varied by goal, blocker, where they stand, next step, and due date. The cohort is deterministic, so every fresh load shows the same 100 people. This gives staff realistic trends and data to practice with, without any real student data.
+## Fellows
+Directory table with search by name, ID, major, cohort, career area, status, or stage. Status tabs: All Fellows, Needs support, Making progress. Show filter also includes Opportunity secured and Follow-ups due. Cohort, campus, and journey-stage filters; sort by needs first, name, latest activity, next action due, or graduation. Saved filters persist in the browser. List shows 25 at a time with Show more. Download shown Fellows exports only the current filtered synthetic records with fixed columns.
 
-## Plain trends
+Profile, in order: plain status, where they are now, journey stage (Exploring, Preparing, Applying, Interviewing, Opportunity secured, Career progression), goal, barrier, help given, applications/interviews/warm introductions, engagement (last interaction, response, sessions attended/missed, mentorship, coaching, follow-up completion), next action table (owner, action, due, completed), recent activity, fixed message template, update progress, staff status change with required reason.
 
-At the top of the same page, under **What is blocking people**:
+Actions: Record check-in, Schedule follow-up with owner and due date, Mark next action complete, Schedule meeting, Record offer, Approve/Copy message. Approving sends nothing. Drafts are fixed templates, not AI. Every case is draftable; there is no safety drafting block.
 
-- Total practice people, how many are overdue, due in the next 7 days, and done.
-- **Top blockers** — the most common reasons people need help, with counts.
-- **Top next steps** — the most common next actions, with counts.
+Check-in extraction fills fields by matching words in the note. It is not AI. Staff check every field before saving. Duplicate records are held for staff choice; blank fields do not erase saved values.
 
-Counts only. No charts and no separate reports page. Small groups stay hidden: any group under 5 people is never shown, so a trend can never single someone out. Done people do not count toward blockers or next steps.
+## Outcomes
+Period and denominator are stated on the page. Actual outcomes: internships secured, job offers, interviewing, making progress. Career progress, common barriers, engagement, cohort/campus and career-area comparisons with small groups under 5 hidden. Support provided is staff activity, kept separate from outcomes: approving a message does not mean a Fellow was contacted. After-support counts show sequence only and do not prove support caused a result.
 
-## Each person
+## Administration
+Follow-up rules with sensible defaults, synthetic CSV import/export with fixed columns, employer partner logging, access/data-quality/retention/privacy notes, history download/clear, start over. No export column mapping. CSV rows require `is_synthetic=true` and a `DEMO-` ID.
 
-In eye-flow order:
+## Data boundary and prototype limits
+100 synthetic Fellows (8 named seeds including Casey L. plus 92 generated), all `DEMO-` IDs and `is_synthetic=true`. Do not enter real Fellow data. State is stored locally in the browser; refresh keeps saved records, rules, partner requests, saved filters, and history. There is no login, permission system, shared database, email, SMS, CRM, or Braven connection. Shared staff use needs a secure backend, authentication, role permissions, privacy review, and audit controls. Synthetic results are practice data, not Braven results.
 
-- **Why** — one plain line.
-- **Goal** — what they are aiming for.
-- **The bar** — what good looks like.
-- **Where they stand** — where they are now against the bar.
-- **Next step** — one action, with a due date.
-- **Send this** — a fixed message template. Not AI. Staff check it, edit it, approve or copy it. Approving sends nothing.
-- **Done** — marks the person done; they move to the bottom. Undo brings them back.
-
-Staff can search (name, why, goal, next step, blocker) and add a note (name, why, next step, due date). Search is the only filter. There are no other pages and no settings.
-
-## List performance
-
-The list renders 25 people at a time. A Showing count says how many of the matching people are on screen, and **Show more people** adds the next 25. Searching resets to the first 25 matches. This keeps the page fast with 100 people.
-
-## What was removed in v2.1.0
-
-Reports, group numbers, partner logging, settings, rules, export mappings, activity history, file import, campus picker, separate overview and check-in pages, outcome and priority labels, and chips. v2.2.0 adds back only plain trend counts on the one page, with groups under 5 hidden.
-
-## Data boundary
-
-Staff only. Synthetic practice records only: every record has a `DEMO-` ID and `is_synthetic=true`. Do not enter real Fellow, staff, credential, or other private data. State is stored locally in the browser under `braven-pulse-v2.2.0`. No network calls. No connection to Braven or any live student, email, SMS, or CRM system.
-
-## Sorting
-
-Neediest first: overdue due dates first, then due this week, then people with no internship, paused, or missing details. Done people go last.
+## Design
+Quiet enterprise operations UI: white/light grey, deep navy, restrained blue, charcoal text, thin dividers, flat bordered cards, simple buttons, clean tables, consistent spacing and alignment, identical 40px avatar circles, responsive stacking for desktop, tablet, and mobile. No welcome banners, marketing copy, decorative charts, chatbot, predictive scoring, gamification, or leaderboards.
 
 ## Versions
-
-v2.2.0 is the newest and only live version; the site root redirects to it. Earlier releases remain downloadable. v1.9.1 is preserved unchanged and must not be edited.
+v2.3.0 is the newest local build. v1.9.7 is archived unchanged as the structure/functionality source. v1.9.1 is preserved unchanged and must not be edited. Earlier releases remain downloadable.
 
 ## Checks
-
-Run `npm run check`: core logic tests (100-person cohort, trends, small-group hiding, paging), static audit (one page, verb-first words, trends present, removed fluff absent, big buttons, responsive), and a flow test (first 25 of 100, trends, show more, search, add a note, plain errors).
+Run `npm run check`: core logic, static audit, and flow behavior tests (nav, search, profile, check-in save, schedule/complete, progress metrics, outcomes aggregate, campus filter, export selected, persistence, privacy text, responsive breakpoints).
